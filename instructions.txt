@@ -1,8 +1,0 @@
-open terminal
-git clone,url
-cd 24-25_CE201-col_team05
-notepad collaboration.txt
-write name, time and then save
-go back to terminal and git add . 
-git commit -m "anything"
-git push
