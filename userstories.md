@@ -1,1 +1,1 @@
-![alt text](image-1.png)
+<img src= "image-1.png" alt ="user persona 1" width="200"/>
