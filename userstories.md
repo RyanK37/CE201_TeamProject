@@ -1,1 +1,1 @@
-<img src= "image-1.png" alt ="user persona 1" width="400"/>
+<img src= "image-1.png" alt ="user persona 1" width="800"/>
