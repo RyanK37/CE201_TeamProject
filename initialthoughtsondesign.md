@@ -1,7 +1,7 @@
 # Backend
--Burak otzeke
--Win paing Hein
--Matthew Copping
+- Burak otzeke
+- Win paing Hein
+- Matthew Copping
 # Frontend
--Anandita Khanna
--Muhammad Salaar
+- Anandita Khanna
+- Muhammad Salaar
