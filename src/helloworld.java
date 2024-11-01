@@ -3,7 +3,7 @@ public class helloworld {
         System.out.println("Hello World- Anandita Khanna");
         System.out.println("Hello World : Win Paing Hein (Ryan)");
         System.out.println("Hello World: Burak Ozteke");
-        System.out.println("Hello World: Salaat Muhammad");
+        System.out.println("Hello World: Salaar Muhammad");
 
     }
 }
