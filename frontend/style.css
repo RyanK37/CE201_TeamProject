@@ -1,0 +1,116 @@
+/* General reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styles */
+body {
+    display: flex;
+    flex-direction: column; /* Stack the children (header, main content, footer) vertically */
+    min-height: 100vh;       /* Ensure the body takes at least the full viewport height */
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* Banner Styles */
+.banner {
+    display: flex;           /* Use flexbox to align items */
+    align-items: center;     /* Vertically center items */
+    justify-content: space-between; /* Space out the logo and the navigation */
+    background-color: #333;  /* Dark background color for the banner */
+    color: white;            /* Text color */
+    padding: 0px 10px;      /* Add padding for spacing */
+    height: 125px  ;
+}
+
+.logo-container {
+    flex-shrink: 0;          /* Prevent the logo from shrinking */
+}
+
+.logo {
+    height: 175px;            /* Set a fixed height for the logo */
+    width: auto;             /* Maintain the aspect ratio of the logo */
+    padding: 0%;
+}
+
+/* Main title */
+.banner h1 {
+    font-size: 2.5rem;
+    margin-left: 20px;       /* Add margin to the left of the title */
+}
+
+/* Navigation bar styles */
+.nav-bar {
+    background-color: #444; /* Slightly lighter shade for the navbar */
+}
+
+.nav-bar ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;  /* Center the nav items horizontally */
+    align-items: center;
+    padding: 0;
+}
+
+.nav-bar ul li {
+    margin: 0 20px;  /* Add horizontal space between items */
+}
+
+.nav-bar ul li a {
+    color: white;          /* White text for links */
+    text-decoration: none; /* Remove underline */
+    font-size: 1.2rem;
+    padding: 10px 15px;
+    display: block;        /* Make the link area clickable */
+    transition: background-color 0.3s ease; /* Add a smooth transition for hover effect */
+}
+
+/* Hover effect for navigation links */
+.nav-bar ul li a:hover {
+    background-color: #666; /* Darker shade when hovering */
+    border-radius: 5px;     /* Rounded corners for a smooth effect */
+}
+
+/* Footer Styles */
+.footer {
+    background-color: #333; /* Dark background to match the header */
+    color: white;           /* White text color */
+    padding: 20px 0;        /* Padding around the footer */
+    text-align: center;     /* Center-align text */
+    margin-top: auto;       /* Push footer to the bottom */
+}
+
+.footer p {
+    margin: 10px 0;         /* Add margin to separate lines */
+    font-size: 1rem;        /* Set font size */
+}
+
+.footer a {
+    color: #ffd700;         /* Gold color for links to stand out */
+    text-decoration: none;  /* Remove underline */
+}
+
+.footer a:hover {
+    text-decoration: underline; /* Underline links on hover */
+}
+
+/* Responsive Design for smaller screens */
+@media screen and (max-width: 768px) {
+    .banner h1 {
+        font-size: 2rem;  /* Make the header smaller on mobile */
+    }
+
+    .nav-bar ul {
+        flex-direction: column;  /* Stack nav items vertically */
+    }
+
+    .nav-bar ul li {
+        margin: 10px 0;   /* Adjust spacing for vertical stack */
+    }
+
+    .footer p {
+        font-size: 0.9rem;  /* Smaller text size for footer on mobile */
+    }
+}
