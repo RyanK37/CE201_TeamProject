@@ -1,0 +1,35 @@
+
+body {
+    background-image: url('pictures/PIC2.jpg'); /* Default background image */
+    background-size: cover;
+}
+
+header {
+    text-align: center;
+    padding: 10px;
+    color: white;
+    font-family: 'Times New Roman', sans-serif; 
+    padding-top: 10px;
+}
+
+nav ul {
+    font-size: 1rem;
+    list-style-type: none;
+}
+
+nav ul li {
+    display: inline;
+    margin-right: 40px;
+    
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-family:'lorem ipsum', sans-serif; /* Add font-family here */
+    
+    }
+h1 {
+    color:white
+}
+
