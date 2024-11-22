@@ -2,12 +2,14 @@ package com.childcare.springbootapp;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+
 
 @Controller
 public class controller {
 
     @GetMapping("/")
-    public String home() {
+    public String index() {
         return "index";
     }
 
