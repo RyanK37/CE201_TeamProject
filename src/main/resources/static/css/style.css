@@ -1,0 +1,264 @@
+/* General reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styles */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background: white;
+}
+
+/* Banner Styles */
+.banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: black;
+    color: white;
+    padding: 0px 20px;
+    height: 100px;
+}
+
+.logo-container {
+    flex-shrink: 0;
+}
+
+.logo {
+    height: 120px;
+    width: auto;
+}
+
+.banner h1 {
+    font-size: 2.5rem;
+    margin-left: 20px;
+}
+
+/* Navigation bar styles */
+.nav-bar ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+}
+
+.nav-bar ul li {
+    margin: 0 20px;
+}
+
+.nav-bar ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    padding: 10px 15px;
+    display: block;
+    transition: background-color 0.3s ease;
+}
+
+.nav-bar ul li a:hover {
+    background-color: #444;  /* Darker background on hover */
+    border-radius: 5px;
+}
+
+/* Tips Grid Layout Styles */
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Creates a responsive grid with a minimum of 300px per column */
+    gap: 20px;
+    padding: 20px;
+    margin-top: 20px; /* Adds space between banner and the tips */
+}
+
+.tip-item {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    position: relative;
+}
+
+.tip-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.tip-item img {
+    width: 100%;
+    height: 200px; /* Set a fixed height for images */
+    object-fit: cover;
+    border-bottom: 1px solid #ddd;
+}
+
+.tip-item p {
+    font-size: 1.1rem;
+    padding: 15px;
+    color: #333;
+    font-weight: 600;
+}
+
+.tip-item .tip-title {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+/* Footer Styles */
+.footer {
+    background-color: black;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+    margin-top: auto;
+}
+
+.footer p {
+    margin: 10px 0;
+    font-size: 1rem;
+}
+
+.footer a {
+    color: #ffd700;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+    color: #ffcc00;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .slideshow-container {
+        width: 95%; /* Adjusts width on smaller screens */
+    }
+
+    .sign-in-container {
+        padding: 20px;
+        width: 90%;
+    }
+    
+    .sign-in-page {
+        height: 100%; /* Ensure it takes full height on small screens */
+    }
+
+    /* Adjust tips grid for smaller screens */
+    .tips-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Ensure the grid adapts better to smaller screens */
+        gap: 10px;
+    }
+
+    .tip-item img {
+        height: 150px; /* Make images shorter on small screens */
+    }
+}
+
+/* Centered Image Styling */
+.centered-image-container {
+    display: flex; /* Enable flexbox for centering */
+    justify-content: center; /* Horizontally center the image */
+    align-items: center; /* Vertically center the image */
+    height: calc(100vh - 100px - 60px); /* Full viewport height minus header and footer heights */
+    background-color: #f9f9f9; /* Optional: Light background for contrast */
+}
+
+.centered-image {
+    max-width: 80%; /* Adjust as needed to fit the page */
+    max-height: 80%;
+    border-radius: 10px; /* Optional: Rounded corners */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Optional: Subtle shadow for aesthetics */
+}
+
+/* Sign In Page Styles */
+.sign-in-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 100px); /* Ensure it fits below the header */
+    background-color: #f5f5f5; /* Optional: Light background color */
+}
+
+.sign-in-container {
+    background-color: rgba(255, 255, 255, 0.9); /* White background with slight transparency */
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.sign-in-container h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.sign-in-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    font-size: 1rem;
+    margin-bottom: 5px;
+    display: block;
+    color: #333;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #2575fc;
+}
+
+.submit-btn {
+    background-color: #e5e7e9;
+    color: white;
+    padding: 12px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.submit-btn:hover {
+    background-color: #6a11cb;
+}
+
+.signup-link {
+    font-size: 1rem;
+    margin-top: 15px;
+}
+
+.signup-link a {
+    color: #2575fc;
+    text-decoration: none;
+}
+
+.signup-link a:hover {
+    text-decoration: underline;
+}
