@@ -1,0 +1,2 @@
+2024-11-24 16:16:41 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLNonTransientException: The object is already closed [90007-214]
