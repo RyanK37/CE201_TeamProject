@@ -3,7 +3,7 @@ package com.childcare.springbootapp.service;
 import com.childcare.springbootapp.model.User;
 import com.childcare.springbootapp.repository.UserRepository;
 import org.springframework.stereotype.Service;
-import java.util.Optional;
+
 
 @Service
 public class UserService {
