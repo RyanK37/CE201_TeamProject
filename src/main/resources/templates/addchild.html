@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Child</title>
+</head>
+<body>
+<h1>Add a Child</h1>
+<form action="/children/add" method="post">
+    <input type="hidden" name="userId" th:value="${userId}">
+    <label for="name">Child Name:</label>
+    <input type="text" id="name" name="name" required>
+    <br>
+    <label for="sex">Sex:</label>
+    <input type="text" id="sex" name="sex">
+    <br>
+    <button type="submit">Add Child</button>
+</form>
+</body>
+</html>
