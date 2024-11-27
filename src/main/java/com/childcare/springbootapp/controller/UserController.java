@@ -67,7 +67,7 @@ public class UserController {
         if (user != null && user.getPassword().equals(password)) {
             model.addAttribute("message", "Login successful!");
             model.addAttribute("color", "green");
-            return "index";
+            return "redirect:/children?userId=" + user.getId();
         }
         model.addAttribute("message", "Invalid username or password");
         model.addAttribute("color", "red");
