@@ -4,23 +4,23 @@
 ## 2.Screenshots and Narratives:
 ### Website Layout:
 
-<img src="images/website.png" alt="Website Layout" width="200" height="300"/>
+<img src="images/website.png" alt="Website Layout" width="800" height="400"/>
 
 > The homepage of "Pure Growth" presents a clean and user-friendly design, emphasizing simplicity and functionality. It features a navigation bar with links to key sections, including Home, About, Sign In, and Tips, ensuring seamless access to various parts of the platform. At the center, a family-themed illustration reflects the platform's focus on growth and nurturing, creating a visually engaging experience. The footer includes a copyright notice, reinforcing the branding with "© 2024 Pure Growth. All rights reserved." This layout effectively combines aesthetics and usability to create a welcoming first impression.
 ### Growth Track:
-<img src="images/weight_percentile.png" alt="Weight" width="200" height="300"/>
+<img src="images/weight_percentile.png" alt="Weight" width="800" height="500"/>
 
-<img src="images/height.png" alt="Height" width="200" height="300"/>
+<img src="images/height.png" alt="Height" width="800" height="600"/>
 
 >Displays a planned feature to monitor and visualize user growth over time.
 ### Favorite Food Track:
-<img src="images/fav_food.png" alt="Food" width="200" height="300"/>
+<img src="images/fav_food.png" alt="Food" width="800" height="400"/>
 
 > A feature to log and track favorite foods, currently in development...
 ### Register/Login Functionaliy:
-<img src="images/register.png" alt="Sign Up" width="200" height="300"/>
+<img src="images/register.png" alt="Sign Up" width="800" height="400"/>
 
-<img src="images/signin.png" alt="Sign In" width="200" height="300"/>
+<img src="images/signin.png" alt="Sign In" width="800" height="400"/>
 
 > Provides user account management through registration and authentication.
 > * Login: 
@@ -30,11 +30,11 @@
 > * Register: Users create an account by entering their username, email, and password in the registration form.
     The system validates and stores the information securely in the database for future authentication.
 ### Adding Child:
-<img src="images/addchild.png" alt="1" width="200" height="300"/>
+<img src="images/addchild.png" alt="1" width="800" height="500"/>
 
-<img src="images/addchild2.png" alt="2" width="200" height="300"/>
+<img src="images/addchild2.png" alt="2" width="800" height="500"/>
 
-<img src="images/addchild3.png" alt="3" width="200" height="300"/>
+<img src="images/addchild3.png" alt="3" width="800" height="500"/>
 
 
 > Allows users to add a child's profile to the system.
