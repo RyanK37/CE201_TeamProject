@@ -9,6 +9,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Controller
@@ -63,14 +64,15 @@ public class ChildController {
     //---------------------------------------------------------------------------
 
     @PostMapping("/children/add")
-    public String addChild(@RequestParam Long userId, @ModelAttribute Child child, Model model) {
+    public String addChild(@RequestParam Long userId, @ModelAttribute Child child, @RequestParam String birthdate, Model model) {
         User user = userService.findById(userId).orElse(null);
-
         if (user == null) {
             model.addAttribute("error", "User not found. Cannot add a child.");
             return "error";
         }
 
+        LocalDate parsedDate = LocalDate.parse(birthdate);
+        child.setDateofbirth(parsedDate);
         childService.saveChild(child, user.getId());
         return "redirect:/children?userId=" + user.getId();
     }

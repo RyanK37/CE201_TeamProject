@@ -7,6 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.*;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "children")
@@ -22,6 +23,8 @@ public class Child {
     private Integer height;
     private Integer weight;
 
+    @Column(name = "birthdate", columnDefinition = "DATE")
+    private LocalDate birthdate;
 
     @ManyToOne
     @JoinColumn(name = "userId", nullable = false)
@@ -74,6 +77,13 @@ public class Child {
     }
     public void setWeight(Integer weight) {
         this.weight = weight;
+    }
+
+    public LocalDate getDateofbirth() {
+        return birthdate;
+    }
+    public void setDateofbirth(LocalDate birthdate) {
+        this.birthdate = birthdate;
     }
 }
 

@@ -51,7 +51,7 @@ public class UserController {
         userService.saveUser(user);
         model.addAttribute("message", "Registration successful!");
         model.addAttribute("color", "green");
-        return "index";
+        return "redirect:/children?userId=" + user.getId();
     }
 
 

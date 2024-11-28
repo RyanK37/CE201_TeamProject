@@ -23,7 +23,6 @@
             </nav>
         </header>
 
-
         <div class="children-cards-container">
             <div class="children-card" th:each="child : ${children}">
                 <a th:href="@{/children/childinfo(Id=${child.id})}" style="text-decoration: none">
