@@ -38,7 +38,6 @@ The **Child Health and Well-being Tracking System** aims to provide parents with
 5. Locate the `Main.java` file:
     - Path: `src/main/java/com/childcare/springboot/app/Main.java`
 6. Run the `Main.java` file to start the application.
-7. 
 8. Access the application at `http://localhost:8080`.
 
 
