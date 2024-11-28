@@ -76,4 +76,11 @@ public class ChildController {
     }
 
     //==============================================================================
+
+    @GetMapping("/children/childinfo")
+    public String showchild(@RequestParam("Id") Long id, Model model) {
+        Child child = childService.getChild(id);
+        model.addAttribute("child", child);
+        return "childinfo";
+    }
 }

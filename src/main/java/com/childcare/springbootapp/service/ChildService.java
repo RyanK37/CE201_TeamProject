@@ -27,6 +27,10 @@ public class ChildService {
         childRepository.save(child);
     }
 
+    public Child getChild(Long id) {
+        return childRepository.findById(id).orElseThrow(() -> new RuntimeException("Child not found"));
+    }
+
     public List<Child> findChildrenByUserId(Long userId) {
         return childRepository.findAllByUserId(userId);
     }

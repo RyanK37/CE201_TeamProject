@@ -18,6 +18,9 @@ public class Child {
 
     private String name;
     private String sex;
+    private Integer age;
+    private Integer height;
+    private Integer weight;
 
 
     @ManyToOne
@@ -52,5 +55,25 @@ public class Child {
         this.user = user;
     }
 
+    public int getAge() {
+        return age;
+    }
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public Integer getHeight() {
+        return height;
+    }
+    public void setHeight(Integer height) {
+        this.height = height;
+    }
+
+    public Integer getWeight() {
+        return weight;
+    }
+    public void setWeight(Integer weight) {
+        this.weight = weight;
+    }
 }
 

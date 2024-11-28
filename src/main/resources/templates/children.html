@@ -26,16 +26,18 @@
 
         <div class="children-cards-container">
             <div class="children-card" th:each="child : ${children}">
-                <img th:src="${child.sex == 'Female' ? '/images/female cat.jpeg' : '/images/male cat.jpeg'}" alt="Child Image">
-                <h3 th:text="${child.name}">Child Name</h3>
-                <p th:text="${child.sex}">Gender</p>
+                <a th:href="@{/children/childinfo(Id=${child.id})}" style="text-decoration: none">
+                    <img th:src="${child.sex == 'Female' ? '/images/female cat.jpeg' : '/images/male cat.jpeg'}" alt="Child Image">
+                    <h3 th:text="${child.name}">Child Name</h3>
+                    <p th:text="${child.sex}">Gender</p>
+                </a>
             </div>
+
             <a class="add-child-card" th:href="@{/children/add(userId=${userId})}">
                 <div class="add-symbol">+</div>
                 <h3>Adding Child</h3>
             </a>
         </div>
-
 
         <footer class="footer">
             <p>&copy; 2024 Pure Growth. All rights reserved.</p>

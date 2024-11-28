@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pure Growth</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+<header class="banner">
+  <div class="logo-container">
+    <img src="/images/logo.png" alt="Pure Growth Logo" class="logo">
+  </div>
+  <h1>Pure Growth</h1>
+  <nav class="nav-bar">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/signin">Sign in</a></li>
+      <li><a href="/tips">Tips</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+
+
+
+  <div class="child-details">
+    <img th:src="${child.sex == 'Female' ? '/images/female cat.jpeg' : '/images/male cat.jpeg'}" alt="Child Image">
+    <h1 th:text="${child.name}">Child Name</h1>
+    <p>Gender: <span th:text="${child.sex}">Child Gender</span></p>
+    <p>Age: <span th:text="${child.age}">Child Age</span></p>
+    <p>Height: <span th:text="${child.height}">Child Height</span> cm</p>
+    <p>Weight: <span th:text="${child.weight}">Child Weight</span> kg</p>
+
+  </div>
+
+
+
+
+
+
+<footer class="footer">
+  <p>&copy; 2024 Pure Growth. All rights reserved.</p>
+  <p>Follow us on <a href="#">Instagram</a> | <a href="#">Facebook</a></p>
+</footer>
+</body>
+</html>

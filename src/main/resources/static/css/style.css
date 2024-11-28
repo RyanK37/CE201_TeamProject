@@ -306,6 +306,7 @@ body {
     font-size: 1.2rem;
     color: #333;
     text-transform: capitalize;
+    text-decoration: none;
 }
 
 .children-card p {
@@ -329,7 +330,7 @@ body {
     font-size: 100px;
     font-weight: bold;
     color: #aaa;
-    margin: 0; /* Remove extra margin */
+    margin: 0;
     line-height: 100px;
 }
 
@@ -339,11 +340,11 @@ body {
     color: #333;
     position: absolute;
     left: 40px;
-    bottom: 70px; /* Align with other card names */
+    bottom: 70px;
 }
 
 .add-child-card {
-    text-decoration: none; /* Remove underline from the entire link */
+    text-decoration: none;
 }
 
 /*=========================================================================*/
