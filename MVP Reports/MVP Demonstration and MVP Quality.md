@@ -2,11 +2,26 @@
 ## 1. Brief Description:
 >The current MVP includes the layout of the final website with partial implementation of core functionalities such as databese connection, register/login functionality, add child functionality, and Spring Boot integration. Future updates will focus on adding features like child management, food tracking, and growth tracking with their graphs to enhance the product's capabilities.
 ## 2.Screenshots and Narratives:
+### Website Layout:
+
+<img src="website.png" alt="Website Layout" width="200" height="300"/>
+
+> The homepage of "Pure Growth" presents a clean and user-friendly design, emphasizing simplicity and functionality. It features a navigation bar with links to key sections, including Home, About, Sign In, and Tips, ensuring seamless access to various parts of the platform. At the center, a family-themed illustration reflects the platform's focus on growth and nurturing, creating a visually engaging experience. The footer includes a copyright notice, reinforcing the branding with "© 2024 Pure Growth. All rights reserved." This layout effectively combines aesthetics and usability to create a welcoming first impression.
 ### Growth Track:
+<img src="weight_percentile.png" alt="Weight" width="200" height="300"/>
+
+<img src="height.png" alt="Height" width="200" height="300"/>
+
 >Displays a planned feature to monitor and visualize user growth over time.
 ### Favorite Food Track:
+<img src="fav_food.png" alt="Food" width="200" height="300"/>
+
 > A feature to log and track favorite foods, currently in development...
 ### Register/Login Functionaliy:
+<img src="register.png" alt="Sign Up" width="200" height="300"/>
+
+<img src="signin.png" alt="Sign In" width="200" height="300"/>
+
 > Provides user account management through registration and authentication.
 > * Login: 
 > Registered users log in by entering their username and password.
@@ -15,6 +30,13 @@
 > * Register: Users create an account by entering their username, email, and password in the registration form.
     The system validates and stores the information securely in the database for future authentication.
 ### Adding Child:
+<img src="addchild.png" alt="1" width="200" height="300"/>
+
+<img src="addchild2.png" alt="2" width="200" height="300"/>
+
+<img src="addchild3.png" alt="3" width="200" height="300"/>
+
+
 > Allows users to add a child's profile to the system.
 > * Process:
 > The "Add Child" button opens a form where users can input the child's name and select the child's sex.
