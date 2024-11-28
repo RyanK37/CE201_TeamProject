@@ -11,4 +11,8 @@ This task was assigned to Win Pain Heing.The task was completed.
 
 This task was assigned to Anandita Khanna.The task was completed.
 
-    
+*  As a father, I would like to track my kids' food intake to ensure they eat healthier, focusing on nutrition and reducing processed foods.
+
+*  As a babysitter of two kids, I feel responsible for managing their diaper changes to keep them more comfortable and to prevent rashes or other harmful effects.
+
+This task was assigned to Burak Ozteke.The task was completed.
