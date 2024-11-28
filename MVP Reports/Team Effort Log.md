@@ -34,21 +34,21 @@ It was set and completed in sprint 3.Made a user story.
 ### Salaar Muhammad
 Sprint 1 (Week 3- 4) 
 - https://ce201-tm05.atlassian.net/browse/SCRUM-3
-I familiarised with command-line cseegit
+It was set in sprint 1 and comleted in sprint 1. I familiarised with command-line cseegit
 
 Sprint 2  (Week 5 - 6)
 - https://ce201-tm05.atlassian.net/browse/SCRUM-9
-Looked back at the sprint Retrospectivly 
+It was set and completed in sprint 2. Looked back at the sprint Retrospectivly 
 - https://ce201-tm05.atlassian.net/browse/SCRUM-14
-I add my line of text containing my name in HelloWorld.java
+It was set and completed in sprint 2. I add my line of text containing my name in HelloWorld.java
 
 Sprint 3 (Week 7 - 9)
 - https://ce201-tm05.atlassian.net/browse/SCRUM-27
-I made the Sign in page front end and wireframes
+It was set and completed in sprint 3. I made the Sign in page front end and wireframes
 - https://ce201-tm05.atlassian.net/browse/SCRUM-40
-Made a user story mother 2
+It was set and completed in sprint 3. Made a user story mother 2
 - https://ce201-tm05.atlassian.net/browse/SCRUM-42
-Made a user story father 2
+It was set and completed in sprint 3. Made a user story father 2
 
 ### Burak Ozteke
 Sprint 1 (Week 3- 4) 
