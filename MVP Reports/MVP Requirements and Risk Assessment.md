@@ -16,3 +16,9 @@ This task was assigned to Anandita Khanna.The task was completed.
 *  As a babysitter of two kids, I feel responsible for managing their diaper changes to keep them more comfortable and to prevent rashes or other harmful effects.
 
 This task was assigned to Burak Ozteke.The task was completed.
+
+*  As a mother of one I would like to be able to track my childs sleep schedule to help them develop a healty routine .
+
+*  As a father of four I would like to be able to track all my children's temperature.
+
+This task was assigned to Salaar Muhammad.The task was completed.
