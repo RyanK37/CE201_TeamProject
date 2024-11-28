@@ -30,17 +30,19 @@
 > * Register: Users create an account by entering their username, email, and password in the registration form.
     The system validates and stores the information securely in the database for future authentication.
 ### Adding Child:
-<img src="images/addchild.png" alt="1" width="800" height="500"/>
-
-<img src="images/addchild2.png" alt="2" width="800" height="500"/>
-
-<img src="images/addchild3.png" alt="3" width="800" height="500"/>
+- Below is the screenshot attached for the add child option.As the user clicks in the '+' symbol in the box it allows the user to add a child and then it redirects the user to the child information page whose screenshot is also attached . The user then enters the child information like the (name,sex,age,height). In order to save the child the user then clicks on the add child button at the bottom of the box.Therefore, after doing all this the respective child is added cand is visible on the website.
+- There is also a female screenshot attached below which means that if the user has added the child (sex:female) it will show that default picture for female children in the MVP.
+- For the final product the user can add their child's respectivce image.
 
 
-> Allows users to add a child's profile to the system.
-> * Process:
-> The "Add Child" button opens a form where users can input the child's name and select the child's sex.
-    After submission, the child's details (e.g., name, gender) are saved and displayed as a card with an avatar for identification.
+
+<img src="images/addchild.png" alt="1" width="600" height="500"/>
+
+<img src="images/addchild2.png" alt="2" width="600" height="500"/>
+
+<img src="images/addchild3.png" alt="3" width="600" height="400"/>
+
+
 ## 3. Functionality Highlights
 > * Website Layout: A responsive and user-friendly design containing as the foundation for future features.
 > * Database Connection: Basic setup to handle data storage and retrieval effectively.
