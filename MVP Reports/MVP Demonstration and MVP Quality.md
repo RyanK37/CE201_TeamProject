@@ -4,7 +4,7 @@
 ## 2.Screenshots and Narratives:
 ### Website Layout:
 
-<img src="website.png" alt="Website Layout" width="200" height="300"/>
+<img src="images/User3.png" alt="Alt Text" width="800" height="400">
 
 > The homepage of "Pure Growth" presents a clean and user-friendly design, emphasizing simplicity and functionality. It features a navigation bar with links to key sections, including Home, About, Sign In, and Tips, ensuring seamless access to various parts of the platform. At the center, a family-themed illustration reflects the platform's focus on growth and nurturing, creating a visually engaging experience. The footer includes a copyright notice, reinforcing the branding with "© 2024 Pure Growth. All rights reserved." This layout effectively combines aesthetics and usability to create a welcoming first impression.
 ### Growth Track:
