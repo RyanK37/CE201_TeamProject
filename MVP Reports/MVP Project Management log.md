@@ -1,4 +1,4 @@
-# Project management discussion
+# Team Effort Log
 ### Individual Contributions:
 We have added the individual contributions of every team member using the Jira links.There were 4 members  of the team who worked on the prject evidently throught: Anandita Khanna, Win Paing Hein, Muhammad Salaar and Burak Otzeke. We also met outside of the lab sessions and discussed on ehat fuirther we were going to do in the project. Unfortunately, there were two member of the team : Matthew Copping and Aryan who did not show up for the labs as well ,therefore they have not contributed much to the project.
 ### Anandita khanna
