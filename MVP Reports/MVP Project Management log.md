@@ -48,23 +48,23 @@ Sprint 3 (Week 7 - 9)
 ### Burak Ozteke
 Sprint 1 (Week 3- 4) 
 - https://ce201-tm05.atlassian.net/browse/SCRUM-6
-* I learned how to use cseegit on the command line this week.
+I learned how to use cseegit on the command line this week.
 - https://ce201-tm05.atlassian.net/browse/SCRUM-7
-* I researched existing solutions and created valuable features to enhance our app.
+ I researched existing solutions and created valuable features to enhance our app.
 
 Sprint 2  (Week 5 - 6)
 - https://ce201-tm05.atlassian.net/browse/SCRUM-11
-* I added a line of text containing my name (Burak Ozteke) to the HelloWorld.java file.
+ I added a line of text containing my name (Burak Ozteke) to the HelloWorld.java file.
 
 Sprint 3 (Week 7 - 9)
 - https://ce201-tm05.atlassian.net/browse/SCRUM-23
-* I and Ryan completed outlining the MVP Demonstration and MVP Quality document.
+ I and Ryan completed outlining the MVP Demonstration and MVP Quality document.
 - https://ce201-tm05.atlassian.net/browse/SCRUM-28
-* Ryan and I completed the functionalities for sign-in and sign-up.
+ Ryan and I completed the functionalities for sign-in and sign-up.
 - https://ce201-tm05.atlassian.net/browse/SCRUM-43
-* I wrote a user story about a babysitter to help people get familiar with the app we created.
+ I wrote a user story about a babysitter to help people get familiar with the app we created.
 - https://ce201-tm05.atlassian.net/browse/SCRUM-44
-* I wrote a user story about a father to introduce people to the app we created.
+ I wrote a user story about a father to introduce people to the app we created.
  ### Win Paing Hein
 
  Sprint 1 (Week 3- 4) 
