@@ -40,3 +40,6 @@ We also made some suitable visual user personas for the website.
 <img src="images/User1.png" alt="Alt Text" width="800" height="400">
 <img src="images/User2.png" alt="Alt Text" width="800" height="400">
 <img src="images/User3.png" alt="Alt Text" width="800" height="400">
+
+
+# RISK ASSRSSMENT
