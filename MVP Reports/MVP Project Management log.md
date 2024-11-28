@@ -4,22 +4,33 @@ We have added the individual contributions of every team member using the Jira l
 ### Anandita khanna
 Sprint 1 (Week 3- 4) 
 - https://ce201-tm05.atlassian.net/browse/SCRUM-2
+It was set in sprint 1 and comleted in sprint 1.Familiarised with command-line csee GIT.
+
 
 Sprint 2 (Week 5 - 6)
 
-- https://ce201-tm05.atlassian.net/browse/SCRUM-10
-- https://ce201-tm05.atlassian.net/browse/SCRUM-16
+- https://ce201-tm05.atlassian.net/browse/SCRUM-10 It was set and completed in sprint 2. Created 'hello world'in java on GIT lab.
+- https://ce201-tm05.atlassian.net/browse/SCRUM-16 It was set and complete in sprint 2. Made the appropriate user personas as another modelling technique for the project.
 
 Sprint 3 (Week 7 - 9)
 
 - https://ce201-tm05.atlassian.net/browse/SCRUM-19
+It was set and completed in sprint 3. Made the front end for the sign in and log in page.
 - https://ce201-tm05.atlassian.net/browse/SCRUM-20
+It was set and completed in sprint 3. Made the register page frontend for the website.
 - https://ce201-tm05.atlassian.net/browse/SCRUM-22
+It was set and completed in sprint 3. Made the MVP requirements and risk assessment documnet on the GIT lab.
 - https://ce201-tm05.atlassian.net/browse/SCRUM-24
+It was set and completed in sprint 3. Made the MVP project Management log.
 - https://ce201-tm05.atlassian.net/browse/SCRUM-33
+It was set and completed in sprint 3.Made the frontend for adding child.
+
 - https://ce201-tm05.atlassian.net/browse/SCRUM-34
+It was set and completed in sprint 3. Made a tips page that  gives useful information for the parents.
 - https://ce201-tm05.atlassian.net/browse/SCRUM-38
+It was set and completed in sprint 3. Made a user story .
 - https://ce201-tm05.atlassian.net/browse/SCRUM-39
+It was set and completed in sprint 3.Made a user story.
 
 ### Salaar Muhammad
 Sprint 1 (Week 3- 4) 
