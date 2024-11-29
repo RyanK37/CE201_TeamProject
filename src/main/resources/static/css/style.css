@@ -416,13 +416,18 @@ body {
 
 /*=========================================================================*/
 
+.child-details-card {
+    display: flex;
+    justify-content: center;
+    align-content: center;
+}
+
 .child-details {
     width: 350px;
     background: #ffffff;
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
     border-radius: 10px;
     padding: 20px;
-    left: 550px;
     text-align: center;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     position: relative;
