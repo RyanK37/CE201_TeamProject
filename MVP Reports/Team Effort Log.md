@@ -74,22 +74,21 @@ Sprint 3 (Week 7 - 9)
 
  Sprint 1 (Week 3- 4) 
 
-- https://ce201-tm05.atlassian.net/browse/SCRUM-1
+- https://ce201-tm05.atlassian.net/browse/SCRUM-1: Revise the git command lines
 
 Sprint 2  (Week 5 - 6)
 
-- https://ce201-tm05.atlassian.net/browse/SCRUM-13
-- https://ce201-tm05.atlassian.net/browse/SCRUM-15
+- https://ce201-tm05.atlassian.net/browse/SCRUM-13: Making hello world file with name
+- https://ce201-tm05.atlassian.net/browse/SCRUM-15: Constructing Java Structure
 
 Sprint 3 (Week 7 - 9)
 
-- https://ce201-tm05.atlassian.net/browse/SCRUM-21
-- https://ce201-tm05.atlassian.net/browse/SCRUM-25
-- https://ce201-tm05.atlassian.net/browse/SCRUM-29
-- https://ce201-tm05.atlassian.net/browse/SCRUM-30
-- https://ce201-tm05.atlassian.net/browse/SCRUM-31
-- https://ce201-tm05.atlassian.net/browse/SCRUM-31
-- https://ce201-tm05.atlassian.net/browse/SCRUM-35
+- https://ce201-tm05.atlassian.net/browse/SCRUM-21: Completed the MVP Demonstration Document 
+- https://ce201-tm05.atlassian.net/browse/SCRUM-25: Implemented register and log in functionalities 
+- https://ce201-tm05.atlassian.net/browse/SCRUM-29: Implemented functionalities for adding child associated with user
+- https://ce201-tm05.atlassian.net/browse/SCRUM-30: Make a html page showing children cards
+- https://ce201-tm05.atlassian.net/browse/SCRUM-31: Implemented children cards functionalities and styled the cards
+- https://ce201-tm05.atlassian.net/browse/SCRUM-35: Completed the Risk Assessment document and also added a use case diagram of the system
 
 
  
