@@ -20,3 +20,10 @@ Burndown charts track a team’s progress in completing tasks throughout a sprin
 ![alt text](image-4.png)
 - Sprint 3
 ![alt text](image-5.png)
+
+## From Win Paing Hein (Team Memeber)
+![alt text](Ryan Gitlab.png)
+![alt text](Ryan%20Gitlab%201.png)
+
+The two accounts shown above are for the same person. The reason for two differences could be because I mostly use IntelliJ on my local machine, and when I commit, it displays the name and email associated with my IntelliJ configuration (Ryan with my personal email). However, both accounts refer to Win Paing Hein (Ryan).
+

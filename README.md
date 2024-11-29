@@ -11,6 +11,7 @@ The **Child Health and Well-being Tracking System** aims to provide parents with
 - **Child Management**:
     - View children associated with a specific user.
     - Add child functionality implemented.
+    - Child details functionality implemented.
 - **Navigation**:
     - Navigation bar with links to:
         - Home page
@@ -20,7 +21,7 @@ The **Child Health and Well-being Tracking System** aims to provide parents with
 
 ---
 
-## Technology Stack
+## Technology Requirements
 - **Java Version**: 22.0.1
 - **Framework**: Maven, Spring Boot
 - **Database**: File-based SQLite
@@ -38,7 +39,7 @@ The **Child Health and Well-being Tracking System** aims to provide parents with
 5. Locate the `Main.java` file:
     - Path: `src/main/java/com/childcare/springboot/app/Main.java`
 6. Run the `Main.java` file to start the application.
-8. Access the application at `http://localhost:8080`.
+7. Access the web application at `http://localhost:8080`.
 
 
 
