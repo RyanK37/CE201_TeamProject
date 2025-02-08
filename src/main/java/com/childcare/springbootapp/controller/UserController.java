@@ -1,5 +1,6 @@
 package com.childcare.springbootapp.controller;
 
+import jakarta.servlet.http.HttpSession;
 import com.childcare.springbootapp.model.User;
 import com.childcare.springbootapp.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,7 +35,7 @@ public class UserController {
 
 
     @PostMapping("/register")
-    public String registerUser(@ModelAttribute User user, Model model) {
+    public String registerUser(@ModelAttribute User user, Model model, HttpSession session) {
 
         if (userService.findByUsername(user.getUsername()) != null) {
             model.addAttribute("message", "Username is already taken!");
@@ -48,10 +49,9 @@ public class UserController {
             return "register";
         }
 
+        session.setAttribute("loggedInUser", user);
         userService.saveUser(user);
-        model.addAttribute("message", "Registration successful!");
-        model.addAttribute("color", "green");
-        return "redirect:/children?userId=" + user.getId();
+        return "redirect:/children";
     }
 
 
@@ -62,18 +62,16 @@ public class UserController {
 
 
     @PostMapping("/signin")
-    public String loginUser(@RequestParam String username, @RequestParam String password, Model model) {
+    public String loginUser(@RequestParam String username, @RequestParam String password, Model model, HttpSession session) {
         User user = userService.findByUsername(username);
         if (user != null && user.getPassword().equals(password)) {
-            model.addAttribute("message", "Login successful!");
-            model.addAttribute("color", "green");
-            return "redirect:/children?userId=" + user.getId();
+            session.setAttribute("loggedInUser", user);
+            return "redirect:/children";
         }
         model.addAttribute("message", "Invalid username or password");
         model.addAttribute("color", "red");
         return "signin";
     }
-
 
     @GetMapping("/tips")
     public String tips() {

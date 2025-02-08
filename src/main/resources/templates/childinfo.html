@@ -36,9 +36,16 @@
   <p>Weight: <span th:text="${child.weight}">Child Weight</span> kg</p>
   <p class="birthdate">Birthdate: <span th:text="${child.dateofbirth}">Raw Value</span></p>
   <div class="child-details-btn-container">
+
     <button class="child-details-btn">Sleep Tracking</button>
+
     <button class="child-details-btn">Growth Tracking</button>
+
+    <a th:href="@{/children/childinfo/{childId}/food(childId=${child.id})}">
     <button class="child-details-btn">Feeding Pattern</button>
+    </a>
+
+
     <button class="child-details-btn">Diaper Change</button>
     <button class="child-details-btn">Medication</button>
   </div>
