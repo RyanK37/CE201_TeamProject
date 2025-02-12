@@ -20,7 +20,6 @@ public class FoodService {
     private ChildRepository childRepository;
 
 
-
     public FoodService(FoodRepository foodRepository) {
         this.foodRepository = foodRepository;
     }
@@ -35,7 +34,11 @@ public class FoodService {
         return foodRepository.findAllByChildId(childId);
     }
 
-//    public List<Food> getAllFoodsByDate(LocalDate startdate, LocalDate enddate, Long childId) {
-//
-//    }
+    public List<Food> getAllFoodsByDate(Long childId, LocalDate startdate, LocalDate enddate) {
+        return foodRepository.findByChildIdAndDateBetween(childId, startdate, enddate);
+    }
+
+    public List<Food> getAllFoodsByType(Long childId, String type ) {
+        return foodRepository.findByChildIdAndType(childId, type);
+    }
 }

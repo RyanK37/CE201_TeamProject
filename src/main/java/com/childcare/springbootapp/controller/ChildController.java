@@ -70,8 +70,8 @@ public class ChildController {
             return "error";
         }
 
-        LocalDate parsedDate = LocalDate.parse(birthdate);
-        child.setDateofbirth(parsedDate);
+        LocalDate date = LocalDate.parse(birthdate);
+        child.setDateofbirth(date);
         childService.saveChild(child, user.getId());
         return "redirect:/children?userId=" + user.getId();
     }
@@ -82,28 +82,45 @@ public class ChildController {
     public String showChild(@RequestParam("Id") Long id, Model model) {
         Child child = childService.getChild(id);
         model.addAttribute("child", child);
-        model.addAttribute("childId", child.getId());
         return "childinfo";
     }
+
+    //==============================================================================
 
     @GetMapping("/children/childinfo/{childId}/food")
     public String showFood(@PathVariable Long childId, Model model) {
         List<Food> all_food = foodService.getAllFoodsByChildId(childId);
         model.addAttribute("all_food", all_food);
-        model.addAttribute("childId", childId); // Ensure childId is available in the form
+        model.addAttribute("childId", childId);
         return "food";
     }
 
-//    @GetMapping("/children/childinfo/{childId}/addfood")
-//    public String showAddFood(@PathVariable Long childId, Model model) {
-//        return "addfood";
-//    }
+    @PostMapping("/children/childinfo/food/filterFoodByDate")
+    public String showFilterFood(@RequestParam Long childId, Model model, @RequestParam LocalDate start_date, @RequestParam LocalDate end_date) {
+        List<Food> filter_food = foodService.getAllFoodsByDate(childId, start_date, end_date);
+        model.addAttribute("filter_food_by_date", filter_food);
+        model.addAttribute("childId", childId );
+        return "food";
+    }
 
-    @PostMapping("/children/childinfo/addfood")
+
+    @PostMapping("/children/childinfo/food/filterFoodByType")
+    public String showFilterFood(@RequestParam Long childId, @RequestParam String filtertype, Model model) {
+        List<Food> filter_food = foodService.getAllFoodsByType(childId, filtertype);
+        model.addAttribute("filter_food_by_type", filter_food);
+        model.addAttribute("childId", childId );
+        System.out.println("filter_food_by_type: " + filter_food.size());
+        return "food";
+    }
+
+    @PostMapping("/children/childinfo/food/addfood")
     public String showFoodInfo(@RequestParam Long childId, @ModelAttribute Food food, Model model) {
         foodService.saveFood(food, childId);
         return "redirect:/children/childinfo/" + childId + "/food";
     }
+
+    //==============================================================================
+
 
 
 }

@@ -29,7 +29,7 @@ public class UserController {
 
     @GetMapping("/register")
     public String register(Model model) {
-        model.addAttribute("user", new User());
+//        model.addAttribute("user", new User());
         return "register";
     }
 
