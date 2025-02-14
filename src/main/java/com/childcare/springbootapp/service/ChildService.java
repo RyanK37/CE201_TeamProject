@@ -34,4 +34,9 @@ public class ChildService {
     public List<Child> findChildrenByUserId(Long userId) {
         return childRepository.findAllByUserId(userId);
     }
+
+    public void deleteChild(Long id) {
+        childRepository.deleteById(id);
+    }
+
 }

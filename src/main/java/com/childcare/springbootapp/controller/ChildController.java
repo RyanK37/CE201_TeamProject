@@ -11,6 +11,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
 
 import java.time.LocalDate;
 import java.util.List;
@@ -85,6 +87,19 @@ public class ChildController {
         return "childinfo";
     }
 
+    @PostMapping("/children/childinfo/delete")
+    public String deleteChild(@RequestParam Long childId) {
+        Child child = childService.getChild(childId);
+        User user = child.getUser();
+        System.out.println(user);
+        if (user != null) {
+            childService.deleteChild(childId);  // Perform the deletion
+            return "redirect:/children?userId=" + user.getId();  // Redirect to the children page
+        }
+        return "redirect:/error";  // Redirect to error page if user not found
+    }
+
+
     //==============================================================================
 
     @GetMapping("/children/childinfo/{childId}/food")
@@ -96,21 +111,25 @@ public class ChildController {
     }
 
     @PostMapping("/children/childinfo/food/filterFoodByDate")
-    public String showFilterFood(@RequestParam Long childId, Model model, @RequestParam LocalDate start_date, @RequestParam LocalDate end_date) {
+    public String showFilterFood(@RequestParam Long childId, @RequestParam LocalDate start_date, @RequestParam LocalDate end_date, RedirectAttributes redirect) {
         List<Food> filter_food = foodService.getAllFoodsByDate(childId, start_date, end_date);
-        model.addAttribute("filter_food_by_date", filter_food);
-        model.addAttribute("childId", childId );
-        return "food";
+        int total_amount = foodService.totalAmount(filter_food);
+        redirect.addFlashAttribute("total_amount", total_amount);
+        redirect.addFlashAttribute("filter_food_by_date", filter_food);
+        redirect.addFlashAttribute("childId", childId );
+        return "redirect:/children/childinfo/" + childId + "/food";
     }
 
 
     @PostMapping("/children/childinfo/food/filterFoodByType")
-    public String showFilterFood(@RequestParam Long childId, @RequestParam String filtertype, Model model) {
+    public String showFilterFood(@RequestParam Long childId, @RequestParam String filtertype, RedirectAttributes redirect ) {
         List<Food> filter_food = foodService.getAllFoodsByType(childId, filtertype);
-        model.addAttribute("filter_food_by_type", filter_food);
-        model.addAttribute("childId", childId );
+        int total_amount = foodService.totalAmount(filter_food);
+        redirect.addFlashAttribute("total_amount", total_amount);
+        redirect.addFlashAttribute("filter_food_by_type", filter_food);
+        redirect.addFlashAttribute("childId", childId );
         System.out.println("filter_food_by_type: " + filter_food.size());
-        return "food";
+        return "redirect:/children/childinfo/" + childId + "/food";
     }
 
     @PostMapping("/children/childinfo/food/addfood")

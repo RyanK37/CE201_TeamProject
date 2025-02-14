@@ -41,4 +41,13 @@ public class FoodService {
     public List<Food> getAllFoodsByType(Long childId, String type ) {
         return foodRepository.findByChildIdAndType(childId, type);
     }
+
+
+    public int totalAmount(List<Food> foods) {
+        int total_amount = 0;
+        for (Food food : foods) {
+            total_amount += food.getQuantity();
+        }
+        return total_amount;
+    }
 }
