@@ -1,9 +1,6 @@
 package com.childcare.springbootapp.controller;
 
-import com.childcare.springbootapp.model.Child;
 import com.childcare.springbootapp.model.Growth;
-
-import com.childcare.springbootapp.service.ChildService;
 
 import com.childcare.springbootapp.service.GrowthService;
 
@@ -21,9 +18,6 @@ import java.util.List;
 public class GrowthController {
 
     @Autowired
-    private ChildService childService;
-
-    @Autowired
     private GrowthService growthService;
 
     @GetMapping("/children/child_info/{childId}/growth")
@@ -35,7 +29,7 @@ public class GrowthController {
     }
 
     @PostMapping("/children/child_info/child/growth/add_growth")
-    public String addChild(@RequestParam Long child_id, Model model, @ModelAttribute Growth growth) {
+    public String addChild(@RequestParam Long child_id, @ModelAttribute Growth growth) {
         growthService.saveGrowth(growth, child_id);
         return "redirect:/children/child_info/" + child_id + "/growth";
     }

@@ -131,7 +131,7 @@ public class ChildController {
     }
 
     @PostMapping("/children/child_info/food/add_food")
-    public String add_food(@RequestParam Long childId, @ModelAttribute Food food, Model model) {
+    public String add_food(@RequestParam Long childId, @ModelAttribute Food food) {
         foodService.saveFood(food, childId);
         return "redirect:/children/child_info/" + childId + "/food";
     }
