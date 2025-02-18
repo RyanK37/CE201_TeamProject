@@ -39,9 +39,11 @@
 
       <button class="child-details-btn">Sleep Tracking</button>
 
+      <a th:href="@{/children/child_info/{childId}/growth(childId=${child.id})}">
       <button class="child-details-btn">Growth Tracking</button>
+      </a>
 
-      <a th:href="@{/children/childinfo/{childId}/food(childId=${child.id})}">
+      <a th:href="@{/children/child_info/{childId}/food(childId=${child.id})}">
       <button class="child-details-btn">Feeding Pattern</button>
       </a>
 
@@ -57,7 +59,7 @@
 
   <div class="confirm-delete">
     <p class = "confirm-message">Are you sure you want to delete this profile?</p>
-    <form th:action="@{/children/childinfo/delete}" method="post">
+    <form th:action="@{/children/child_info/delete}" method="post">
       <input type="hidden" name="childId" th:value="${child.getId()}">
       <button class="delete-confirm-btn" type="submit">Yes</button>
     </form>

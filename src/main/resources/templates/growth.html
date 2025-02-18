@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pure Growth</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="banner">
+    <div class="logo-container">
+        <img src="/images/logo.png" alt="Pure Growth Logo" class="logo">
+    </div>
+    <h1>Pure Growth</h1>
+    <nav class="nav-bar">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/signin">Sign in</a></li>
+            <li><a href="/tips">Tips</a></li>
+        </ul>
+    </nav>
+</header>
+
+
+    <div class = "growth_data" th:each = "growth : ${all_growth_data}">
+        <p>Height: <span th:text = "${growth.getHeight()}"></span></p>
+        <p>Weight: <span th:text = "${growth.getWeight()}"></span></p>
+    </div><br>
+
+    <h1>Add growth data</h1>
+    <form th:action = "@{/children/child_info/child/growth/add_growth}" method="post">
+        <input type = "hidden" name="child_id" th:value = "${child_id}">
+
+        <label for = "weight">Weight(Kg):</label>
+        <input type="number" id = "weight" name ="weight" required><br>
+
+        <label for = "height">Height(cm):</label>
+        <input type = "number" id ="height" name="height" required><br>
+
+        <label for="date">Date:</label>
+        <input type="date" id="date" name="date" value="2024-01-01" required><br><br>
+
+
+        <button type = "submit">Submit</button>
+    </form><br><br>
+
+    <div class="filter_growth_date" th:if="${not #lists.isEmpty(filter_growth_data)}" th:each="filter_growth : ${filter_growth_data}">
+        <p>Height: <span th:text = "${filter_growth.getHeight()}"></span></p>
+        <p>Weight: <span th:text = "${filter_growth.getWeight()}"></span></p>
+    </div><br>
+
+    <p th:if="${#lists.isEmpty(filter_growth_data)}">No food found in the selected date range.</p>
+
+
+    <h1>Filter growth data by date</h1>
+    <form th:action = "@{/children/child_info/child/growth/filter_growth}" method="post">
+        <input type="hidden" name = "child_id" th:value = "${child_id}">
+
+        <label for="start_date">From:</label>
+        <input type="date" id="start_date" name="start_date" value="2024-01-01" required><br><br>
+
+        <label for="end_date">End:</label>
+        <input type="date" id="end_date" name="end_date" value="2024-01-02" required><br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+<footer class="footer">
+    <p>&copy; 2024 Pure Growth. All rights reserved.</p>
+    <p>Follow us on <a href="#">Instagram</a> | <a href="#">Facebook</a></p>
+</footer>
+</body>
+</html>
+

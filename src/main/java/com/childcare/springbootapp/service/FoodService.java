@@ -19,11 +19,6 @@ public class FoodService {
     @Autowired
     private ChildRepository childRepository;
 
-
-    public FoodService(FoodRepository foodRepository) {
-        this.foodRepository = foodRepository;
-    }
-
     public void saveFood(Food food, Long childId) {
         Child child = childRepository.findById(childId).orElseThrow(() -> new RuntimeException("Child not found"));
         food.setChild(child);

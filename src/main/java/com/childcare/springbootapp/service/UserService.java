@@ -2,6 +2,7 @@ package com.childcare.springbootapp.service;
 
 import com.childcare.springbootapp.model.User;
 import com.childcare.springbootapp.repository.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.Optional;
@@ -10,11 +11,8 @@ import java.util.Optional;
 @Service
 public class UserService {
 
-    private final UserRepository userRepository;
-
-    public UserService(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
+    @Autowired
+    private  UserRepository userRepository;
 
     public void saveUser(User user) {
         userRepository.save(user);

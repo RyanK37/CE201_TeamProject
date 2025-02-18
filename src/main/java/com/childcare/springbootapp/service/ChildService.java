@@ -17,10 +17,6 @@ public class ChildService {
     @Autowired
     private UserRepository userRepository;
 
-    public ChildService(ChildRepository childRepository) {
-        this.childRepository = childRepository;
-    }
-
     public void saveChild(Child child, Long userId) {
         User user = userRepository.findById(userId).orElseThrow(() -> new RuntimeException("User not found"));
         child.setUser(user);

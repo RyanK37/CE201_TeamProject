@@ -25,7 +25,7 @@
 
         <div class="children-cards-container">
             <div class="children-card" th:each="child : ${children}">
-                <a th:href="@{/children/childinfo(Id=${child.id})}" style="text-decoration: none">
+                <a th:href="@{/children/child_info(Id=${child.id})}" style="text-decoration: none">
                     <img th:src="${child.sex == 'Female' ? '/images/female cat.jpeg' : '/images/male cat.jpeg'}" alt="Child Image">
                     <h3 th:text="${child.name}">Child Name</h3>
                     <p th:text="${child.sex}">Gender</p>

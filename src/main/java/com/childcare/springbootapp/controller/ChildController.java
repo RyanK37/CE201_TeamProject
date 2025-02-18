@@ -80,29 +80,28 @@ public class ChildController {
 
     //==============================================================================
 
-    @GetMapping("/children/childinfo")
+    @GetMapping("/children/child_info")
     public String showChild(@RequestParam("Id") Long id, Model model) {
         Child child = childService.getChild(id);
         model.addAttribute("child", child);
-        return "childinfo";
+        return "child_info";
     }
 
-    @PostMapping("/children/childinfo/delete")
+    @PostMapping("/children/child_info/delete")
     public String deleteChild(@RequestParam Long childId) {
         Child child = childService.getChild(childId);
         User user = child.getUser();
-        System.out.println(user);
         if (user != null) {
-            childService.deleteChild(childId);  // Perform the deletion
-            return "redirect:/children?userId=" + user.getId();  // Redirect to the children page
+            childService.deleteChild(childId);
+            return "redirect:/children?userId=" + user.getId();
         }
-        return "redirect:/error";  // Redirect to error page if user not found
+        return "redirect:/error";
     }
 
 
     //==============================================================================
 
-    @GetMapping("/children/childinfo/{childId}/food")
+    @GetMapping("/children/child_info/{childId}/food")
     public String showFood(@PathVariable Long childId, Model model) {
         List<Food> all_food = foodService.getAllFoodsByChildId(childId);
         model.addAttribute("all_food", all_food);
@@ -110,34 +109,32 @@ public class ChildController {
         return "food";
     }
 
-    @PostMapping("/children/childinfo/food/filterFoodByDate")
+    @PostMapping("/children/child_info/food/filterFoodByDate")
     public String showFilterFood(@RequestParam Long childId, @RequestParam LocalDate start_date, @RequestParam LocalDate end_date, RedirectAttributes redirect) {
         List<Food> filter_food = foodService.getAllFoodsByDate(childId, start_date, end_date);
         int total_amount = foodService.totalAmount(filter_food);
         redirect.addFlashAttribute("total_amount", total_amount);
         redirect.addFlashAttribute("filter_food_by_date", filter_food);
         redirect.addFlashAttribute("childId", childId );
-        return "redirect:/children/childinfo/" + childId + "/food";
+        return "redirect:/children/child_info/" + childId + "/food";
     }
 
 
-    @PostMapping("/children/childinfo/food/filterFoodByType")
+    @PostMapping("/children/child_info/food/filterFoodByType")
     public String showFilterFood(@RequestParam Long childId, @RequestParam String filtertype, RedirectAttributes redirect ) {
         List<Food> filter_food = foodService.getAllFoodsByType(childId, filtertype);
         int total_amount = foodService.totalAmount(filter_food);
         redirect.addFlashAttribute("total_amount", total_amount);
         redirect.addFlashAttribute("filter_food_by_type", filter_food);
         redirect.addFlashAttribute("childId", childId );
-        System.out.println("filter_food_by_type: " + filter_food.size());
-        return "redirect:/children/childinfo/" + childId + "/food";
+        return "redirect:/children/child_info/" + childId + "/food";
     }
 
-    @PostMapping("/children/childinfo/food/addfood")
-    public String showFoodInfo(@RequestParam Long childId, @ModelAttribute Food food, Model model) {
+    @PostMapping("/children/child_info/food/add_food")
+    public String add_food(@RequestParam Long childId, @ModelAttribute Food food, Model model) {
         foodService.saveFood(food, childId);
-        return "redirect:/children/childinfo/" + childId + "/food";
+        return "redirect:/children/child_info/" + childId + "/food";
     }
-
     //==============================================================================
 
 

@@ -24,15 +24,15 @@
 
 
     <div class = "Foods" th:each = "food: ${all_food}">
-      <p th:text = "${food.name}">Name</p>
-      <p th:text= "${food.date}">Date</p>
+      <p th:text = "${food.getName()}">Name</p>
+      <p th:text= "${food.getDate()}">Date</p>
     </div><br><br>
 
     <!--///////////////////////////////////////////////////////////////////////// -->
 
     <div class="filter_food_by_date" th:if="${not #lists.isEmpty(filter_food_by_date)}" th:each="filter_food_by_date : ${filter_food_by_date}">
-      <p>Date: <span th:text="${filter_food_by_date.date}"></span></p>
-      <p>Name: <span th:text="${filter_food_by_date.name}"></span></p>
+      <p>Date: <span th:text="${filter_food_by_date.getDate()}"></span></p>
+      <p>Name: <span th:text="${filter_food_by_date.getName()}"></span></p>
     </div><br><br>
 
     <p th:if="${#lists.isEmpty(filter_food_by_date)}">No food found in the selected date range.</p>
@@ -40,13 +40,13 @@
 
     <!--///////////////////////////////////////////////////////////////////////// -->
 
-    <form th:action = "@{/children/childinfo/food/filterFoodByDate}" method="post">
+    <form th:action = "@{/children/child_info/food/}" method="post">
       <input type = "hidden" name = "childId" th:value = "${childId}">
 
       <label for="start_date">From:</label>
       <input type="date" id="start_date" name="start_date" value="2024-01-01" required><br><br>
 
-      <label for="end_date">Date:</label>
+      <label for="end_date">End:</label>
       <input type="date" id="end_date" name="end_date" value="2024-01-02" required><br><br>
 
       <button type="submit">Submit</button>
@@ -55,13 +55,13 @@
     <!--///////////////////////////////////////////////////////////////////////// -->
 
     <div class="filter_food_by_type" th:if="${not #lists.isEmpty(filter_food_by_type)}" th:each="filter_food_by_type : ${filter_food_by_type}">
-      <p>Name: <span th:text="${filter_food_by_type.name}"></span></p>
-      <p>Type: <span th:text="${filter_food_by_type.type}"></span></p>
+      <p>Name: <span th:text="${filter_food_by_type.getName()}"></span></p>
+      <p>Type: <span th:text="${filter_food_by_type.getType()}"></span></p>
     </div><br><br>
 
     <p th:if="${#lists.isEmpty(filter_food_by_type)}">No food found of this type.</p>
 
-    <form th:action = "@{/children/childinfo/food/filterFoodByType}" method="post">
+    <form th:action = "@{/children/child_info/food/filterFoodByType}" method="post">
       <input type = "hidden" name = "childId" th:value = "${childId}">
 
       <label for="filtertype">Type</label>
@@ -75,7 +75,7 @@
 
 <!--////////////////////////////////////////////////////////////////////////////////////////////////// -->
 
-    <form th:action="@{/children/childinfo/food/addfood}" method="post">
+    <form th:action="@{/children/child_info/food/add_food}" method="post">
       <input type="hidden" name = "childId" th:value = "${childId}">
 
       <label for="name">Food name:</label>
