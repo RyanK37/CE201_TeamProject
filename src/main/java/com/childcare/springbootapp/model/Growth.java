@@ -27,7 +27,6 @@ public class Growth {
     @JoinColumn(name = "childID", nullable = false)
     private Child child;
 
-
     public Long getId() {
         return id;
     }

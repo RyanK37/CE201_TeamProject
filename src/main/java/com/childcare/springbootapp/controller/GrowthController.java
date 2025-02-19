@@ -21,7 +21,7 @@ public class GrowthController {
     private GrowthService growthService;
 
     @GetMapping("/children/child_info/{childId}/growth")
-    public String child_info(@PathVariable Long childId, Model model) {
+    public String growth(@PathVariable Long childId, Model model) {
         List<Growth> all_growth_data = growthService.getAllGrowthDataByChildId(childId);
         model.addAttribute("all_growth_data", all_growth_data);
         model.addAttribute("child_id", childId);
@@ -29,7 +29,7 @@ public class GrowthController {
     }
 
     @PostMapping("/children/child_info/child/growth/add_growth")
-    public String addChild(@RequestParam Long child_id, @ModelAttribute Growth growth) {
+    public String addGrowth(@RequestParam Long child_id, @ModelAttribute Growth growth) {
         growthService.saveGrowth(growth, child_id);
         return "redirect:/children/child_info/" + child_id + "/growth";
     }

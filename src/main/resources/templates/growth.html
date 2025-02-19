@@ -22,11 +22,14 @@
     </nav>
 </header>
 
+    <!--///////////////////////////////////////////////////////-->
 
     <div class = "growth_data" th:each = "growth : ${all_growth_data}">
         <p>Height: <span th:text = "${growth.getHeight()}"></span></p>
         <p>Weight: <span th:text = "${growth.getWeight()}"></span></p>
     </div><br>
+
+    <!--///////////////////////////////////////////////////////-->
 
     <h1>Add growth data</h1>
     <form th:action = "@{/children/child_info/child/growth/add_growth}" method="post">
@@ -44,6 +47,8 @@
 
         <button type = "submit">Submit</button>
     </form><br><br>
+
+<!--///////////////////////////////////////////////////////-->
 
     <div class="filter_growth_date" th:if="${not #lists.isEmpty(filter_growth_data)}" th:each="filter_growth : ${filter_growth_data}">
         <p>Height: <span th:text = "${filter_growth.getHeight()}"></span></p>
@@ -65,6 +70,8 @@
 
         <button type="submit">Submit</button>
     </form>
+
+    <!--///////////////////////////////////////////////////////-->
 
 <footer class="footer">
     <p>&copy; 2024 Pure Growth. All rights reserved.</p>

@@ -37,7 +37,9 @@
     <p class="birthdate">Birthdate: <span th:text="${child.dateofbirth}">Raw Value</span></p>
     <div class="child-details-btn-container">
 
+      <a th:href="@{/children/child_info/{childId}/sleep(childId=${child.id})}">
       <button class="child-details-btn">Sleep Tracking</button>
+      </a>
 
       <a th:href="@{/children/child_info/{childId}/growth(childId=${child.id})}">
       <button class="child-details-btn">Growth Tracking</button>
