@@ -8,7 +8,7 @@ import com.childcare.springbootapp.repository.SleepRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -29,7 +29,8 @@ public class SleepService {
         return sleepRepository.findAllByChildId(childId);
     }
 
-    public List<Sleep> getSleepByDate(Long childId, LocalDate start, LocalDate end) {
-        return sleepRepository.findAllByChildId(childId);
+    public List<Sleep> getSleepByDate(Long childId, LocalDateTime startOfDay, LocalDateTime endOfDay) {
+        return sleepRepository.findByChildIdAndStartTimeBetween(childId, startOfDay, endOfDay);
     }
+
 }

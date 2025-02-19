@@ -25,8 +25,9 @@
     <div class = "sleep_data" th:each = "sleep : ${sleep_data}">
         <p>Date: <span th:text = "${sleep.getStartTime()}"></span></p>
         <p>Time Period: <span th:text = "${sleep.getTimePeriodHours()}"></span> hours and <span th:text = "${sleep.getTimePeriodMinutes()}"></span> minutes</p>
-    </div>
+    </div><br>
 
+    <h2>Adding sleeping data</h2>
     <form th:action = "@{/children/child_info/child/sleep/add_sleep}" method="post">
         <input type="hidden" name = "child_id" th:value = "${child_id}">
 
@@ -37,10 +38,41 @@
         <input type = "datetime-local" id = "end_time" name = "end_time" required><br>
 
         <button type="submit">Submit</button>
+    </form><br><br>
+
+    <div class="sleep_by_date" th:each = "sleep : ${sleep_by_date}">
+        <p>Date: <span th:text = "${sleep.getStartTime()}"></span></p>
+        <p>Time Period: <span th:text = "${sleep.getTimePeriodHours()}"></span> hours and <span th:text = "${sleep.getTimePeriodMinutes()}"></span> minutes</p>
+    </div>
+
+    <h2>Search sleeping data by date</h2>
+    <form th:action = "@{/children/child_info/child/sleep/search_sleep_date}" method="post">
+        <input type = "hidden" name="child_id" th:value = "${child_id}">
+
+        <label for = "date">Search by Date:</label>
+        <input type = "date" id="date" name="date" required><br>
+
+        <button type="submit">Submit</button>
+    </form><br><br>
+
+
+    <div class="filter_sleep" th:each = "sleep : ${filter_sleep}">
+        <p>Date: <span th:text = "${sleep.getStartTime()}"></span></p>
+        <p>Time Period: <span th:text = "${sleep.getTimePeriodHours()}"></span> hours and <span th:text = "${sleep.getTimePeriodMinutes()}"></span> minutes</p>
+    </div>
+
+    <h2>Filter sleeping data by date</h2>
+    <form th:action = "@{/children/child_info/child/sleep/filter_sleep_date}" method="post">
+        <input type = "hidden" name="child_id" th:value = "${child_id}">
+
+        <label for = "start_date">From:</label>
+        <input type = "date" id="start_date" name="start" required><br>
+
+        <label for = "end_date">To:</label>
+        <input type = "date" id="end_date" name="end" required><br>
+
+        <button type="submit">Submit</button>
     </form>
-
-
-
 
 
 

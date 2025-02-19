@@ -1,7 +1,6 @@
 package com.childcare.springbootapp.controller;
 
 import com.childcare.springbootapp.model.Sleep;
-
 import com.childcare.springbootapp.service.SleepService;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,9 +9,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-
 import java.time.Duration;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -44,6 +43,24 @@ public class SleepController {
         sleep.setTimePeriodMinutes(minutes);
 
         sleepService.saveSleep(sleep, child_id);
+        return "redirect:/children/child_info/" + child_id + "/sleep";
+    }
+
+    @PostMapping("/children/child_info/child/sleep/search_sleep_date")
+    public String searchSleepDate(@RequestParam Long child_id, @RequestParam LocalDate date, RedirectAttributes redirectAttributes) {
+        LocalDateTime startOfDay = date.atStartOfDay();
+        LocalDateTime endOfDay = date.atTime(23, 59, 59);
+        List <Sleep> sleep_data = sleepService.getSleepByDate(child_id, startOfDay, endOfDay);
+        redirectAttributes.addFlashAttribute("sleep_by_date", sleep_data);
+        return "redirect:/children/child_info/" + child_id + "/sleep";
+    }
+
+    @PostMapping("/children/child_info/child/sleep/filter_sleep_date")
+    public String filterSleepDate(@RequestParam Long child_id, @RequestParam LocalDate start, @RequestParam LocalDate end, RedirectAttributes redirectAttributes) {
+        LocalDateTime start_day  = start.atStartOfDay();
+        LocalDateTime end_day  = end.atTime(23, 59, 59);
+        List <Sleep> sleep_data = sleepService.getSleepByDate(child_id, start_day, end_day);
+        redirectAttributes.addFlashAttribute("filter_sleep", sleep_data);
         return "redirect:/children/child_info/" + child_id + "/sleep";
     }
 }
