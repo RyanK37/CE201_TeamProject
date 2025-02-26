@@ -3,6 +3,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    transition: all 0.3s ease;
 }
 
 /* Body styles */
@@ -10,9 +11,10 @@ body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    font-family: Arial, sans-serif;
+    font-family: 'Roboto', sans-serif;
     line-height: 1.6;
-    background: white;
+    background-color: #f7f7f7; /* Light background */
+    color: #333; /* Dark text for readability */
 }
 
 /* Banner Styles */
@@ -22,8 +24,9 @@ body {
     justify-content: space-between;
     background-color: black;
     color: white;
-    padding: 0px 20px;
+    padding: 10px 20px;
     height: 100px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
 }
 
 .logo-container {
@@ -31,13 +34,14 @@ body {
 }
 
 .logo {
-    height: 120px;
+    height: 90px;
     width: auto;
 }
 
 .banner h1 {
     font-size: 2.5rem;
     margin-left: 20px;
+    color: #00ffbb;
 }
 
 /* Navigation bar styles */
@@ -59,14 +63,14 @@ body {
     font-size: 1.2rem;
     padding: 10px 15px;
     display: block;
-    transition: background-color 0.3s ease;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .nav-bar ul li a:hover {
-    background-color: #444;  /* Darker background on hover */
+    background-color: #00ffbb;
+    color: #fff;
     border-radius: 5px;
 }
-
 /* Tips Grid Layout Styles */
 .tips-grid {
     display: grid;
@@ -111,10 +115,132 @@ body {
     font-weight: bold;
     margin: 10px 0;
 }
+/* Hero Section */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Full page height */
+    background-image: url('/images/Familypicture.jpeg');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+.hero-content {
+    max-width: 1000px;
+    background-color: rgb(63, 63, 63); /* Dark overlay for readability */
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.hero h2 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color: #ffffff; /* Gold color */
+}
+
+.hero p {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+/* Fix the background image so it never moves */
+.about-page {
+    position: fixed; /* Keeps background in place */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-image: url('../images/Background image.webp');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax effect */
+    z-index: -1; /* Push behind content */
+}
+
+/* Dark overlay for readability */
+.about-page::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+/* Main scrolling content */
+.about-content {
+    position: absolute;
+    z-index: 1; /* Keeps text on top */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 100px 20px;
+    height: 100vh;
+    overflow-y: auto; /* Enables scrolling for text only */
+}
+
+/* Text Sections that scroll over the fixed background */
+.about-content,
+.brand-story,
+.mission,
+.cta {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.8); /* Light background for contrast */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgb(253, 0, 21);
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Smooth fade-in animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section Headings */
+.about-content,
+.brand-story h2,
+.mission h2,
+.cta h2 {
+    color: #004d7a;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Call-to-Action (CTA) */
+.cta {
+    text-align: center;
+    background-color: #004d7a;
+    color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgb(253, 0, 1);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .about-page {
+        background-attachment: scroll; /* Fix for mobile */
+    }
+    .about-content,
+    .brand-story,
+    .mission,
+    .cta {
+        padding: 20px;
+        margin: 30px auto;
+    }
+}
+
 
 /* Footer Styles */
 .footer {
-    background-color: black;
+    background-color: Black;
     color: white;
     padding: 20px 0;
     text-align: center;
@@ -127,56 +253,39 @@ body {
 }
 
 .footer a {
-    color: #ffd700;
+    color: White;
     text-decoration: none;
     transition: color 0.3s ease;
 }
 
 .footer a:hover {
     text-decoration: underline;
-    color: #ffcc00;
+    color: #00ffbb;
 }
 
-/* Responsive Design */
+/* Mobile Responsiveness */
 @media screen and (max-width: 768px) {
-    .slideshow-container {
-        width: 95%; /* Adjusts width on smaller screens */
+    .hero {
+        height: 50vh; /* Hero section takes half the height on small screens */
     }
 
-    .sign-in-container {
-        padding: 20px;
-        width: 90%;
-    }
-    
-    .sign-in-page {
-        height: 100%; /* Ensure it takes full height on small screens */
+    .hero-content {
+        padding: 15px;
     }
 
-    /* Adjust tips grid for smaller screens */
+    .cta-btn {
+        font-size: 1rem;
+        padding: 10px 20px;
+    }
+
     .tips-grid {
-        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Ensure the grid adapts better to smaller screens */
-        gap: 10px;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 15px;
     }
 
     .tip-item img {
-        height: 150px; /* Make images shorter on small screens */
+        height: 150px;
     }
-}
-
-/* Centered Image Styling */
-.centered-image-container {
-    display: flex; /* Enable flexbox for centering */
-    justify-content: center; /* Horizontally center the image */
-    align-items: center; /* Vertically center the image */
-    height: calc(100vh - 100px - 60px); /* Full viewport height minus header and footer heights */
-    background-color: #f9f9f9; /* Optional: Light background for contrast */
-}
-
-.centered-image {
-    max-width: 80%; /* Adjust as needed to fit the page */
-    max-height: 80%;
-    border-radius: 10px; /* Optional: Rounded corners */
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); /* Optional: Subtle shadow for aesthetics */
 }
 
 /* Sign In Page Styles */
@@ -185,14 +294,13 @@ body {
     justify-content: center;
     align-items: center;
     height: calc(100vh - 100px); /* Ensure it fits below the header */
-    background-color: #f5f5f5; /* Optional: Light background color */
+    background-image: url('../images/Background image.webp');
 }
 
 .register-signin-container {
     display: flex;
     justify-content: center;
     align-items: center;
-
     background-color: #f4f7fc; /* Light background */
 }
 
@@ -230,7 +338,6 @@ body {
     margin-bottom: 8px;
 }
 
-
 .register-signin-box .form-group input {
     width: 100%;
     padding: 12px;
@@ -262,9 +369,8 @@ body {
 }
 
 .register-signin-box .submit-btn:hover {
-    background-color: #4a8bbf; /* Slightly darker blue */
+    background-color: #4a8bbf;
 }
-
 /* Link for Switching Between Register and Sign In */
 .register-signin-box .signup-link {
     margin-top: 20px;
@@ -298,10 +404,6 @@ body {
         font-size: 1rem;
     }
 }
-
-
-/*=========================================================================*/
-
 .children-cards-container {
     display: flex;
     flex-wrap: wrap;
@@ -459,7 +561,7 @@ body {
 
 .child-details {
     width: 350px;
-    background: #ffffff;
+    background-image: url('../images/Light Brownimage.jpg');
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
     border-radius: 10px;
     padding: 20px;
