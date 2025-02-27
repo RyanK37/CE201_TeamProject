@@ -1,48 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pure Growth</title>
-    <link rel="stylesheet" href="/css/style.css">
-  </head>
-  <body>
-    <header class="banner">
-      <div class="logo-container">
-        <img src="/images/logo.png" alt="Pure Growth Logo" class="logo">
-      </div>
-      <h1>Pure Growth</h1>
-      <nav class="nav-bar">
-        <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/about">About</a></li>
-          <li><a href="/signin">Sign in</a></li>
-          <li><a href="/tips">Tips</a></li>
-        </ul>
-      </nav>
-    </header>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pure Growth - Food</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="food-page">
+<header class="banner">
+  <div class="logo-container">
+    <img src="/images/logo.png" alt="Pure Growth Logo" class="logo">
+  </div>
+  <h1>Pure Growth</h1>
+  <nav class="nav-bar">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/signin">Sign in</a></li>
+      <li><a href="/tips">Tips</a></li>
+    </ul>
+  </nav>
+</header>
 
+<div class="content-wrapper">
+  <!-- Food Data Display Section -->
+  <div class="food-box">
+    <h2>Food Data</h2>
+    <div class="Foods" th:each="food: ${all_food}">
+      <p th:text="${food.getName()}">Name</p>
+      <p th:text="${food.getDate()}">Date</p>
+    </div>
+  </div>
 
-    <div class = "Foods" th:each = "food: ${all_food}">
-      <p th:text = "${food.getName()}">Name</p>
-      <p th:text= "${food.getDate()}">Date</p>
-    </div><br><br>
-
-    <!--///////////////////////////////////////////////////////////////////////// -->
-
+  <!-- Filter by Date Section -->
+  <div class="food-box">
+    <h2>Filter Food by Date</h2>
     <div class="filter_food_by_date" th:if="${not #lists.isEmpty(filter_food_by_date)}" th:each="filter_food_by_date : ${filter_food_by_date}">
       <p>Date: <span th:text="${filter_food_by_date.getDate()}"></span></p>
       <p>Name: <span th:text="${filter_food_by_date.getName()}"></span></p>
-    </div><br><br>
-
+    </div>
     <p th:if="${#lists.isEmpty(filter_food_by_date)}">No food found in the selected date range.</p>
 
-
-    <!--///////////////////////////////////////////////////////////////////////// -->
-
-    <form th:action = "@{/children/child_info/food/}" method="post">
-      <input type = "hidden" name = "childId" th:value = "${childId}">
-
+    <form th:action="@{/children/child_info/food/}" method="post">
+      <input type="hidden" name="childId" th:value="${childId}">
       <label for="start_date">From:</label>
       <input type="date" id="start_date" name="start_date" value="2024-01-01" required><br><br>
 
@@ -51,19 +51,19 @@
 
       <button type="submit">Submit</button>
     </form>
+  </div>
 
-    <!--///////////////////////////////////////////////////////////////////////// -->
-
+  <!-- Filter by Type Section -->
+  <div class="food-box">
+    <h2>Filter Food by Type</h2>
     <div class="filter_food_by_type" th:if="${not #lists.isEmpty(filter_food_by_type)}" th:each="filter_food_by_type : ${filter_food_by_type}">
       <p>Name: <span th:text="${filter_food_by_type.getName()}"></span></p>
       <p>Type: <span th:text="${filter_food_by_type.getType()}"></span></p>
-    </div><br><br>
-
+    </div>
     <p th:if="${#lists.isEmpty(filter_food_by_type)}">No food found of this type.</p>
 
-    <form th:action = "@{/children/child_info/food/filterFoodByType}" method="post">
-      <input type = "hidden" name = "childId" th:value = "${childId}">
-
+    <form th:action="@{/children/child_info/food/filterFoodByType}" method="post">
+      <input type="hidden" name="childId" th:value="${childId}">
       <label for="filtertype">Type</label>
       <select id="filtertype" name="filtertype" required>
         <option value="Solid">Solid</option>
@@ -71,12 +71,13 @@
       </select><br><br>
       <button type="submit">Submit</button>
     </form>
+  </div>
 
-
-<!--////////////////////////////////////////////////////////////////////////////////////////////////// -->
-
+  <!-- Add New Food Entry Section -->
+  <div class="food-box">
+    <h2>Add New Food Entry</h2>
     <form th:action="@{/children/child_info/food/add_food}" method="post">
-      <input type="hidden" name = "childId" th:value = "${childId}">
+      <input type="hidden" name="childId" th:value="${childId}">
 
       <label for="name">Food name:</label>
       <input type="text" id="name" name="name" required><br><br>
@@ -88,15 +89,15 @@
       <input type="time" id="time" name="time" required><br><br>
 
       <label for="type">Type:</label>
-      <select  id="type" name="type" required>
-        <option value = "Solid">Solid</option>
-        <option value = "Liquid">Liquid</option>
+      <select id="type" name="type" required>
+        <option value="Solid">Solid</option>
+        <option value="Liquid">Liquid</option>
       </select><br><br>
 
       <label for="quantity">Quantity:</label>
       <input type="number" id="quantity" name="quantity" required><br><br>
 
-      <label for="amount">Amount ate:</label>
+      <label for="amount">Amount eaten:</label>
       <select id="amount" name="amount" required>
         <option value="0.0">None</option>
         <option value="0.25">Some</option>
@@ -107,13 +108,12 @@
 
       <button type="submit">Submit</button>
     </form>
+  </div>
+</div>
 
-    <!--///////////////////////////////////////////////////////////////////////// -->
-
-    <footer class="footer">
-      <p>&copy; 2024 Pure Growth. All rights reserved.</p>
-      <p>Follow us on <a href="#">Instagram</a> | <a href="#">Facebook</a></p>
-    </footer>
-  </body>
+<footer class="footer">
+  <p>&copy; 2024 Pure Growth. All rights reserved.</p>
+  <p>Follow us on <a href="#">Instagram</a> | <a href="#">Facebook</a></p>
+</footer>
+</body>
 </html>
-

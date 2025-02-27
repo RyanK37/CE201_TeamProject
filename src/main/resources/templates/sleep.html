@@ -22,66 +22,78 @@
     </nav>
 </header>
 
-    <div class = "sleep_data" th:each = "sleep : ${sleep_data}">
-        <p>Date: <span th:text = "${sleep.getStartTime()}"></span></p>
-        <p>Time Period: <span th:text = "${sleep.getTimePeriodHours()}"></span> hours and <span th:text = "${sleep.getTimePeriodMinutes()}"></span> minutes</p>
-    </div><br>
+<!-- Sleep Data Section -->
+<section class="sleep-section">
+    <div class="sleep-container">
+        <h2 class="sleep-title">Sleep Data</h2>
 
-    <h2>Adding sleeping data</h2>
-    <form th:action = "@{/children/child_info/child/sleep/add_sleep}" method="post">
-        <input type="hidden" name = "child_id" th:value = "${child_id}">
+        <!-- Display Current Sleep Data -->
+        <div class="sleep_data" th:each="sleep : ${sleep_data}">
+            <p>Date: <span th:text="${sleep.getStartTime()}"></span></p>
+            <p>Time Period: <span th:text="${sleep.getTimePeriodHours()}"></span> hours and <span th:text="${sleep.getTimePeriodMinutes()}"></span> minutes</p>
+        </div><br>
 
-        <label for = "start_time">Start Sleep:</label>
-        <input type = "datetime-local" id ="start_time" name = "start_time" required><br>
+        <!-- Adding Sleeping Data Form -->
+        <h2>Adding Sleeping Data</h2>
+        <form th:action="@{/children/child_info/child/sleep/add_sleep}" method="post">
+            <input type="hidden" name="child_id" th:value="${child_id}">
 
-        <label for = "end_time">Woke Up:</label>
-        <input type = "datetime-local" id = "end_time" name = "end_time" required><br>
+            <label for="start_time">Start Sleep:</label>
+            <input type="datetime-local" id="start_time" name="start_time" required><br>
 
-        <button type="submit">Submit</button>
-    </form><br><br>
+            <label for="end_time">Woke Up:</label>
+            <input type="datetime-local" id="end_time" name="end_time" required><br>
 
-    <div class="sleep_by_date" th:each = "sleep : ${sleep_by_date}">
-        <p>Date: <span th:text = "${sleep.getStartTime()}"></span></p>
-        <p>Time Period: <span th:text = "${sleep.getTimePeriodHours()}"></span> hours and <span th:text = "${sleep.getTimePeriodMinutes()}"></span> minutes</p>
+            <button type="submit">Submit</button>
+        </form><br><br>
+
+        <!-- Display Sleep Data by Date -->
+        <div class="sleep_by_date" th:each="sleep : ${sleep_by_date}">
+            <p>Date: <span th:text="${sleep.getStartTime()}"></span></p>
+            <p>Time Period: <span th:text="${sleep.getTimePeriodHours()}"></span> hours and <span th:text="${sleep.getTimePeriodMinutes()}"></span> minutes</p>
+        </div>
+
+        <!-- Search Sleep Data by Date -->
+        <h2>Search Sleeping Data by Date</h2>
+        <form th:action="@{/children/child_info/child/sleep/search_sleep_date}" method="post">
+            <input type="hidden" name="child_id" th:value="${child_id}">
+
+            <label for="date">Search by Date:</label>
+            <input type="date" id="date" name="date" required><br>
+
+            <button type="submit">Submit</button>
+        </form><br><br>
+
+        <!-- Filter Sleep Data -->
+        <div class="filter_sleep" th:each="sleep : ${filter_sleep}">
+            <p>Date: <span th:text="${sleep.getStartTime()}"></span></p>
+            <p>Time Period: <span th:text="${sleep.getTimePeriodHours()}"></span> hours and <span th:text="${sleep.getTimePeriodMinutes()}"></span> minutes</p>
+        </div>
+
+        <!-- Filter Sleep Data Form -->
+        <h2>Filter Sleeping Data by Date</h2>
+        <form th:action="@{/children/child_info/child/sleep/filter_sleep_date}" method="post">
+            <input type="hidden" name="child_id" th:value="${child_id}">
+
+            <label for="start_date">From:</label>
+            <input type="date" id="start_date" name="start" required><br>
+
+            <label for="end_date">To:</label>
+            <input type="date" id="end_date" name="end" required><br>
+
+            <button type="submit">Submit</button>
+        </form>
+
+        <!-- Sleep Pattern Chart -->
+        <h2>Sleep Pattern Chart</h2>
+        <canvas id="sleepChart" width="400" height="200"></canvas>
     </div>
-
-    <h2>Search sleeping data by date</h2>
-    <form th:action = "@{/children/child_info/child/sleep/search_sleep_date}" method="post">
-        <input type = "hidden" name="child_id" th:value = "${child_id}">
-
-        <label for = "date">Search by Date:</label>
-        <input type = "date" id="date" name="date" required><br>
-
-        <button type="submit">Submit</button>
-    </form><br><br>
-
-
-    <div class="filter_sleep" th:each = "sleep : ${filter_sleep}">
-        <p>Date: <span th:text = "${sleep.getStartTime()}"></span></p>
-        <p>Time Period: <span th:text = "${sleep.getTimePeriodHours()}"></span> hours and <span th:text = "${sleep.getTimePeriodMinutes()}"></span> minutes</p>
-    </div>
-
-    <h2>Filter sleeping data by date</h2>
-    <form th:action = "@{/children/child_info/child/sleep/filter_sleep_date}" method="post">
-        <input type = "hidden" name="child_id" th:value = "${child_id}">
-
-        <label for = "start_date">From:</label>
-        <input type = "date" id="start_date" name="start" required><br>
-
-        <label for = "end_date">To:</label>
-        <input type = "date" id="end_date" name="end" required><br>
-
-        <button type="submit">Submit</button>
-    </form>
-
-
-
-
-
+</section>
 
 <footer class="footer">
     <p>&copy; 2024 Pure Growth. All rights reserved.</p>
     <p>Follow us on <a href="#">Instagram</a> | <a href="#">Facebook</a></p>
 </footer>
+
 </body>
 </html>

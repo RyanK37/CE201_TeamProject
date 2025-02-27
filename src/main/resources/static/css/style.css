@@ -250,7 +250,7 @@ body {
     color: white;
     padding: 20px;
     border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(253, 232, 0, 0.84);
+    box-shadow:0 4px 10px rgba(253, 232, 0, 0.84);
 }
 
 /* Responsive Design */
@@ -708,5 +708,207 @@ body {
 .delete-denied-btn {
     background-color: gray;
     color: white;
+}/* Add background image for the whole page */
+body {
+    background-image:  url('../images/Baby blue bacground.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: Arial, sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 0;
 }
+
+/* Sleep Section Styling */
+.sleep-section {
+    padding: 50px 20px;
+    background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent background */
+    max-width: 1200px;
+    margin: 0 auto;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Sleep Container */
+.sleep-container {
+    text-align: center;
+}
+
+/* Title Styling */
+.sleep-title {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #333;
+    font-weight: bold;
+}
+
+/* Sleep Data and Forms inside a Box */
+.sleep-box {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Sleep Form Inputs */
+input[type="datetime-local"],
+input[type="date"] {
+    padding: 10px;
+    font-size: 1rem;
+    width: 100%;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button[type="submit"] {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background-color: #45a049;
+}
+
+/* Hover Effects for Sleep Cards */
+.sleep-card {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    text-align: center;
+    margin: 15px;
+    padding: 20px;
+}
+
+.sleep-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.sleep-card-title {
+    font-size: 1.5rem;
+    color: #333;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.sleep-card-text {
+    font-size: 1rem;
+    color: #666;
+    padding: 0 20px 20px;
+    line-height: 1.5;
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 768px) {
+    .sleep-title {
+        font-size: 2rem;
+    }
+
+    .sleep-description {
+        font-size: 1rem;
+    }
+
+    .sleep-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .sleep-container {
+        padding: 20px;
+    }
+}
+
+.sleep-card-text {
+    font-size: 1rem;
+    color: #666;
+    padding: 0 20px 20px;
+    line-height: 1.5;
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 768px) {
+    .sleep-title {
+        font-size: 2rem;
+    }
+
+    .sleep-description {
+        font-size: 1rem;
+    }
+
+    .sleep-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+/* General Styling for Food Page */
+body.food-page {
+    background-image: url('../images/Baby blue bacground.jpg');
+    background-size: cover;
+    background-position: center;
+    font-family: Arial, sans-serif;
+    color: #171515;
+    margin: 0;
+    padding: 0;
+}
+
+.content-wrapper {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent background */
+    border-radius: 10px;
+}
+
+.food-box {
+    background-color:#ffefba;
+    margin: 20px 0;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.food-box h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.food-box p {
+    font-size: 18px;
+}
+
+.food-box form {
+    display: flex;
+    flex-direction: column;
+}
+
+.food-box form input,
+.food-box form select,
+.food-box form button {
+    padding: 10px;
+    margin-bottom: 15px;
+    font-size: 16px;
+    border: 1px solid #fff;
+    border-radius: 5px;
+}
+
+.food-box form button {
+    background-color: #008CBA;
+    color: white;
+    cursor: pointer;
+}
+
+.food-box form button:hover {
+    background-color: #005f73;
+}
+
+
 
