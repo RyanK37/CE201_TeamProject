@@ -56,7 +56,10 @@ public class UserController {
 
 
     @GetMapping("/signin")
-    public String signin() {
+    public String signin(@SessionAttribute(required = false) User loggedInUser) {
+        if (loggedInUser != null) {
+            return "redirect:/children";
+        }
         return "signin";
     }
 
