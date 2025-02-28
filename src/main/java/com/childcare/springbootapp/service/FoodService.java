@@ -37,6 +37,9 @@ public class FoodService {
         return foodRepository.findByChildIdAndType(childId, type);
     }
 
+    public void deleteFood(Long id) {
+        foodRepository.deleteById(id);
+    }
 
     public int totalAmount(List<Food> foods) {
         int total_amount = 0;

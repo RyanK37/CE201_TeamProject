@@ -139,6 +139,12 @@ public class ChildController {
         foodService.saveFood(food, childId);
         return "redirect:/children/child_info/" + childId + "/food";
     }
+
+    @PostMapping("/children/child_info/food/delete_food")
+    public String deleteFood(@RequestParam Long food_id, @RequestParam Long childId) {
+        foodService.deleteFood(food_id);
+        return "redirect:/children/child_info/" + childId + "/food";
+    }
     //==============================================================================
 
 //    @PostMapping("/testingPDF")
