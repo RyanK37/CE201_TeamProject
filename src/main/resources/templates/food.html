@@ -127,9 +127,9 @@
     }
   });
 
-  // Step 2: Extract data for Chart.js
-  const xValues = Object.keys(aggregatedData); // Food names
-  const yValues = Object.values(aggregatedData); // Summed quantities
+
+  const xValues = Object.keys(aggregatedData);
+  const yValues = Object.values(aggregatedData);
 
   const barColors = ["#b91d47", "#00aba9", "#2b5797", "#e8c3b9", "#1e7145"];
   new Chart("myChart", {
