@@ -6,6 +6,8 @@ import com.childcare.springbootapp.model.User;
 import com.childcare.springbootapp.service.ChildService;
 import com.childcare.springbootapp.service.FoodService;
 import com.childcare.springbootapp.service.UserService;
+import com.itextpdf.text.*;
+import com.itextpdf.text.pdf.PdfWriter;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -14,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 
+import java.io.FileOutputStream;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -127,6 +130,7 @@ public class ChildController {
         redirect.addFlashAttribute("total_amount", total_amount);
         redirect.addFlashAttribute("filter_food_by_type", filter_food);
         redirect.addFlashAttribute("childId", childId );
+        System.out.println(filter_food.size());
         return "redirect:/children/child_info/" + childId + "/food";
     }
 
@@ -136,6 +140,19 @@ public class ChildController {
         return "redirect:/children/child_info/" + childId + "/food";
     }
     //==============================================================================
+
+//    @PostMapping("/testingPDF")
+//    public String generate_pdf(){
+//        Document document = new Document();
+//        PdfWriter.getInstance(document, new FileOutputStream("iTextHelloWorld.pdf"));
+//
+//        document.open();
+//        Font font = FontFactory.getFont(FontFactory.COURIER, 16, BaseColor.BLACK);
+//        Chunk chunk = new Chunk("Hello World", font);
+//
+//        document.add(chunk);
+//        document.close();
+//
 
 
 

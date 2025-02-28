@@ -575,7 +575,7 @@ body {
     margin-right: 10px;
 }
 
-.new-child-form-group input {
+.new-child-form-group input, select {
     flex: 2;
     padding: 8px;
     border: 1px solid #ccc;
