@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pure Growth - Food</title>
   <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
 </head>
 <body class="food-page">
 <header class="banner">
@@ -56,9 +57,9 @@
   <!-- Filter by Type Section -->
   <div class="food-box">
     <h2>Filter Food by Type</h2>
-    <div class="filter_food_by_type" th:if="${not #lists.isEmpty(filter_food_by_type)}" th:each="filter_food_by_type : ${filter_food_by_type}">
-      <p>Name: <span th:text="${filter_food_by_type.getName()}"></span></p>
-      <p>Type: <span th:text="${filter_food_by_type.getType()}"></span></p>
+    <div class="filter_food_by_type" th:if="${not #lists.isEmpty(filter_food_by_type)}" th:each="filter_food_by_type_each : ${filter_food_by_type}">
+      <p>Name: <span th:text="${filter_food_by_type_each.getName()}"></span></p>
+      <p>Type: <span th:text="${filter_food_by_type_each.getType()}"></span></p>
     </div>
     <p th:if="${#lists.isEmpty(filter_food_by_type)}">No food found of this type.</p>
 
@@ -110,6 +111,39 @@
     </form>
   </div>
 </div>
+
+<canvas id="myChart" style="width:100%;max-width:600px"></canvas>
+
+<script th:inline = "javascript"  >
+  const data = /*[[${filter_food_by_type}]]*/ [];
+  const aggregatedData = {};
+
+  data.forEach(item => {
+    const name = item.name.trim();
+    if (aggregatedData[name]) {
+      aggregatedData[name] += item.quantity;
+    } else {
+      aggregatedData[name] = item.quantity;
+    }
+  });
+
+  // Step 2: Extract data for Chart.js
+  const xValues = Object.keys(aggregatedData); // Food names
+  const yValues = Object.values(aggregatedData); // Summed quantities
+
+  const barColors = ["#b91d47", "#00aba9", "#2b5797", "#e8c3b9", "#1e7145"];
+  new Chart("myChart", {
+    type: "pie",
+    data: {
+      labels: xValues,
+      datasets: [{
+        backgroundColor: barColors,
+        data: yValues
+      }]
+    },
+  });
+</script>
+
 
 <footer class="footer">
   <p>&copy; 2024 Pure Growth. All rights reserved.</p>
