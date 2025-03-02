@@ -41,7 +41,6 @@ public class DiaperChangeService {
     public Map<String, Long> getDiaperChangeCountByType(Long childId) {
         List<DiaperChange> diaperChanges = diaperChangeRepository.findAllByChildId(childId);
 
-        // Group by type and count occurrences
         return diaperChanges.stream()
                 .collect(Collectors.groupingBy(DiaperChange::getType, Collectors.counting()));
     }
@@ -49,11 +48,19 @@ public class DiaperChangeService {
     public Map<LocalDateTime, Long> getDailyDiaperChangeCounts(Long childId) {
         List<DiaperChange> diaperChanges = diaperChangeRepository.findAllByChildId(childId);
 
-        // Group by date and count occurrences
         return diaperChanges.stream()
                 .collect(Collectors.groupingBy(
                         diaperChange -> diaperChange.getTimestamp().toLocalDate().atStartOfDay(),
                         Collectors.counting()
                 ));
     }
+
+    public boolean deleteDiaperChangeById(Long id) {
+        if (diaperChangeRepository.existsById(id)) { // Check if the record exists
+            diaperChangeRepository.deleteById(id); // Delete the record
+            return true;
+        }
+        return false; // Return false if the record does not exist
+    }
+
 }

@@ -1,13 +1,11 @@
 package com.childcare.springbootapp.controller;
 
-import com.childcare.springbootapp.model.Child;
-import com.childcare.springbootapp.model.Food;
-import com.childcare.springbootapp.model.Medication;
-import com.childcare.springbootapp.model.User;
+import com.childcare.springbootapp.model.*;
 import com.childcare.springbootapp.service.ChildService;
 import com.childcare.springbootapp.service.FoodService;
 import com.childcare.springbootapp.service.UserService;
 import com.childcare.springbootapp.service.MedicationService;
+import com.childcare.springbootapp.service.DiaperChangeService;
 import com.itextpdf.text.*;
 import com.itextpdf.text.pdf.PdfWriter;
 import jakarta.servlet.http.HttpServletResponse;
@@ -40,6 +38,8 @@ public class ChildController {
     @Autowired
     private MedicationService MedicationService;
 
+    @Autowired
+    private DiaperChangeService diaperChangeService;  // Inject Diaper Service
 
     @GetMapping("/children")
     public String viewChildren(HttpSession session,Model model) {
@@ -186,4 +186,21 @@ public class ChildController {
 
         return "medication"; // This will link to a Thymeleaf template named "medication.html"
     }
+    @GetMapping("/children/child_info/{childId}/diaper")
+    public String showDiaperChangePage(@PathVariable Long childId, Model model) {
+        Child child = childService.getChild(childId);  // Fetch child details
+        if (child == null) {
+            model.addAttribute("error", "Child not found.");
+            return "error"; // Redirect to error page if child not found
+        }
+
+        List<DiaperChange> diaperChanges = diaperChangeService.getAllDiaperChangesByChildId(childId);
+        List<Child> children = childService.getAllChildren();  // Fetch all children
+        model.addAttribute("children", children);
+        model.addAttribute("child", child);
+        model.addAttribute("diaperChanges", diaperChanges);
+        return "diaperchange";  // This should be your Thymeleaf HTML file (diaperchange.html)
+    }
+
+
 }

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diaper Change Tracking</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="banner">
+    <div class="logo-container">
+        <img src="/images/logo.png" alt="Pure Growth Logo" class="logo">
+    </div>
+    <h1>Pure Growth</h1>
+    <nav class="nav-bar">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/signin">Sign in</a></li>
+            <li><a href="/tips">Tips</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="diaper-section">
+    <div class="diaper-container">
+        <h2>Diaper Change Data</h2>
+
+        <!-- Form to record diaper changes -->
+        <form class="diaper-form" onsubmit="submitDiaperChange(event)">
+            <label for="childSelect">Child Name:</label>
+            <select id="childSelect" name="childSelect" disabled>
+                <option th:each="child : ${children}"
+                        th:if="${child.id == childId}"
+                        th:value="${child.id}"
+                        th:text="${child.name}"
+                        selected>
+                </option>
+            </select>
+            <br>
+            <input type="hidden" id="childId" name="childId" th:value="${childId}">
+
+            <label for="type">Diaper Type:</label>
+            <select id="type">
+                <option value="Wet">Wet</option>
+                <option value="Soiled">Soiled</option>
+                <option value="Mixed">Mixed</option>
+                <option value="Dry">Dry</option>
+            </select>
+            <br>
+            <label for="timestamp">Timestamp:</label>
+            <input type="datetime-local" id="timestamp" name="timestamp" required>
+            <br>
+            <button type="submit">Record Diaper Change</button>
+        </form>
+
+        <!-- Table to display recorded diaper changes -->
+        <h2>Recorded Diaper Changes</h2>
+        <table id="diaperChangeTable">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Type</th>
+                <th>Timestamp</th>
+                <th>Actions</th> <!-- New column for Delete button -->
+            </tr>
+            </thead>
+            <tbody id="diaperChangeTableBody"></tbody> <!-- Table body -->
+        </table>
+    </div>
+</section>
+
+<footer class="footer">
+    <p>&copy; 2024 Pure Growth. All rights reserved.</p>
+</footer>
+
+<!-- JavaScript -->
+<script th:inline="javascript">
+    // Pass Thymeleaf data into JavaScript (diaper changes from backend)
+    var diaperChanges = /*[[${diaperChanges}]]*/ [];
+</script>
+<script>
+    const tableBody = document.querySelector("#diaperChangeTable tbody");
+
+    // Function to dynamically populate the table with existing diaper changes
+    function populateTable() {
+        tableBody.innerHTML = ""; // Clear existing rows
+
+        diaperChanges.forEach((change) => {
+            const row = document.createElement("tr"); // Create a table row
+
+            // Create and append table cells for each column
+            const idCell = document.createElement("td");
+            idCell.textContent = change.id;
+            row.appendChild(idCell);
+
+            const typeCell = document.createElement("td");
+            typeCell.textContent = change.type;
+            row.appendChild(typeCell);
+
+            const timestamp = new Date(change.timestamp); // Convert timestamp string to Date object
+            const timestampCell = document.createElement("td");
+            timestampCell.textContent = timestamp.toLocaleString(); // Display timestamp
+            row.appendChild(timestampCell);
+
+            // Create and append the Delete button
+            const actionCell = document.createElement("td");
+            const deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+            deleteButton.onclick = () => deleteDiaperChange(change.id); // Attach delete handler
+            actionCell.appendChild(deleteButton);
+            row.appendChild(actionCell);
+
+            // Append the row to the table body
+            tableBody.appendChild(row);
+        });
+    }
+
+    // Function to handle form submission and record a new diaper change
+    async function submitDiaperChange(event) {
+        event.preventDefault(); // Prevent form default submission
+
+        // Collect data from the form
+        const childId = document.getElementById("childId").value;
+        const type = document.getElementById("type").value;
+        const timestamp = document.getElementById("timestamp").value;
+
+        // Send data to the backend using fetch
+        const response = await fetch(`/api/diaper-change/add?childId=${childId}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type, timestamp })
+        });
+
+        if (response.ok) {
+            alert("Diaper change recorded successfully");
+
+
+            // Refresh the page after alert is confirmed
+            location.reload();
+
+        } else {
+            alert("Failed to record diaper change");
+        }
+    }
+
+    // Function to delete a diaper change record
+    async function deleteDiaperChange(id) {
+        const confirmed = confirm("Are you sure you want to delete this record?");
+        if (!confirmed) return; // Exit if the user cancels the action
+
+        // Send DELETE request to the backend
+        const response = await fetch(`/api/diaper-change/delete/${id}`, {
+            method: 'DELETE'
+        });
+
+        if (response.ok) {
+            alert("Diaper change deleted successfully");
+
+            // Remove the deleted record from the JavaScript variable and update the table
+            diaperChanges = diaperChanges.filter((change) => change.id !== id); // Update local data
+            populateTable(); // Refresh the table
+        } else {
+            alert("Failed to delete diaper change");
+        }
+    }
+
+    // Populate the table on page load
+    document.addEventListener("DOMContentLoaded", () => {
+        populateTable(); // Populate the table with existing data
+    });
+</script>
+</body>
+</html>

@@ -50,7 +50,9 @@
       <a th:href="@{/children/child_info/{childId}/food(childId=${child.id})}">
         <button class="child-details-btn">Feeding Pattern</button>
       </a>
-      <button class="child-details-btn">Diaper Change</button>
+      <a th:href="@{/children/child_info/{childId}/diaper(childId=${child.id})}">
+        <button class="child-details-btn">Diaper Change</button>
+      </a>
       <a th:href="@{/children/child_info/{childId}/medication(childId=${child.id})}">
         <button class="child-details-btn">Medication</button>
       </a>

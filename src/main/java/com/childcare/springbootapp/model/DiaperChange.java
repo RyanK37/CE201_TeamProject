@@ -17,7 +17,6 @@ public class DiaperChange {
     @JoinColumn(name = "child_id", nullable = false)
     private Child child;
 
-
     public Long getId() {
         return id;
     }

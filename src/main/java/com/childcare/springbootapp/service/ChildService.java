@@ -35,4 +35,7 @@ public class ChildService {
         childRepository.deleteById(id);
     }
 
+    public List<Child> getAllChildren() {
+        return childRepository.findAll();  // Fetch all children
+    }
 }
