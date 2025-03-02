@@ -51,7 +51,9 @@
         <button class="child-details-btn">Feeding Pattern</button>
       </a>
       <button class="child-details-btn">Diaper Change</button>
-      <button class="child-details-btn">Medication</button>
+      <a th:href="@{/children/child_info/{childId}/medication(childId=${child.id})}">
+        <button class="child-details-btn">Medication</button>
+      </a>
       <button class="delete-btn" onclick="showDeletePopup()">Delete Profile</button>
     </div>
   </div>

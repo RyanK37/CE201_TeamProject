@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pure Growth</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="banner">
+    <div class="logo-container">
+        <img src="/images/logo.png" alt="Pure Growth Logo" class="logo">
+    </div>
+    <h1>Pure Growth</h1>
+    <nav class="nav-bar">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/signin">Sign in</a></li>
+            <li><a href="/tips">Tips</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="register-signin-container">
+    <div class="register-signin-box">
+    <h2>Sign Up</h2>
+    <form action="/register" method="POST" class="sign-in-form">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="Enter your username" required>
+        </div>
+        <div class="form-group">
+            <label for="email">User email</label>
+            <input type="text" id="email" name="email" placeholder="Enter your email" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        </div>
+        <div class="form-group">
+            <button type="submit" class="submit-btn">Register</button>
+        </div>
+    </form>
+
+    <div>
+        <p th:text="${message}" th:style="'color:' + ${color}"></p>
+    </div>
+    <p class="signup-link">Already have an account? <a href="/signin">Sign in</a></p>
+    </div>
+</main>
+
+<footer class="footer">
+    <p>&copy; 2024 Pure Growth. All rights reserved.</p>
+    <p>Follow us on <a href="#">Instagram</a> | <a href="#">Facebook</a></p>
+</footer>
+</body>
+</html>
+</body>
+</html>

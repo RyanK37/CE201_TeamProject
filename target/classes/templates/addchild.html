@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pure Growth</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="banner">
+    <div class="logo-container">
+        <img src="/images/logo.png" alt="Pure Growth Logo" class="logo">
+    </div>
+    <h1>Pure Growth</h1>
+    <nav class="nav-bar">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/signin">Sign in</a></li>
+            <li><a href="/tips">Tips</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="new-child-info-card">
+    <h1>Child Information</h1>
+    <form action="/children/add" method="post">
+        <input type="hidden" name="userId" th:value="${userId}">
+
+        <div class="new-child-form-group">
+            <label for="name">Child Name:</label>
+            <input type="text" id="name" name="name" required/>
+        </div>
+
+        <div class="new-child-form-group">
+
+            <label for="sex">Gender:</label>
+            <select id = "sex" name = "sex" required>
+                <option value="Male" selected>Male</option>
+                <option value="Female">Female</option>
+            </select>
+        </div>
+
+        <div class="new-child-form-group">
+            <label for="birthdate">Date of Birth:</label>
+            <input type="date" id="birthdate" name="birthdate" value="2024-01-01" required/>
+        </div>
+
+        <div class="new-child-form-group">
+            <label for="age">Age(In months):</label>
+            <input type="number" id="age" name="age" required/>
+        </div>
+
+        <div class="new-child-form-group">
+            <label for="height">Height(cm):</label>
+            <input type="number" id="height" name="height" required/>
+        </div>
+
+        <div class="new-child-form-group">
+            <label for="weight">Weight(kg):</label>
+            <input type="number" id="weight" name="weight" required/>
+        </div>
+
+        <button type="submit">Add Child</button>
+    </form>
+</div>
+<footer class="footer">
+    <p>&copy; 2024 Pure Growth. All rights reserved.</p>
+    <p>Follow us on <a href="#">Instagram</a> | <a href="#">Facebook</a></p>
+</footer>
+</body>
+</html>

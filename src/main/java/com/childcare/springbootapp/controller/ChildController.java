@@ -2,10 +2,12 @@ package com.childcare.springbootapp.controller;
 
 import com.childcare.springbootapp.model.Child;
 import com.childcare.springbootapp.model.Food;
+import com.childcare.springbootapp.model.Medication;
 import com.childcare.springbootapp.model.User;
 import com.childcare.springbootapp.service.ChildService;
 import com.childcare.springbootapp.service.FoodService;
 import com.childcare.springbootapp.service.UserService;
+import com.childcare.springbootapp.service.MedicationService;
 import com.itextpdf.text.*;
 import com.itextpdf.text.pdf.PdfWriter;
 import jakarta.servlet.http.HttpServletResponse;
@@ -34,6 +36,10 @@ public class ChildController {
 
     @Autowired
     private FoodService foodService;
+
+    @Autowired
+    private MedicationService MedicationService;
+
 
     @GetMapping("/children")
     public String viewChildren(HttpSession session,Model model) {
@@ -170,5 +176,14 @@ public class ChildController {
     }
 
 
+    @GetMapping("/children/child_info/{childId}/medication")
+    public String showMedicationPage(@PathVariable Long childId, Model model) {
+        List<Medication> medications = MedicationService.getAllMedicationDataByChildId(childId);
 
+        // Add the fetched data to the model
+        model.addAttribute("medications", medications);
+        model.addAttribute("childId", childId);
+
+        return "medication"; // This will link to a Thymeleaf template named "medication.html"
+    }
 }

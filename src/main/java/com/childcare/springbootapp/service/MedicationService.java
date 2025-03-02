@@ -22,4 +22,8 @@ public class MedicationService {
     public List<Medication> getMedicationsByChildId(Long childId) {
         return medicationRepository.findByChildId(childId);
     }
+
+    public List<Medication> getAllMedicationDataByChildId(Long childId) {
+        return medicationRepository.findByChildId(childId);
+    }
 }
