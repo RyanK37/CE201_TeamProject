@@ -19,8 +19,7 @@ public class Sleep {
 
     private LocalDateTime startTime;
     private LocalDateTime endTime;
-    private Long timePeriodHours;
-    private Long timePeriodMinutes;
+    private Long duration;
 
     @ManyToOne
     @JoinColumn(name = "childID", nullable = false)
@@ -47,18 +46,11 @@ public class Sleep {
         return endTime;
     }
 
-    public void setTimePeriodHours(Long timePeriodHours) {
-        this.timePeriodHours = timePeriodHours;
+    public void setDuration(Long duration) {
+        this.duration = duration;
     }
-    public Long getTimePeriodHours() {
-        return timePeriodHours;
-    }
-
-    public void setTimePeriodMinutes(Long timePeriodMinutes) {
-        this.timePeriodMinutes = timePeriodMinutes;
-    }
-    public Long getTimePeriodMinutes() {
-        return timePeriodMinutes;
+    public Long getDuration() {
+        return duration;
     }
 
     public void setChild(Child child) {
