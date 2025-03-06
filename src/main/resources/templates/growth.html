@@ -3,9 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pure Growth</title>
+    <title>Pure Growth - Food</title>
     <link rel="stylesheet" href="/css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
+<style>
+
+    #myLineChart {
+        width: 100%;  /* Set the width to 100% of the parent container */
+        height: 400px;  /* Set the height explicitly */
+    }
+
+    .styled-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .styled-table th, .styled-table td {
+        text-align: center; /* Center align all cells */
+        vertical-align: middle; /* Ensure vertical alignment */
+        padding: 15px;
+    }
+
+
+
+</style>
 <body>
 <header class="banner">
     <div class="logo-container">
@@ -22,12 +46,35 @@
     </nav>
 </header>
 
-    <!--///////////////////////////////////////////////////////-->
 
-    <div class = "growth_data" th:each = "growth : ${all_growth_data}">
-        <p>Height: <span th:text = "${growth.getHeight()}"></span></p>
-        <p>Weight: <span th:text = "${growth.getWeight()}"></span></p>
-    </div><br>
+
+<section class="intro">
+    <div class="container-fluid h-100 text-center">
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <div class="card shadow-2-strong" style="background-color: #ffffff;">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-borderless table-striped w-100 styled-table">
+                                <thead>
+                                <tr>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Height</th>
+                                    <th scope="col">Weight</th>
+                                </tr>
+                                </thead>
+                                <tbody id = "growth-table-body">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!--///////////////////////////////////////////////////////-->
 
     <!--///////////////////////////////////////////////////////-->
 
@@ -35,48 +82,283 @@
     <form th:action = "@{/children/child_info/child/growth/add_growth}" method="post">
         <input type = "hidden" name="child_id" th:value = "${child_id}">
 
-        <label for = "weight">Weight(Kg):</label>
-        <input type="number" id = "weight" name ="weight" required><br>
+        <label for = "weight">Weight(kg):</label>
+        <input type="number" id = "weight" name ="weight" min="0" required><br>
 
         <label for = "height">Height(cm):</label>
-        <input type = "number" id ="height" name="height" required><br>
+        <input type = "number" id ="height" name="height" min="0" required><br>
 
         <label for="date">Date:</label>
-        <input type="date" id="date" name="date" value="2024-01-01" required><br><br>
-
+        <input type="date" id="date" name="date" value="2024-01-01" required><br>
 
         <button type = "submit">Submit</button>
     </form><br><br>
 
 <!--///////////////////////////////////////////////////////-->
 
-    <div class="filter_growth_date" th:if="${not #lists.isEmpty(filter_growth_data)}" th:each="filter_growth : ${filter_growth_data}">
-        <p>Height: <span th:text = "${filter_growth.getHeight()}"></span></p>
-        <p>Weight: <span th:text = "${filter_growth.getWeight()}"></span></p>
-    </div><br>
 
-    <p th:if="${#lists.isEmpty(filter_growth_data)}">No food found in the selected date range.</p>
+<!--    <h1>Filter growth data by date</h1>-->
+<!--    <form th:action = "@{/children/child_info/child/growth/filter_growth}" method="post">-->
+<!--        <input type="hidden" name = "child_id" th:value = "${child_id}">-->
+
+<!--        <label for="start_date">From:</label>-->
+<!--        <input type="date" id="start_date" name="start_date" value="2024-01-01" required><br><br>-->
+
+<!--        <label for="end_date">End:</label>-->
+<!--        <input type="date" id="end_date" name="end_date" value="2024-01-02" required><br><br>-->
+
+<!--        <button type="submit">Submit</button>-->
+<!--    </form>-->
 
 
-    <h1>Filter growth data by date</h1>
-    <form th:action = "@{/children/child_info/child/growth/filter_growth}" method="post">
-        <input type="hidden" name = "child_id" th:value = "${child_id}">
+<input type="hidden" id="childId"  th:value="${childId}"> <!-- Example Child ID -->
 
-        <label for="start_date">From:</label>
-        <input type="date" id="start_date" name="start_date" value="2024-01-01" required><br><br>
+<label for="start_date">Start Date:</label>
+<input type="date" id="start_date" onchange="fetchData()"> <!-- Triggers fetchData() -->
 
-        <label for="end_date">End:</label>
-        <input type="date" id="end_date" name="end_date" value="2024-01-02" required><br><br>
+<label for="end_date">End Date:</label>
+<input type="date" id="end_date" onchange="fetchData()"> <!-- Triggers fetchData() -->
 
-        <button type="submit">Submit</button>
-    </form>
+
 
     <!--///////////////////////////////////////////////////////-->
+
+
+
+<div class="container mt-4 mb-4">
+    <div class="row">
+        <div class="col-md-6" >
+            <div class="card" style="border-radius: 10px; box-shadow: 5px 5px 5px #8bbebd">
+                <div class="card-header">
+                    <h5 class="card-title">Height growth over time</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="height_chart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title">Weight growth over time</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="weight_chart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
 
 <footer class="footer">
     <p>&copy; 2024 Pure Growth. All rights reserved.</p>
     <p>Follow us on <a href="#">Instagram</a> | <a href="#">Facebook</a></p>
 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script th:inline = "javascript"  >
+
+    function fetchData() {
+        const childId = document.getElementById("childId").value;
+        const startDate = document.getElementById("start_date").value;
+        const endDate = document.getElementById("end_date").value;
+
+        // Save selected values in localStorage
+        localStorage.setItem("selectedStartDate_Growth", startDate);
+        localStorage.setItem("selectedEndDate_Growth", endDate);
+
+        fetch(`/children/child_info/child/growth/filter_growth?child_id=${childId}&start_date=${startDate}&end_date=${endDate}`)
+            .then(response => response.json())
+            .then(data => {
+                updateTable(data);
+                updateLineChart_height(data);
+                updateLineChart_weight(data);
+
+            })
+            .catch(error => console.error("Error fetching data:", error));
+    }
+
+    function updateTable(data) {
+        const tableBody = document.getElementById("growth-table-body");
+        tableBody.innerHTML = "";
+
+        data.forEach(item => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${item.date}</td>
+                <td>${item.height} cm</td>
+                <td>${item.weight} kg</td>
+                <td>
+                    <form action="/children/child_info/growth/delete_growth" method="post">
+                        <input type="hidden" name="growth_id" value="${item.id}">
+                        <input type="hidden" name="child_id" value="${item.child.id}">
+                        <button type="button" class="btn btn-danger btn-sm px-3" onclick="this.form.submit()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </form>
+                </td>
+            `;
+            tableBody.appendChild(row);
+        });
+    }
+
+    function updateLineChart_height(data) {
+        if (!data || data.length === 0) {
+            console.warn("No data available for line chart.");
+            return;
+        }
+
+        const dates = data.map(item => formatDate(item.date));
+        const heights = data.map(item => parseFloat(item.height) || 0);
+
+        // Check if the canvas element exists for Line Chart
+        const lineChartElement = document.getElementById("height_chart");
+        if (!lineChartElement) {
+            console.error("Chart element with id 'height_chart' not found!");
+            return;
+        }
+
+        const ctx = lineChartElement.getContext("2d");
+
+        if (window.myHeightChart  instanceof Chart) {
+            window.myHeightChart .destroy();
+        }
+
+        window.myHeightChart  = new Chart(ctx, {
+            type: "line",
+            data: {
+                labels: dates,
+                datasets: [
+                    {
+                        label: "Height (cm)",
+                        data: heights,
+                        borderColor: '#4a90e2',
+                        backgroundColor: 'rgba(74, 144, 226, 0.4)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4
+                    },
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        title: {
+                            display: true,
+                            text: 'Height (cm)'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Date'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+    }
+
+    function updateLineChart_weight(data) {
+        if (!data || data.length === 0) {
+            console.warn("No data available for line chart.");
+            return;
+        }
+
+        const dates = data.map(item => formatDate(item.date));
+        const weights = data.map(item => parseFloat(item.weight) || 0);
+
+        // Check if the canvas element exists for Line Chart
+        const lineChartElement = document.getElementById("weight_chart");
+        if (!lineChartElement) {
+            console.error("Chart element with id 'weight_chart' not found!");
+            return;
+        }
+
+        const ctx = lineChartElement.getContext("2d");
+
+        if (window.myWeightChart  instanceof Chart) {
+            window.myWeightChart.destroy();
+        }
+
+        window.myWeightChart  = new Chart(ctx, {
+            type: "line",
+            data: {
+                labels: dates,
+                datasets: [
+                    {
+                        label: "Weight (kg)",
+                        data: weights,
+                        borderColor: '#5fd3bc',
+                        backgroundColor: 'rgba(95, 211, 188, 0.4)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4
+                    },
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        title: {
+                            display: true,
+                            text: 'Weight (kg)'
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Date'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+
+        });
+    }
+
+
+    window.onload = function() {
+        const savedStartDate = localStorage.getItem("selectedStartDate_Growth");
+        const savedEndDate = localStorage.getItem("selectedEndDate_Growth");
+
+        if (savedStartDate) document.getElementById("start_date").value = savedStartDate;
+        if (savedEndDate) document.getElementById("end_date").value = savedEndDate;
+
+        fetchData();
+    };
+
+    function formatDate(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+        });
+    }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>
 
