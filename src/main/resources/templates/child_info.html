@@ -5,14 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pure Growth</title>
   <link rel="stylesheet" href="/css/style.css">
-  <script>
-    function showDeletePopup() {
-      document.querySelector(".confirm-delete").style.display = "block";
-    }
-    function hideDeletePopup() {
-      document.querySelector(".confirm-delete").style.display = "none";
-    }
-  </script>
+
 </head>
 
 <body>
@@ -44,16 +37,23 @@
       <a th:href="@{/children/child_info/{childId}/sleep(childId=${child.id})}">
         <button class="child-details-btn">Sleep Tracking</button>
       </a>
+
       <a th:href="@{/children/child_info/{childId}/growth(childId=${child.id})}">
         <button class="child-details-btn">Growth Tracking</button>
       </a>
+
       <a th:href="@{/children/child_info/{childId}/food(childId=${child.id})}">
         <button class="child-details-btn">Feeding Pattern</button>
       </a>
-      <button class="child-details-btn">Diaper Change</button>
+
+      <a th:href="@{/children/child_info/{childId}/diaper(childId=${child.id})}">
+        <button class="child-details-btn">Diaper Change</button>
+      </a>
+
       <a th:href="@{/children/child_info/{childId}/medication(childId=${child.id})}">
         <button class="child-details-btn">Medication</button>
       </a>
+
       <button class="delete-btn" onclick="showDeletePopup()">Delete Profile</button>
     </div>
   </div>
@@ -68,7 +68,10 @@
   <button class="delete-denied-btn" onclick="hideDeletePopup()">No</button>
 </div>
 
-<form th:action = "@{/testingPDF}" method="post">
+<form th:action = "@{/children/child_info/child/PDF}" method="post">
+  <input type="hidden" name="child_id" th:value="${child.getId()}">
+  <label for="date_for_pdf">Date for daily report:</label>
+  <input type="date" id="date_for_pdf" name="date" required>
   <button type="submit">Download PDF</button>
 </form>
 
@@ -76,5 +79,14 @@
   <p>&copy; 2024 Pure Growth. All rights reserved.</p>
   <p>Follow us on <a href="#">Instagram</a> | <a href="#">Facebook</a></p>
 </footer>
+
+<script>
+  function showDeletePopup() {
+    document.querySelector(".confirm-delete").style.display = "block";
+  }
+  function hideDeletePopup() {
+    document.querySelector(".confirm-delete").style.display = "none";
+  }
+</script>
 </body>
 </html>
