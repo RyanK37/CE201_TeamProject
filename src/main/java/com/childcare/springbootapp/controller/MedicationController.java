@@ -12,16 +12,21 @@ import java.util.List;
 public class MedicationController {
 
     @Autowired
-    private MedicationService medicationService;
+    private MedicationService medicationService; // Service layer to handle medication records
 
-    // Add a medication record
+    /**
+     * Adds a new medication record.
+     * Expects medication details in the request body.
+     */
     @PostMapping("/add")
     public String addMedication(@RequestBody Medication medication) {
         medicationService.saveMedication(medication);
         return "Medication record added successfully!";
     }
 
-    // Get all medications for a specific child
+    /**
+     * Retrieves all medication records for a specific child.
+     */
     @GetMapping("/child/{childId}")
     public List<Medication> getMedicationsByChild(@PathVariable Long childId) {
         return medicationService.getMedicationsByChildId(childId);

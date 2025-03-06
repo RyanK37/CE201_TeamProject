@@ -4,19 +4,21 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "diaper_change")
+@Table(name = "diaper_change") // Defines the table name in the database
 public class DiaperChange {
+
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-incremented primary key
     private Long id;
 
-    private String type; // (Wet, Soiled, Mixed, Dry)
-    private LocalDateTime timestamp;
+    private String type; // Type of diaper change (e.g., Wet, Soiled, Mixed, Dry)
+    private LocalDateTime timestamp; // Time when the diaper change was recorded
 
     @ManyToOne
-    @JoinColumn(name = "child_id", nullable = false)
+    @JoinColumn(name = "child_id", nullable = false) // Foreign key linking to the child entity
     private Child child;
 
+    // Getters and Setters
     public Long getId() {
         return id;
     }

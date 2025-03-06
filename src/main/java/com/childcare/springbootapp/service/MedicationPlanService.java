@@ -7,18 +7,26 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+/**
+ * Service class for handling medication plans.
+ * Provides business logic and interacts with the repository layer.
+ */
 @Service
 public class MedicationPlanService {
 
     @Autowired
-    private MedicationPlanRepository medicationPlanRepository;
+    private MedicationPlanRepository medicationPlanRepository; // Repository for database operations
 
-    // Save a medication plan
+    /**
+     * Saves a new medication plan to the database.
+     */
     public void saveMedicationPlan(MedicationPlan medicationPlan) {
         medicationPlanRepository.save(medicationPlan);
     }
 
-    // Get all medication plans for a child
+    /**
+     * Retrieves all medication plans for a specific child.
+     */
     public List<MedicationPlan> getMedicationPlansByChildId(Long childId) {
         return medicationPlanRepository.findByChildId(childId);
     }

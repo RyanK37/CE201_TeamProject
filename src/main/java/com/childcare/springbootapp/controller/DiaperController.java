@@ -16,8 +16,12 @@ import java.util.Map;
 public class DiaperController {
 
     @Autowired
-    private DiaperChangeService diaperChangeService;
+    private DiaperChangeService diaperChangeService; // Service layer to handle logic for diaper changes
 
+    /**
+     * Adds a new diaper change record for a specific child.
+     * Expects diaper change details in the request body and the child's ID as a request parameter.
+     */
     @PostMapping("/add")
     public ResponseEntity<?> addDiaperChange(@RequestBody DiaperChange diaperChange, @RequestParam Long childId) {
         try {
@@ -29,24 +33,28 @@ public class DiaperController {
         }
     }
 
-    // DELETE endpoint to delete a diaper change by ID
+    /**
+     * Deletes a diaper change record by its ID.
+     * Returns 204 (No Content) if deletion is successful, or 404 (Not Found) if the record doesn't exist.
+     */
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<Void> deleteDiaperChange(@PathVariable Long id) {
-        boolean isDeleted = diaperChangeService.deleteDiaperChangeById(id); // Call a service to handle deletion
+        boolean isDeleted = diaperChangeService.deleteDiaperChangeById(id);
 
-        if (isDeleted) {
-            return ResponseEntity.noContent().build(); // Return HTTP 204 (No Content) if successful
-        } else {
-            return ResponseEntity.notFound().build(); // Return HTTP 404 (Not Found) if record doesn't exist
-        }
+        return isDeleted ? ResponseEntity.noContent().build() : ResponseEntity.notFound().build();
     }
 
-
+    /**
+     * Retrieves all diaper change records for a given child.
+     */
     @GetMapping("/child/{childId}")
     public List<DiaperChange> getDiaperChangesByChild(@PathVariable Long childId) {
         return diaperChangeService.getAllDiaperChangesByChildId(childId);
     }
 
+    /**
+     * Retrieves diaper change records for a specific child within a given date range.
+     */
     @GetMapping("/date-range")
     public List<DiaperChange> getDiaperChangesByDateRange(
             @RequestParam LocalDateTime start,
@@ -55,16 +63,20 @@ public class DiaperController {
     ) {
         return diaperChangeService.getDiaperChangesByDateRange(start, end, childId);
     }
+
+    /**
+     * Retrieves the count of diaper changes by type (e.g., wet, dirty) for a specific child.
+     */
     @GetMapping("/stats/type/{childId}")
     public Map<String, Long> getDiaperChangeCountByType(@PathVariable Long childId) {
         return diaperChangeService.getDiaperChangeCountByType(childId);
     }
 
+    /**
+     * Retrieves the number of diaper changes per day for a specific child.
+     */
     @GetMapping("/stats/daily/{childId}")
     public Map<LocalDateTime, Long> getDailyDiaperChangeCounts(@PathVariable Long childId) {
         return diaperChangeService.getDailyDiaperChangeCounts(childId);
     }
-
-
-
 }

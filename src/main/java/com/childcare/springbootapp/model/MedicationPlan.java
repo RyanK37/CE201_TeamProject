@@ -4,25 +4,27 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "medication_plan") // ✅ Explicit table name
+@Table(name = "medication_plan") // Defines the table name in the database
 public class MedicationPlan {
+
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-incremented primary key
     private Long id;
 
-    private String medicationType; // Example: "Antibiotic"
-    private double amount; // Example: 5 ml
-    private LocalDateTime startDate; // Start date of medication plan
-    private LocalDateTime endDate; // End date of medication plan
-    private int frequency; // Example: 3 times a day
-    private int intervalHours; // Example: Every 8 hours
+    private String medicationType; // Name of the medication (e.g., "Antibiotic")
+    private double amount; // Dosage amount (e.g., 5 ml)
+    private LocalDateTime startDate; // Start date of the medication plan
+    private LocalDateTime endDate; // End date of the medication plan
+    private int frequency; // Number of times the medication is taken per day (e.g., 3 times a day)
+    private int intervalHours; // Interval between doses in hours (e.g., every 8 hours)
 
     @ManyToOne
-    @JoinColumn(name = "child_id", nullable = false) // ✅ Foreign key reference
+    @JoinColumn(name = "child_id", nullable = false) // Foreign key linking to the child entity
     private Child child;
 
-    public MedicationPlan() { } // ✅ Default constructor for JPA
+    public MedicationPlan() { } // Default constructor for JPA
 
+    // Getters and Setters
     public Long getId() {
         return id;
     }

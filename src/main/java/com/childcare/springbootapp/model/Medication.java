@@ -4,22 +4,23 @@ import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "medication") // ✅ Explicit table name
+@Table(name = "medication") // Defines the table name in the database
 public class Medication {
+
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-incremented primary key
     private Long id;
 
-    private String medicationType; // Example: "Ibuprofen"
-    private String infectionType; // Example: "Cough"
-    private double amount; // Example: 5 ml
-    private LocalDateTime dateTime; // Date and time of medication intake
+    private String medicationType; // Name of the medication (e.g., "Ibuprofen")
+    private String infectionType; // Type of illness it is used for (e.g., "Cough")
+    private double amount; // Dosage amount (e.g., 5 ml)
+    private LocalDateTime dateTime; // Date and time the medication was given
 
     @ManyToOne
-    @JoinColumn(name = "child_id", nullable = false)
+    @JoinColumn(name = "child_id", nullable = false) // Foreign key linking to the child entity
     private Child child;
 
-    public Medication() { }
+    public Medication() { } // Default constructor
 
     // Getters and Setters
     public Long getId() { return id; }
