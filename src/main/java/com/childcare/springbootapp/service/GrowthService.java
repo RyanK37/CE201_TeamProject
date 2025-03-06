@@ -35,5 +35,12 @@ public class GrowthService {
         return growthRepository.findByChildIdAndDateBetween(childId, start, end);
     }
 
+    public void deleteGrowth(Long food_id) {
+        growthRepository.deleteById(food_id);
+    }
+
+    public List<Growth> findByChildIdOrderByDateAsc(Long childId) {
+        return growthRepository.findByChildIdOrderByDateAsc(childId);
+    }
 
 }

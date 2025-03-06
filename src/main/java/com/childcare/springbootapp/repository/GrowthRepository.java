@@ -9,4 +9,5 @@ import java.util.List;
 public interface GrowthRepository extends JpaRepository<Growth, Long> {
     List<Growth> findAllByChildId(Long childID);
     List<Growth> findByChildIdAndDateBetween(Long childID, LocalDate startDate, LocalDate endDate);
+    List<Growth> findByChildIdOrderByDateAsc(Long childId);
 }

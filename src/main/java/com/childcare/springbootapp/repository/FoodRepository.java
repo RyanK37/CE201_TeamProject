@@ -10,4 +10,6 @@ public interface FoodRepository extends JpaRepository<Food, Long> {
     List<Food> findAllByChildId(Long childId);
     List<Food> findByChildIdAndDateBetween(Long childId, LocalDate startDate, LocalDate endDate);
     List<Food> findByChildIdAndType(Long childId, String type);
+    List<Food> findByChildIdAndDateBetweenAndType(Long childId, LocalDate startDate, LocalDate endDate, String type);
+    List<Food> findAllByChildIdAndDate(Long childId, LocalDate date);
 }

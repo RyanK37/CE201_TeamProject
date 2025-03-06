@@ -34,13 +34,17 @@ public class GrowthController {
         return "redirect:/children/child_info/" + child_id + "/growth";
     }
 
-    @PostMapping("/children/child_info/child/growth/filter_growth")
-    public String filterGrowth(@RequestParam Long child_id, @RequestParam LocalDate start_date, @RequestParam LocalDate end_date, RedirectAttributes redirectAttributes) {
+    @GetMapping("/children/child_info/child/growth/filter_growth")
+    @ResponseBody
+    public List<Growth> filterGrowth(@RequestParam Long child_id, @RequestParam LocalDate start_date, @RequestParam LocalDate end_date) {
         List<Growth> filter_growth_data = growthService.filterByDate(child_id, start_date, end_date);
         System.out.println(filter_growth_data.size());
-        redirectAttributes.addFlashAttribute("filter_growth_data", filter_growth_data);
-        return "redirect:/children/child_info/" + child_id + "/growth";
-
+        return filter_growth_data;
     }
 
+    @PostMapping("/children/child_info/growth/delete_growth")
+    public String deleteGrowth(@RequestParam Long growth_id, @RequestParam Long child_id) {
+        growthService.deleteGrowth(growth_id);
+        return "redirect:/children/child_info/" + child_id + "/growth";
+    }
 }

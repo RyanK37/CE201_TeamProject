@@ -25,12 +25,16 @@ public class FoodService {
         foodRepository.save(food);
     }
 
+    public List<Food> findAllByChildIdAndDate(Long childId, LocalDate date) {
+        return foodRepository.findAllByChildIdAndDate(childId, date);
+    }
+
     public List<Food> getAllFoodsByChildId(Long childId) {
         return foodRepository.findAllByChildId(childId);
     }
 
-    public List<Food> getAllFoodsByDate(Long childId, LocalDate startdate, LocalDate enddate) {
-        return foodRepository.findByChildIdAndDateBetween(childId, startdate, enddate);
+    public List<Food> getAllFoodsByDate(Long childId, LocalDate startDate, LocalDate endDate) {
+        return foodRepository.findByChildIdAndDateBetween(childId, startDate, endDate);
     }
 
     public List<Food> getAllFoodsByType(Long childId, String type ) {
@@ -39,6 +43,13 @@ public class FoodService {
 
     public void deleteFood(Long id) {
         foodRepository.deleteById(id);
+    }
+
+    public List<Food> getAllFoodByTypeAndDate(Long childId, String type, LocalDate startDate, LocalDate endDate) {
+        if (!type.equals("All")) {
+            return foodRepository.findByChildIdAndDateBetweenAndType(childId, startDate, endDate, type);
+        }
+        return foodRepository.findByChildIdAndDateBetween(childId, startDate, endDate);
     }
 
     public int totalAmount(List<Food> foods) {
