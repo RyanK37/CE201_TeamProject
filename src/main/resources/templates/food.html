@@ -8,7 +8,43 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.js"></script>
+
 </head>
+
+
+<style>
+
+  #myChart, #myLineChart {
+    width: 100%;  /* Set the width to 100% of the parent container */
+    height: 400px;  /* Set the height explicitly */
+  }
+
+  .styled-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .styled-table th, .styled-table td {
+    text-align: center; /* Center align all cells */
+    vertical-align: middle; /* Ensure vertical alignment */
+    padding: 15px;
+  }
+
+  .date-time-cell {
+    font-weight: bold;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .date-time-cell .time {
+    display: block;
+    font-size: 14px;
+    font-weight: lighter;
+    text-align: center;
+    color: #888; /* Faint color */
+  }
+
+</style>
 <body class="food-page">
 <header class="banner">
   <div class="logo-container">
@@ -26,6 +62,10 @@
 </header>
 
 
+
+
+
+
 <section class="intro">
   <div class="container-fluid h-100 text-center">
     <div class="row justify-content-center">
@@ -33,33 +73,17 @@
         <div class="card shadow-2-strong" style="background-color: #ffffff;">
           <div class="card-body">
             <div class="table-responsive">
-              <table class="table table-borderless table-striped w-100">
+              <table class="table table-borderless table-striped w-100 styled-table">
                 <thead>
                 <tr>
-                  <th scope="col">Date</th>
+                  <th scope="col">Date & Time</th>
                   <th scope="col">Name</th>
                   <th scope="col">Amount</th>
                   <th scope="col">Type</th>
-                  <th scope="col">Time</th>
+                  <th scope="col">Action</th>
                 </tr>
                 </thead>
-                <tbody>
-                <tr th:each="food : ${all_food}">
-                  <td th:text="${food.date}"></td>
-                  <td th:text="${food.name}"></td>
-                  <td th:text="${food.quantity}"></td>
-                  <td th:text="${food.type}"></td>
-                  <td th:text="${food.time}"></td>
-                  <td>
-                    <form th:action = "@{/children/child_info/food/delete_food}" method = "post">
-                      <input type="hidden" name="food_id" th:value="${food.id}">
-                      <input type="hidden" name="childId" th:value="${childId}">
-                      <button type="button" class="btn btn-danger btn-sm px-3" onclick="this.form.submit()">
-                        <i class="fas fa-times"></i>
-                      </button>
-                    </form>
-                  </td>
-                </tr>
+                <tbody id = "foodTableBody">
                 </tbody>
               </table>
             </div>
@@ -73,47 +97,62 @@
 
 
 
-  <!-- Filter by Date Section -->
-  <div class="food-box" style="width: 50%; margin: 0 auto;">
-    <h2>Filter Food by Date</h2>
-    <div class="filter_food_by_date" th:if="${not #lists.isEmpty(filter_food_by_date)}" th:each="filter_food_by_date : ${filter_food_by_date}">
-      <p>Date: <span th:text="${filter_food_by_date.getDate()}"></span></p>
-      <p>Name: <span th:text="${filter_food_by_date.getName()}"></span></p>
+<input type="hidden" id="childId"  th:value="${childId}"> <!-- Example Child ID -->
+
+<label for="start_date">Start Date:</label>
+<input type="date" id="start_date" onchange="fetchData()"> <!-- Triggers fetchData() -->
+
+<label for="end_date">End Date:</label>
+<input type="date" id="end_date" onchange="fetchData()"> <!-- Triggers fetchData() -->
+
+<label for="foodType">Type:</label>
+<select id="foodType" onchange="fetchData()"> <!-- Auto triggers fetchData() -->
+  <option value="All">All</option>
+  <option value="Solid">Solid</option>
+  <option value="Liquid">Liquid</option>
+</select>
+
+
+
+  <div class="container mt-5">
+    <div class="row">
+      <div class="col-md-6" >
+        <div class="card">
+          <div class="card-header">
+            <h5 class="card-title">Food Type Distribution</h5>
+          </div>
+          <div class="card-body">
+            <canvas id="myChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card">
+          <div class="card-header">
+            <h5 class="card-title">Quantity Over Time</h5>
+          </div>
+          <div class="card-body">
+            <canvas id="myLineChart"></canvas>
+          </div>
+        </div>
+      </div>
     </div>
-    <p th:if="${#lists.isEmpty(filter_food_by_date)}">No food found in the selected date range.</p>
-
-    <form th:action="@{/children/child_info/food/}" method="post">
-      <input type="hidden" name="childId" th:value="${childId}">
-      <label for="start_date">From:</label>
-      <input type="date" id="start_date" name="start_date" value="2024-01-01" required><br><br>
-
-      <label for="end_date">End:</label>
-      <input type="date" id="end_date" name="end_date" value="2024-01-02" required><br><br>
-
-      <button type="submit">Submit</button>
-    </form>
   </div>
 
-  <!-- Filter by Type Section -->
-  <div class="food-box" style="width: 50%; margin: 0 auto;">
-    <h2>Filter Food by Type</h2>
-<!--    <div class="filter_food_by_type" th:if="${not #lists.isEmpty(filter_food_by_type)}" th:each="filter_food_by_type_each : ${filter_food_by_type}">-->
-<!--      <p>Name: <span th:text="${filter_food_by_type_each.getName()}"></span></p>-->
-<!--      <p>Type: <span th:text="${filter_food_by_type_each.getType()}"></span></p>-->
-<!--    </div>-->
-<!--    <p th:if="${#lists.isEmpty(filter_food_by_type)}">No food found of this type.</p>-->
 
-    <canvas id="myChart" style="width:100%;max-width:600px"></canvas>
-    <form th:action="@{/children/child_info/food/filterFoodByType}" method="post">
-      <input type="hidden" name="childId" th:value="${childId}">
-      <label for="filtertype">Type</label>
-      <select id="filtertype" name="filtertype" required>
-        <option value="Solid">Solid</option>
-        <option value="Liquid">Liquid</option>
-      </select><br><br>
-      <button type="submit">Submit</button>
-    </form>
-  </div>
+<!--    <form th:action="@{/children/child_info/food/filterFoodByType}" method="post">-->
+<!--      <input type="hidden" name="childId" th:value="${childId}">-->
+<!--      <label for="filtertype">Type</label>-->
+<!--      <select id="filtertype" name="filtertype" required onchange="this.form.submit()">-->
+<!--        <option value="" disabled selected>Select Type</option>-->
+<!--        <option value="Solid">Solid</option>-->
+<!--        <option value="Liquid">Liquid</option>-->
+<!--      </select><br><br>-->
+<!--      <button type="submit">Submit</button>-->
+<!--    </form>-->
+<!--  </div>-->
+<!-- Button to trigger modal -->
 
   <!-- Add New Food Entry Section -->
   <div class="food-box" style="width: 50%; margin: 0 auto;">
@@ -153,40 +192,234 @@
   </div>
 
 
+
+
 <footer class="footer">
   <p>&copy; 2024 Pure Growth. All rights reserved.</p>
   <p>Follow us on <a href="#">Instagram</a> | <a href="#">Facebook</a></p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script th:inline = "javascript"  >
-  const data = /*[[${filter_food_by_type}]]*/ [];
-  const aggregatedData = {};
 
-  data.forEach(item => {
-    const name = item.name.trim();
-    if (aggregatedData[name]) {
-      aggregatedData[name] += item.quantity;
-    } else {
-      aggregatedData[name] = item.quantity;
+  function fetchData() {
+    const childId = document.getElementById("childId").value;
+    const startDate = document.getElementById("start_date").value;
+    const endDate = document.getElementById("end_date").value;
+    const foodType = document.getElementById("foodType").value;
+
+    // Save selected values in localStorage
+    localStorage.setItem("selectedType_Food", foodType);
+    localStorage.setItem("selectedStartDate_Food", startDate);
+    localStorage.setItem("selectedEndDate_Food", endDate);
+
+    fetch(`/children/child_info/food/filter_by_DateType?childId=${childId}&start_date=${startDate}&end_date=${endDate}&type=${foodType}`)
+            .then(response => response.json())
+            .then(data => {
+              updateTable(data);
+              updatePieChart(data);
+              updateLineChart(data);
+            })
+            .catch(error => console.error("Error fetching data:", error));
+  }
+
+  function updateTable(data) {
+    const tableBody = document.getElementById("foodTableBody");
+    tableBody.innerHTML = ""; // Clear previous data
+
+    data.forEach(item => {
+      const formattedTime = formatTime(item.time);
+      const formattedDate = formatDate(item.date);
+      const row = document.createElement("tr");
+      row.innerHTML = `
+                    <td class="date-time-cell">
+                        <span class="date">${formattedDate}</span><br>
+                        <span class="time">${formattedTime}</span>
+                     </td>
+                    <td>${item.name}</td>
+                    <td>${item.quantity} g</td>
+                    <td>${item.type}</td>
+                    <td>
+                        <form action="/children/child_info/food/delete_food" method="post">
+                            <input type="hidden" name="food_id" value="${item.id}">
+                            <input type="hidden" name="childId" value="${item.child.id}">
+                            <button type="button" class="btn btn-danger btn-sm px-3" onclick="this.form.submit()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </form>
+                    </td>
+                `;
+      tableBody.appendChild(row);
+    });
+  }
+
+  function updatePieChart(data) {
+    if (!data || data.length === 0) {
+      console.warn("No data available for chart.");
+      return;
     }
-  });
+
+    const aggregatedData = {};
+    data.forEach(item => {
+      const name = item.name.trim();
+      const quantity = parseFloat(item.quantity) || 0;
+      aggregatedData[name] = (aggregatedData[name] || 0) + quantity;
+    });
+
+    const xValues = Object.keys(aggregatedData);
+    const yValues = Object.values(aggregatedData);
+    const generateRandomColor = () => `#${Math.floor(Math.random()*16777215).toString(16)}`;
+    const dynamicColors = xValues.map(() => generateRandomColor());
 
 
-  const xValues = Object.keys(aggregatedData);
-  const yValues = Object.values(aggregatedData);
+    // Check if the canvas element exists
+    const chartElement = document.getElementById("myChart");
+    if (!chartElement) {
+      console.error("Chart element with id 'myChart' not found!");
+      return;
+    }
 
-  const barColors = ["#b91d47", "#00aba9", "#2b5797", "#e8c3b9", "#1e7145"];
-  new Chart("myChart", {
-    type: "pie",
-    data: {
-      labels: xValues,
-      datasets: [{
-        backgroundColor: barColors,
-        data: yValues
-      }]
-    },
-  });
+    const ctx = chartElement.getContext("2d");
+
+    if (window.myChart instanceof Chart) {
+      window.myChart.destroy();
+    }
+
+    window.myChart = new Chart(ctx, {
+      type: "pie",
+      data: {
+        labels: xValues,
+        datasets: [{
+          backgroundColor: dynamicColors,
+          data: yValues
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          tooltip: {
+            callbacks: {
+              label: function (tooltipItem) {
+                return `Amount: ${tooltipItem.raw} g`;
+              }
+            }
+          }
+        }
+      }
+    });
+  }
+
+
+  function updateLineChart(data) {
+    if (!data || data.length === 0) {
+      console.warn("No data available for line chart.");
+      return;
+    }
+
+    const lineChartData = data.map(item => {
+      return {
+        date: item.date,
+        quantity: parseFloat(item.quantity) || 0
+      };
+    });
+
+    const dates = lineChartData.map(item => formatDate(item.date));
+    const quantities = lineChartData.map(item => item.quantity);
+
+    // Check if the canvas element exists for Line Chart
+    const lineChartElement = document.getElementById("myLineChart");
+    if (lineChartElement) {
+      const ctx = lineChartElement.getContext("2d");
+
+      if (window.myLineChart instanceof Chart) {
+        window.myLineChart.destroy();
+      }
+
+      window.myLineChart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: dates,
+          datasets: [{
+            label: "Quantity Over Time",
+            data: quantities,
+            borderColor: '#e59567',
+            backgroundColor: 'rgba(241,166,5,0.4)',
+            borderWidth: 2,
+            fill: true,
+            tension: 0.4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: false,
+              title: {
+                display: true,
+                text: 'Amount (g)'
+              }
+            },
+            x: {
+              title: {
+                display: true,
+                text: 'Date'
+              }
+            }
+          },
+          plugins: {
+            tooltip: {
+              callbacks: {
+                label: function (tooltipItem) {
+                  return `Amount: ${tooltipItem.raw} g`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+  }
+
+  function formatTime(timeStr) {
+    if (!timeStr) return "";
+
+    // Create a Date object using local time
+    const timeParts = timeStr.split(":").map(Number);
+    const date = new Date();
+    date.setHours(timeParts[0], timeParts[1], timeParts[2] || 0);
+    // Convert to 12-hour format with AM/PM
+    return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: true });
+  }
+
+  function formatDate(dateString) {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-GB', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    });
+  }
+
+
+  // Restore previously selected values
+  window.onload = function() {
+    const savedType = localStorage.getItem("selectedType_Food");
+    const savedStartDate = localStorage.getItem("selectedStartDate_Food");
+    const savedEndDate = localStorage.getItem("selectedEndDate_Food");
+
+    if (savedType) document.getElementById("foodType").value = savedType;
+    if (savedStartDate) document.getElementById("start_date").value = savedStartDate;
+    if (savedEndDate) document.getElementById("end_date").value = savedEndDate;
+
+    fetchData();
+  };
+
+
+
+
 </script>
 
 

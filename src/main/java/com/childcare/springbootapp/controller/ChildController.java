@@ -23,6 +23,7 @@ import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Controller
@@ -37,21 +38,17 @@ public class ChildController {
     @Autowired
     private FoodService foodService;
 
-    @Autowired
-    private MedicationService MedicationService;
-
-
     @GetMapping("/children")
     public String viewChildren(HttpSession session,Model model) {
         User user = (User) session.getAttribute("loggedInUser");
 
         List<Child> children = childService.findChildrenByUserId(user.getId());
 
-        if (children.isEmpty()) {
-            model.addAttribute("message", "You don't have any children yet. Click below to add one.");
-        } else {
-            model.addAttribute("message", null);
-        }
+//        if (children.isEmpty()) {
+//            model.addAttribute("message", "You don't have any children yet. Click below to add one.");
+//        } else {
+//            model.addAttribute("message", null);
+//        }
         model.addAttribute("children", children);
         model.addAttribute("username", user.getUsername());
         model.addAttribute("userId", user.getId());
@@ -77,15 +74,14 @@ public class ChildController {
     //---------------------------------------------------------------------------
 
     @PostMapping("/children/add")
-    public String addChild(@RequestParam Long userId, @ModelAttribute Child child, @RequestParam String birthdate, Model model) {
+    public String addChild(@RequestParam Long userId, @ModelAttribute Child child, @RequestParam LocalDate birthdate,Model model) {
         User user = userService.findById(userId).orElse(null);
         if (user == null) {
             model.addAttribute("error", "User not found. Cannot add a child.");
             return "error";
         }
 
-        LocalDate date = LocalDate.parse(birthdate);
-        child.setDateofbirth(date);
+        child.setDateofbirth(birthdate);
         childService.saveChild(child, user.getId());
         return "redirect:/children?userId=" + user.getId();
     }
@@ -152,38 +148,17 @@ public class ChildController {
     @PostMapping("/children/child_info/food/delete_food")
     public String deleteFood(@RequestParam Long food_id, @RequestParam Long childId) {
         foodService.deleteFood(food_id);
+        System.out.println("adfasdfasdf");
         return "redirect:/children/child_info/" + childId + "/food";
+    }
+
+    @GetMapping("/children/child_info/food/filter_by_DateType")
+    @ResponseBody
+    public List<Food> filterByDateType(@RequestParam Long childId, @RequestParam String type, @RequestParam LocalDate start_date, @RequestParam LocalDate end_date) {
+        return foodService.getAllFoodByTypeAndDate(childId, type, start_date, end_date);
     }
 
 //    ==============================================================================
 
-    @PostMapping("/testingPDF")
-    public void generate_pdf(HttpServletResponse response) throws IOException, DocumentException {
-        response.setContentType("application/pdf");
-        response.setHeader("Content-Disposition", "attachment; filename=iTextHelloWorld.pdf");
 
-        Document document = new Document();
-        PdfWriter.getInstance(document, response.getOutputStream());
-
-        document.open();
-        Font font = FontFactory.getFont(FontFactory.COURIER, 16, BaseColor.BLACK);
-        Chunk chunk = new Chunk("Hello World", font);
-        Chunk chunk1 = new Chunk("Win Paing Hein", font);
-
-        document.add(chunk);
-        document.add(chunk1);
-        document.close();
-    }
-
-
-    @GetMapping("/children/child_info/{childId}/medication")
-    public String showMedicationPage(@PathVariable Long childId, Model model) {
-        List<Medication> medications = MedicationService.getAllMedicationDataByChildId(childId);
-
-        // Add the fetched data to the model
-        model.addAttribute("medications", medications);
-        model.addAttribute("childId", childId);
-
-        return "medication"; // This will link to a Thymeleaf template named "medication.html"
-    }
 }
