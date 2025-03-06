@@ -1,7 +1,10 @@
 package com.childcare.springbootapp.model;
 
 import jakarta.persistence.*;
+
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 @Entity
 @Table(name = "medication_plan") // ✅ Explicit table name
@@ -10,80 +13,95 @@ public class MedicationPlan {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String medicationType; // Example: "Antibiotic"
+    private String medicationType;
+    private String infectionType;
     private double amount; // Example: 5 ml
-    private LocalDateTime startDate; // Start date of medication plan
-    private LocalDateTime endDate; // End date of medication plan
+    private LocalDate startDate; // Start date of medication plan
+    private LocalDate endDate; // End date of medication plan
     private int frequency; // Example: 3 times a day
     private int intervalHours; // Example: Every 8 hours
+    private LocalDate nextDosageDate;
+    private LocalTime nextDosageTime;
 
     @ManyToOne
     @JoinColumn(name = "child_id", nullable = false) // ✅ Foreign key reference
     private Child child;
 
-    public MedicationPlan() { } // ✅ Default constructor for JPA
-
-    public Long getId() {
-        return id;
-    }
-
     public void setId(Long id) {
         this.id = id;
     }
-
-    public String getMedicationType() {
-        return medicationType;
+    public Long getId() {
+        return id;
     }
 
     public void setMedicationType(String medicationType) {
         this.medicationType = medicationType;
     }
+    public String getMedicationType() {
+        return medicationType;
+    }
 
-    public double getAmount() {
-        return amount;
+    public void setInfectionType(String infectionType) {
+        this.infectionType = infectionType;
+    }
+    public String getInfectionType() {
+        return infectionType;
     }
 
     public void setAmount(double amount) {
         this.amount = amount;
     }
+    public double getAmount() {
+        return amount;
+    }
 
-    public LocalDateTime getStartDate() {
+    public void setStartDate(LocalDate startDate) {
+        this.startDate = startDate;
+    }
+    public LocalDate getStartDate() {
         return startDate;
     }
 
-    public void setStartDate(LocalDateTime startDate) {
-        this.startDate = startDate;
-    }
-
-    public LocalDateTime getEndDate() {
-        return endDate;
-    }
-
-    public void setEndDate(LocalDateTime endDate) {
+    public void setEndDate(LocalDate endDate) {
         this.endDate = endDate;
     }
-
-    public int getFrequency() {
-        return frequency;
+    public LocalDate getEndDate() {
+        return endDate;
     }
 
     public void setFrequency(int frequency) {
         this.frequency = frequency;
     }
-
-    public int getIntervalHours() {
-        return intervalHours;
+    public int getFrequency() {
+        return frequency;
     }
 
     public void setIntervalHours(int intervalHours) {
         this.intervalHours = intervalHours;
     }
+    public int getIntervalHours() {
+        return intervalHours;
+    }
 
-    public Child getChild() {
-        return child;
+    public void setNextDosageDate(LocalDate nextDosageDate) {
+        this.nextDosageDate = nextDosageDate;
+    }
+    public LocalDate getNextDosageDate() {
+        return nextDosageDate;
+    }
+
+    public void setNextDosageTime(LocalTime nextDosageTime) {
+        this.nextDosageTime = nextDosageTime;
+    }
+
+    public LocalTime getNextDosageTime() {
+        return nextDosageTime;
     }
 
     public void setChild(Child child) {
         this.child = child;
+    }
+    public Child getChild() {
+        return child;
     }
 }
