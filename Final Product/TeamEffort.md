@@ -1,5 +1,79 @@
 # Team effort Log
-Below are the team members:
+Below are the team membersAND THEIR JIRA links for the tasks they did.
 ### Anandita Khanna
-Sprint 1(https://ce201-tm05.atlassian.net/browse/SCRUM-2)
-The task was completed
+Sprint 1 (Week 3- 4)
+
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-2
+It was set in sprint 1 and comleted in sprint 1.Familiarised with command-line csee GIT.
+
+Sprint 2 (Week 5 - 6)
+
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-10 It was set and completed in sprint 2. Created 'hello world'in java on GIT lab.
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-16 It was set and complete in sprint 2. Made the appropriate user personas as another modelling technique for the project.
+
+Sprint 3 (Week 7 - 9)
+
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-19
+It was set and completed in sprint 3. Made the front end for the sign in and log in page.
+
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-20
+It was set and completed in sprint 3. Made the register page frontend for the website.
+
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-22
+It was set and completed in sprint 3. Made the MVP requirements and risk assessment documnet on the GIT lab.
+
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-24
+It was set and completed in sprint 3. Made the MVP project Management log.
+
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-33
+It was set and completed in sprint 3.Made the frontend for adding child.
+
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-34
+It was set and completed in sprint 3. Made a tips page that  gives useful information for the parents.
+
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-38
+It was set and completed in sprint 3. Made a user story .
+
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-39
+It was set and completed in sprint 3.Made a user story.
+
+
+Sprint 3 (Week 10 - 23)
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-49
+It was set and completed in sprint 4.Handled the styling and frontend of the growth line chart.
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-55
+It was set and completed in sprint 4.Styled all the pages of the website through css andd html.
+
+Git-Lab link:
+https://cseegit.essex.ac.uk/24-25-ce201-col/24-25_CE201-col_team05/-/commit/a56ac822a30da7f7a842587d1ac3098a4ec8a837
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-59
+It was set and completed in sprint 4.Wrote the team effort log in the final product report.
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-65
+It was set and completed in sprint 4.Organized a meeting of the team before the submission of the final product to disuss about the final amendments.
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-66
+It was set and completed in sprint 4.Made the delete profile button functional and styled it.
+
+Git-lab link:
+https://cseegit.essex.ac.uk/24-25-ce201-col/24-25_CE201-col_team05/-/commit/60876a49a50a58b1db9ebf747747d739b465269f
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-67
+It was set and completed in sprint 4.Handled the frontend of the food and sleep page of the child.
+
+Git-lab link:
+https://cseegit.essex.ac.uk/24-25-ce201-col/24-25_CE201-col_team05/-/commit/dabb76aad05dceee9cff5be16634d7f3b954ba44
