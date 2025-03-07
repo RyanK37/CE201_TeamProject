@@ -1,0 +1,1205 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+/* Body styles */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    background-color: #f7f7f7; /* Light background */
+    color: #333; /* Dark text for readability */
+}
+
+/* Banner Styles */
+.banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to right, #b2e1fe, #000bff);
+    color: white;
+    padding: 10px 20px;
+    height: 100px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+.logo-container {
+    flex-shrink: 0;
+}
+
+.logo {
+    height: 150px;
+    width: auto;
+}
+
+.banner h1 {
+    font-size: 2.5rem;
+    margin-left: 20px;
+    color: #1e1f22;
+}
+
+/* Navigation bar styles */
+.nav-bar ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+}
+
+.nav-bar ul li {
+    margin: 0 20px;
+}
+
+.nav-bar ul li a {
+    color: #1e1f22;
+    text-decoration: none;
+    font-size: 1.2rem;
+    padding: 10px 15px;
+    display: block;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+.diaper-container {
+    width: 90%;
+    max-width: 600px;
+    background: white;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.diaper-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-bar ul li a:hover {
+    background-color: #ffffff;
+    color: #3600fd;
+    border-radius: 5px;
+}
+/*///////////////////////////////////////////////////////////////////////////////////*/
+
+.nav-dropdown button{
+    background-color: ghostwhite;
+    color: #1e1f22;
+    text-decoration: none;
+    font-size: 1.2rem;
+    padding: 10px 15px;
+    display: block;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nav-dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 150px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+.nav-dropdown-content a {
+    display: block;
+    padding: 8px;
+    text-decoration: none;
+    color: black;
+}
+
+.nav-dropdown-content a:hover {
+    background-color: #ffffff;
+    color: #3600fd;
+    border-radius: 5px;
+}
+
+.show {
+    display: block;
+}
+
+/*///////////////////////////////////////////////////////////////////////////////////////*/
+
+
+/* Tips Grid Layout Styles */
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Creates a responsive grid with a minimum of 300px per column */
+    gap: 20px;
+    padding: 20px;
+    margin-top: 20px; /* Adds space between banner and the tips */
+    background-image: url('../images/Baby blue bacground.jpg');
+}
+
+.tip-item {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+    position: relative;
+}
+
+.tip-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.tip-item img {
+    width: 100%;
+    height: 200px; /* Set a fixed height for images */
+    object-fit: cover;
+    border-bottom: 1px solid #ddd;
+}
+
+.tip-item p {
+    font-size: 1.1rem;
+    padding: 15px;
+    color: #333;
+    font-weight: 600;
+}
+
+.tip-item .tip-title {
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin: 10px 0;
+}
+/* Hero Section */
+.hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh; /* Full page height */
+    background-image: url('/images/snowpicture.jpg');
+    background-size: 100%;
+    background-position: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+.hero-content {
+    max-width: 1000px;
+    background-color: transparent;
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+    box-shadow:0 4px 8px rgba(0, 0, 0, 1);
+    transition: transform 0.3s ease-in-out ;
+
+}
+
+.hero h2 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    color:Black;
+
+}
+
+.hero p {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+/* Fix the background image so it never moves */
+.about-page {
+    position: fixed; /* Keeps background in place */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-image: url('../images/Baby blue bacground.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax effect */
+    z-index: -1; /* Push behind content */
+}
+/* Updated CSS for the "Empowering Growth" section */
+.empowering-box {
+    background: rgba(255, 255, 255, 0.8); /* Same light background as other content */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(253, 232, 0, 0.84);
+    text-align: center;
+    padding: 20px;
+    max-width: 800px;
+    margin: 40px auto; /* Center it and give space from top */
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Section Heading for the Empowering Growth box */
+.empowering-box h2 {
+    color: #004d7a;
+    font-size: 1.8em;
+    margin-bottom: 20px;
+}
+
+/* Paragraph style for the Empowering Growth box */
+.empowering-box p {
+    font-size: 1.1em;
+    color: #333;
+}
+
+/* Dark overlay for readability */
+.about-page::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+/* Main scrolling content */
+.about-content {
+    position: absolute;
+    z-index: 1; /* Keeps text on top */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 100px 20px;
+    height: 100vh;
+    overflow-y: auto; /* Enables scrolling for text only */
+}
+
+/* Text Sections that scroll over the fixed background */
+.about-content,
+.brand-story,
+.mission,
+.cta {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.8); /* Light background for contrast */
+    border-radius: 10px;
+    box-shadow:0 4px 10px rgba(253, 232, 0, 0.84);
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Smooth fade-in animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section Headings */
+.about-content,
+.brand-story h2,
+.mission h2,
+.cta h2 {
+    color: #004d7a;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Call-to-Action (CTA) */
+.cta {
+    text-align: top;
+    background-color: #004d7a;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow:0 4px 10px rgba(253, 232, 0, 0.84);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .about-page {
+        background-attachment: scroll; /* Fix for mobile */
+    }
+    .about-content,
+    .brand-story,
+    .mission,
+    .cta {
+        padding: 20px;
+        margin: 30px auto;
+    }
+}
+
+
+/* Footer Styles */
+.footer {
+    background: linear-gradient(to right, #b2e1fe, #000bff);
+    color: #1e1f22;
+    padding: 20px 0;
+    text-align: center;
+    margin-top: auto;
+}
+
+.footer p {
+    margin: 10px 0;
+    font-size: 1rem;
+}
+
+.footer a {
+    color: #fd7c00;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer a:hover {
+    text-decoration: underline;
+    color: #fd7c00;
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 768px) {
+    .hero {
+        height: 50vh; /* Hero section takes half the height on small screens */
+    }
+
+    .hero-content {
+        padding: 15px;
+    }
+
+    .cta-btn {
+        font-size: 1rem;
+        padding: 10px 20px;
+    }
+
+    .tips-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 15px;
+    }
+
+    .tip-item img {
+        height: 150px;
+    }
+}
+
+/* Sign In Page Styles */
+.sign-in-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 100px); /* Ensure it fits below the header */
+    background-image: url('../images/Baby blue bacground.jpg');
+}
+
+.register-signin-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f4f7fc; /* Light background */
+}
+
+.register-signin-box {
+    background-color: #ffffff; /* White background for the form */
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px; /* Max width for form */
+    text-align: center;
+}
+
+.register-signin-box h2 {
+    font-size: 2rem;
+    color: #333333; /* Dark text */
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.sign-in-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.register-signin-box .form-group {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.register-signin-box .form-group label {
+    display: block;
+    font-size: 1rem;
+    color: #666666; /* Lighter text for labels */
+    margin-bottom: 8px;
+}
+
+.register-signin-box .form-group input {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f7f7f7; /* Light background for inputs */
+    color: #333333;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+/* Focus on Inputs */
+.register-signin-box .form-group input:focus {
+    border-color: #5f9fcf; /* Highlight with soft blue on focus */
+}
+
+.register-signin-box .submit-btn {
+    background-color: #5f9fcf; /* Soft blue */
+    color: white;
+    padding: 14px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s ease;
+    text-align: center;
+}
+
+.register-signin-box .submit-btn:hover {
+    background-color: #4a8bbf;
+}
+/* Link for Switching Between Register and Sign In */
+.register-signin-box .signup-link {
+    margin-top: 20px;
+    font-size: 1rem;
+    color: #5f9fcf;
+    text-decoration: none;
+}
+
+.register-signin-box .signup-link a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.register-signin-box .signup-link a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .register-signin-box {
+        padding: 20px;
+        width: 90%;
+    }
+
+    .register-signin-box h2 {
+        font-size: 1.8rem;
+    }
+
+    .register-signin-box .submit-btn {
+        padding: 12px;
+        font-size: 1rem;
+    }
+}
+/* Ensure full height */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* Set background image to cover the whole page */
+body {
+    background: url('../images/Baby blue bacground.jpg');
+    background-size: cover;
+}
+
+/* Ensure the children cards container takes full height */
+.children-cards-container {
+    min-height: 100vh; /* This ensures it covers the full viewport */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content:center;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem;
+}
+
+
+.children-card, .add-child-card {
+    background: #ffefba;
+    border: 3px solid #000000;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 200px;
+    height: 250px;
+    text-align: center;
+    padding: 1rem;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.children-card:hover, .add-child-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.children-card img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+}
+
+.children-card h3, .add-child-card h3 {
+    margin: 0.5rem 0;
+    font-size: 1.2rem;
+    color: black;
+    text-transform: capitalize;
+    text-decoration: none;
+}
+
+.children-card p {
+    font-size: 1rem;
+    color: #666;
+    text-transform: capitalize;
+}
+
+.add-symbol {
+    font-size: 100px;
+    font-weight: bold;
+    color: #aaa;
+    margin-bottom: 1rem;
+    line-height: 100px;
+}
+
+.add-symbol {
+    position: absolute;
+    top: 40px;
+    left: 70px;
+    font-size: 100px;
+    font-weight: bold;
+    color: black;
+    margin: 0;
+    line-height: 100px;
+}
+
+.add-child-card h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #333;
+    position: absolute;
+    left: 40px;
+    bottom: 70px;
+}
+
+.add-child-card {
+    text-decoration: none;
+    color: black;
+}
+
+.new-child-info-card {
+    background:#ffefba;
+    border: 3px solid #000000;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding: 0.5rem;
+    width: 400px;
+    overflow: hidden;
+    max-width: 90%;
+    position: absolute;
+    top: 40%;
+    left: 40%;
+    transfrom: translate(-20%,-20%);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.new-child-info-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.new-child-info-card h1 {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #333;
+}
+
+.new-child-form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.new-child-form-group label {
+    flex: 1;
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #555;
+    margin-right: 10px;
+}
+
+.new-child-form-group input, select {
+    flex: 2;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+.new-child-info-card button {
+    width: 100%;
+    padding: 8px;
+    background: #b2e1fe;
+    color: #000000;
+    border: none;
+    font-weight: bold;
+    border-radius: 5px;
+    font-size: 0.9em;
+    cursor: pointer;
+}
+
+.new-child-info-card button:hover {
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+/*=========================================================================*/
+
+.child-details-card {
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Fix vertical centering */
+    height: 100vh; /* Ensure full-page height */
+
+    background-size: cover;
+    background-position: center;
+}
+.child-details {
+    width: 350px;
+    background:#ffefba;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: center;
+    margin-bottom: auto;
+}
+
+.child-details:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.child-details img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-bottom: 15px;
+    border: 1px solid;
+    background-image: url('../images/Baby blue bacground.jpg');
+}
+
+.child-details h1 {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.child-details p {
+    font-size: 16px;
+    color: #666;
+    margin: 5px 0;
+}
+
+.child-details span {
+    color: #444;
+    font-weight: bold;
+}
+
+.birthdate {
+    font-size: 14px;
+    color: #999;
+    margin-top: 10px;
+}
+
+.child-details-btn-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.child-details-btn {
+    background-color: #008cba;
+    color: #000000;
+    border: none;
+    border-radius: 5px;
+    padding: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+}
+
+.child-details-btn{
+    background-color: #abebfb;
+    transform: translateY(-2px);
+}
+.confirm-delete {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    text-align: center;
+}
+.delete-confirm-btn, .delete-denied-btn {
+    margin: 10px;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+}
+.delete-confirm-btn {
+    background-color: red;
+    color: white;
+}
+.delete-denied-btn {
+    background-color: gray;
+    color: white;
+}/* Add background image for the whole page */
+body {
+    background-image:  url('../images/Baby blue bacground.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: Arial, sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* Sleep Section Styling */
+.sleep-section {
+    padding: 50px 20px;
+    background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent background */
+    max-width: 1200px;
+    margin: 0 auto;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Sleep Container */
+.sleep-container {
+    text-align: center;
+}
+
+/* Title Styling */
+.sleep-title {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #333;
+    font-weight: bold;
+}
+
+/* Sleep Data and Forms inside a Box */
+.sleep-box {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Sleep Form Inputs */
+input[type="datetime-local"],
+input[type="date"] {
+    padding: 10px;
+    font-size: 1rem;
+    width: 100%;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button[type="submit"] {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background-color: #45a049;
+}
+
+/* Hover Effects for Sleep Cards */
+.sleep-card {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    text-align: center;
+    margin: 15px;
+    padding: 20px;
+}
+
+.sleep-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.sleep-card-title {
+    font-size: 1.5rem;
+    color: #333;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.sleep-card-text {
+    font-size: 1rem;
+    color: #666;
+    padding: 0 20px 20px;
+    line-height: 1.5;
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 768px) {
+    .sleep-title {
+        font-size: 2rem;
+    }
+
+    .sleep-description {
+        font-size: 1rem;
+    }
+
+    .sleep-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .sleep-container {
+        padding: 20px;
+    }
+}
+
+.sleep-card-text {
+    font-size: 1rem;
+    color: #666;
+    padding: 0 20px 20px;
+    line-height: 1.5;
+}
+
+/* Mobile Responsiveness */
+@media screen and (max-width: 768px) {
+    .sleep-title {
+        font-size: 2rem;
+    }
+
+    .sleep-description {
+        font-size: 1rem;
+    }
+
+    .sleep-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+/* General Styling for Food Page */
+body.food-page {
+    background-image: url('../images/Baby blue bacground.jpg');
+    background-size: cover;
+    background-position: center;
+    font-family: Arial, sans-serif;
+    color: #171515;
+    margin: 0;
+    padding: 0;
+}
+
+.content-wrapper {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent background */
+    border-radius: 10px;
+}
+
+.food-box {
+    background-color:#ffefba;
+    margin: 20px 0;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.food-box h2 {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.food-box p {
+    font-size: 18px;
+}
+
+.food-box form {
+    display: flex;
+    flex-direction: column;
+}
+
+.food-box form input,
+.food-box form select,
+.food-box form button {
+    padding: 10px;
+    margin-bottom: 15px;
+    font-size: 16px;
+    border: 1px solid #fff;
+    border-radius: 5px;
+}
+
+.food-box form button {
+    background-color: #008CBA;
+    color: white;
+    cursor: pointer;
+}
+
+.food-box form button:hover {
+    background-color: #005f73;
+}
+
+
+
+
+
+.intro {
+    height: 100%;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ccc;
+    text-align: left;
+}
+
+th {
+    background-color: #007bff;
+    color: white;
+}
+
+.card {
+    border-radius: .5rem;
+}
+
+.mask-custom {
+    background: rgba(24, 24, 16, .2);
+    border-radius: 2em;
+    backdrop-filter: blur(25px);
+    border: 2px solid rgba(255, 255, 255, 0.05);
+    background-clip: padding-box;
+    box-shadow: 10px 10px 10px rgba(46, 54, 68, 0.03);
+}
+
+
+#medicationTable {
+  width: 90%;
+  margin: 20px auto;
+  border-collapse: collapse;
+  background-color: white;
+  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+#medicationTable th, #medicationTable td {
+  padding: 12px;
+  text-align: left;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+#medicationTable th {
+  background-color: #f4f4f4;
+  font-weight: bold;
+    color:black;
+}
+
+#medicationTable tr:hover {
+  background-color: #f1f1f1;
+}
+
+#medicationTable td {
+  font-size: 14px;
+}
+
+/*========================================================*/
+
+
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    overflow: auto;
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    background: floralwhite;
+    border: 3px solid white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px black;
+    width: 400px;
+    max-width: 90%;
+    margin: 10% auto;
+    padding: 20px;
+    position: relative;
+    animation: slideDown 0.4s;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #000000;
+}
+
+.close-modal:hover {
+    color: #897c7c;
+}
+
+.modal-content h1 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    text-align: center;
+    color: black;
+}
+
+.form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    flex: 1;
+    font-size: 0.9em;
+    font-weight: bold;
+    color: var(--text-primary);
+    margin-right: 10px;
+}
+
+.form-group input,
+.form-group select {
+    flex: 2;
+    padding: 8px;
+    border: 1px solid black;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    background-color: #d8eee3;
+    color: black;
+
+}
+
+.modal-content button,
+.form-button {
+    width: 100%;
+    padding: 10px;
+    background: powderblue;
+    color: steelblue;
+    border: none;
+    font-weight: bold;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+.modal-content button:hover,
+.form-button:hover {
+    background: powderblue;
+    box-shadow: 0 4px 8px darkgray;
+}
+
+
+/*////////////////////////////////////////////////////////////////////*/
+
+.pdf-form  {
+    background: #ffefba;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px auto;
+    width: auto;
+    max-width: 350px;
+    text-align: center;
+    box-shadow: 0 4px 8px #111111;
+}
+
+.pdf-form label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: black;
+}
+
+.pdf-form input[type="date"] {
+    padding: 8px;
+    margin-bottom: 15px;
+    width: 100%;
+    border: 1px solid black;
+    border-radius: 5px;
+    background-color: #d2d6db;
+    color: #000000;
+}
+
+.pdf-form button {
+    background-color: mediumspringgreen;
+    color: #000000;
+    font-weight: bold;
+    border: 1px black ;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.pdf-form button:hover {
+    background-color: lightgreen;
+}
+/*/////////////////////////////////////////////////////////////////////////////////////////*/
