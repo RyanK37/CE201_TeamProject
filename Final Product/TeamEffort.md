@@ -49,7 +49,7 @@ https://ce201-tm05.atlassian.net/browse/SCRUM-39
 It was set and completed in sprint 3.Made a user story.
 
 
-Sprint 3 (Week 10 - 23)
+Sprint 4 (Week 10 - 23)
 
 https://ce201-tm05.atlassian.net/browse/SCRUM-49
 It was set and completed in sprint 4.Handled the styling and frontend of the growth line chart.
@@ -77,3 +77,24 @@ It was set and completed in sprint 4.Handled the frontend of the food and sleep 
 
 Git-lab link:
 https://cseegit.essex.ac.uk/24-25-ce201-col/24-25_CE201-col_team05/-/commit/dabb76aad05dceee9cff5be16634d7f3b954ba44
+
+
+### Aryan
+Sprint 4 (Week 10 - 23)
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-57
+It was set and completed in sprint 4.Handled and made the sleep tracking chart.
+
+Git-Lab link:
+https://cseegit.essex.ac.uk/24-25-ce201-col/24-25_CE201-col_team05/-/commit/5b0c0542cb75f0190b6382645f72083ffc33822c
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-56
+It was set and completed in sprint 4.Made the html pages for two features diaper changes and medication of the child.
+
+Git-Lab link:
+https://cseegit.essex.ac.uk/24-25-ce201-col/24-25_CE201-col_team05/-/commit/9dd893c9a622dc70dd2b57b57f11a9efdc718cb8
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-70
+It was set and completed in sprint 4.Wrote the marketing plan for the final product in the report.
+
+
