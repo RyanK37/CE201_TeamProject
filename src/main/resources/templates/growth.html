@@ -86,7 +86,7 @@
 
     <!--///////////////////////////////////////////////////////-->
 
-    <h1>Add growth data</h1>
+    <div class="modal">
     <form th:action = "@{/children/child_info/child/growth/add_growth}" method="post">
         <input type = "hidden" name="child_id" th:value = "${child_id}">
 
@@ -101,6 +101,7 @@
 
         <button type = "submit">Submit</button>
     </form><br><br>
+    </div>
 
 <!--///////////////////////////////////////////////////////-->
 
@@ -136,7 +137,7 @@
 <div class="container mt-4 mb-4">
     <div class="row">
         <div class="col-md-6" >
-            <div class="card" style="border-radius: 10px; box-shadow: 5px 5px 5px #8bbebd">
+            <div class="card" style="border-radius: 10px; box-shadow: 5px 5px 5px #8fc3d9">
                 <div class="card-header">
                     <h5 class="card-title">Height growth over time</h5>
                 </div>
@@ -147,7 +148,7 @@
         </div>
 
         <div class="col-md-6">
-            <div class="card">
+            <div class="card" style="border-radius: 10px; box-shadow: 5px 5px 5px #8bbebd">
                 <div class="card-header">
                     <h5 class="card-title">Weight growth over time</h5>
                 </div>

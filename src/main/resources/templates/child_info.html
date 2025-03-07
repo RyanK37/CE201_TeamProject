@@ -39,7 +39,7 @@
     <p>Age: <span th:text="${child.age}">Child Age</span> months</p>
     <p>Height: <span th:text="${child.height}">Child Height</span> cm</p>
     <p>Weight: <span th:text="${child.weight}">Child Weight</span> kg</p>
-    <p class="birthdate">Birthdate: <span th:text="${child.dateofbirth}">Raw Value</span></p>
+    <p class="birthdate">Birthdate: <span th:text="${#temporals.format(child.dateofbirth, 'd-MMM-yyyy')}">Raw Value</span></p>
     <div class="child-details-btn-container">
       <a th:href="@{/children/child_info/{childId}/sleep(childId=${child.id})}">
         <button class="child-details-btn">Sleep Tracking</button>
@@ -61,7 +61,7 @@
         <button class="child-details-btn">Medication</button>
       </a>
 
-      <button class="delete-btn" onclick="showDeletePopup()">Delete Profile</button>
+      <button class="child-details-btn" style="background: #db6767" onclick="showDeletePopup()">Delete Profile</button>
     </div>
   </div>
 </div>

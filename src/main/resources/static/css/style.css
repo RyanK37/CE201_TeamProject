@@ -665,7 +665,7 @@ body {
     justify-content: center;
     align-items: center; /* Fix vertical centering */
     height: 100vh; /* Ensure full-page height */
-    background-image: url('../images/Baby blue bacground.jpg');
+
     background-size: cover;
     background-position: center;
 }
