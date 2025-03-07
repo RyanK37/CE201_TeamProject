@@ -97,4 +97,38 @@ https://cseegit.essex.ac.uk/24-25-ce201-col/24-25_CE201-col_team05/-/commit/9dd8
 https://ce201-tm05.atlassian.net/browse/SCRUM-70
 It was set and completed in sprint 4.Wrote the marketing plan for the final product in the report.
 
+### Burak Ozteke
+Sprint 1 (Week 3- 4)
+- https://ce201-tm05.atlassian.net/browse/SCRUM-6
+  I learned how to use cseegit on the command line this week.
+- https://ce201-tm05.atlassian.net/browse/SCRUM-7
+  I researched existing solutions and created valuable features to enhance our app.
+
+Sprint 2  (Week 5 - 6)
+- https://ce201-tm05.atlassian.net/browse/SCRUM-11
+  I added a line of text containing my name (Burak Ozteke) to the HelloWorld.java file.
+
+Sprint 3 (Week 7 - 9)
+- https://ce201-tm05.atlassian.net/browse/SCRUM-23
+  I and Ryan completed outlining the MVP Demonstration and MVP Quality document.
+- https://ce201-tm05.atlassian.net/browse/SCRUM-28
+  Ryan and I completed the functionalities for sign-in and sign-up.
+- https://ce201-tm05.atlassian.net/browse/SCRUM-43
+  I wrote a user story about a babysitter to help people get familiar with the app we created.
+- https://ce201-tm05.atlassian.net/browse/SCRUM-44
+  I wrote a user story about a father to introduce people to the app we created.
+  Sprint 4 (Week 10 - 23)
+- https://ce201-tm05.atlassian.net/browse/SCRUM-61
+  I wrote Product Implementation Report.
+  Gitlab link: https://cseegit.essex.ac.uk/24-25-ce201-col/24-25_CE201-col_team05/-/commit/c81282933b01bfbc71955f7bb90a2e7380373136
+- https://ce201-tm05.atlassian.net/browse/SCRUM-64
+  I wrote Product Testing Report.
+  Gitlab link: https://cseegit.essex.ac.uk/24-25-ce201-col/24-25_CE201-col_team05/-/commit/416e611bb1992273d6682db9d77c29c8d7fb43f6
+- https://ce201-tm05.atlassian.net/browse/SCRUM-54
+  The backend team (Burak and Ryan) has implemented feeding pattern and favourite food.
+- https://ce201-tm05.atlassian.net/browse/SCRUM-71
+  The backend team (Burak and Ryan) has implemented diaper change and medication.
+  Gitlab link (diaper): https://cseegit.essex.ac.uk/24-25-ce201-col/24-25_CE201-col_team05/-/commit/f7a935b6e6030be87529d439cb7500ca6f51b3b2
+  Gitlab link (medication plan): https://cseegit.essex.ac.uk/24-25-ce201-col/24-25_CE201-col_team05/-/commit/9953d1e3e6725979c5e6ef3653885dc2f86c7527
+
 
