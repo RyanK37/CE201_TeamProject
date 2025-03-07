@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pure Growth - Food</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+
+<style>
+
+
+
+    .styled-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .styled-table th, .styled-table td {
+        text-align: center; /* Center align all cells */
+        vertical-align: middle; /* Ensure vertical alignment */
+        padding: 15px;
+    }
+
+    .date-time-cell {
+        font-weight: bold;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .date-time-cell .time {
+        display: block;
+        font-size: 14px;
+        font-weight: lighter;
+        text-align: center;
+        color: #888; /* Faint color */
+    }
+
+</style>
+
+
+<body>
+<header class="banner">
+    <div class="logo-container">
+        <img src="/images/logo.png" alt="Pure Growth Logo" class="logo">
+    </div>
+    <h1>Pure Growth</h1>
+    <nav class="nav-bar">
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/tips">Tips</a></li>
+            <li class="nav-dropdown">
+                <button class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false">
+                    Account <span class="arrow">▼</span>
+                </button>
+                <div class="nav-dropdown-content" aria-label="Account options">
+                    <a href="/signin">Sign in</a>
+                    <a href="/logout">Log out</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+</header>
+
+
+<section class="intro">
+    <div class="container-fluid h-100 text-center">
+        <div class="row justify-content-center">
+            <div class="col-12">
+                <div class="card shadow-2-strong" style="background-color: #ffffff;">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-borderless table-striped w-100 styled-table mb-0">
+                                <thead>
+                                <tr>
+                                    <th scope="col">Start Sleep</th>
+                                    <th scope="col">Wake up</th>
+                                    <th scope="col">Total Duration</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                                </thead>
+                                <tbody id = "sleep-table-body">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Sleep Data Section -->
+<!--<section class="sleep-section">-->
+<!--    <div class="sleep-container">-->
+<!--        <h2 class="sleep-title">Sleep Data</h2>-->
+
+        <!--        &lt;!&ndash; Display Current Sleep Data &ndash;&gt;-->
+        <!--        <div class="sleep_data" th:each="sleep : ${sleep_data}">-->
+        <!--            <p>Date: <span th:text="${sleep.getStartTime()}"></span></p>-->
+        <!--            <p>Time Period: <span th:text="${sleep.getTimePeriodHours()}"></span> hours and <span th:text="${sleep.getTimePeriodMinutes()}"></span> minutes</p>-->
+        <!--        </div><br>-->
+
+
+<!--        <div class="sleep_data" th:each="sleep : ${sleep_data}">-->
+<!--            <p>Date: <span class="start-time" th:text="${sleep.getStartTime()}"></span></p>-->
+<!--            <p>Time Period:-->
+<!--                <span class="time-hours" th:text="${sleep.getDuration() / 60}"></span> hours-->
+<!--                and <span class="time-minutes" th:text="${sleep.getDuration() % 60}"></span> minutes-->
+<!--            </p>-->
+<!--        </div><br>-->
+
+        <!-- Adding Sleeping Data Form -->
+
+        <div class="modal" id="sleep-add-modal">
+            <div class="modal-content" style="width: fit-content;">
+                <div class="modal-header" style="justify-content:center; width: fit-content">
+                    <h4 class="modal-title">Add Sleep Data</h4>
+                </div>
+                <form th:action="@{/children/child_info/child/sleep/add_sleep}" method="post" style="width: fit-content">
+                    <input type="hidden" name="child_id" th:value="${child_id}">
+
+                    <label for="start_time" style="width: fit-content;">Start Sleep:</label>
+                    <input type="datetime-local" id="start_time" name="start_time" style="width: fit-content" required><br>
+
+                    <label for="end_time" style="width: fit-content;">Woke Up:</label>
+                    <input type="datetime-local" id="end_time" name="end_time" style="width: fit-content" required><br>
+
+                    <div style="justify-content: center;">
+                        <button type="submit" style="width: 50%;">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Display Sleep Data by Date -->
+<!--        <div class="sleep_by_date" th:each="sleep : ${sleep_by_date}">-->
+<!--            <p>Date: <span th:text="${sleep.getStartTime()}"></span></p>-->
+<!--            <p>Time Period: <span th:text="${sleep.getTimePeriodHours()}"></span> hours and <span th:text="${sleep.getTimePeriodMinutes()}"></span> minutes</p>-->
+<!--        </div>-->
+
+        <!-- Search Sleep Data by Date -->
+<!--        <h2>Search Sleeping Data by Date</h2>-->
+<!--        <form th:action="@{/children/child_info/child/sleep/search_sleep_date}" method="post">-->
+<!--            <input type="hidden" name="child_id" th:value="${child_id}">-->
+
+<!--            <label for="date">Search by Date:</label>-->
+<!--            <input type="date" id="date" name="date" required><br>-->
+
+<!--            <button type="submit">Submit</button>-->
+<!--        </form><br><br>-->
+
+        <!-- Filter Sleep Data -->
+<!--        <div class="filter_sleep" th:each="sleep : ${filter_sleep}">-->
+<!--            <p>Date: <span th:text="${sleep.getStartTime()}"></span></p>-->
+<!--            <p>Time Period: <span th:text="${sleep.getTimePeriodHours()}"></span> hours and <span th:text="${sleep.getTimePeriodMinutes()}"></span> minutes</p>-->
+<!--        </div>-->
+
+        <!-- Filter Sleep Data Form -->
+<!--        <h2>Filter Sleeping Data by Date</h2>-->
+<!--        <form th:action="@{/children/child_info/child/sleep/filter_sleep_date}" method="post">-->
+<!--            <input type="hidden" name="child_id" th:value="${child_id}">-->
+
+<!--            <label for="start_date">From:</label>-->
+<!--            <input type="date" id="start_date" name="start" required><br>-->
+
+<!--            <label for="end_date">To:</label>-->
+<!--            <input type="date" id="end_date" name="end" required><br>-->
+
+<!--            <button type="submit">Submit</button>-->
+<!--        </form>-->
+        <br>
+        <div class="filter-container" style="display: flex; justify-content: center;">
+            <div class="container-filter-food"
+                 style="width: fit-content;
+                       box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+                       border-radius: 10px;
+                       background: #d1e4f1;
+                       margin-left: 10px;
+                       padding: 20px;
+
+                       text-align: center;">
+
+                <h6 style="font-weight: bold; text-align: center">Filter Sleeping Data</h6>
+                <input type="hidden" id="childId" th:value="${childId}">
+
+                <!-- Wrapper to keep label and inputs on the same row -->
+                <div style="display: flex; justify-content: center; align-items: center; gap: 15px;">
+                    <label for="start_date">Start Date:</label>
+                    <input type="date" id="start_date" style="width: fit-content;" onchange="fetchData()">
+
+                    <label for="end_date">End Date:</label>
+                    <input type="date" id="end_date" style="width: fit-content;" onchange="fetchData()">
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="sleep-btn-conatainer" style="padding-top:10px; display: flex; justify-content: center">
+            <button class="btn-add-sleep" style="border-radius: 5px; background: #34d9e7; width: auto" onclick="openModal()">Add Sleep Data </button>
+        </div>
+
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-6" >
+            <div class="card" style="width: 100%; height: 100%;">
+                <div class="card-header">
+                    <h5 class="card-title">Sleep data Distribution</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="sleepChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card" style="width: 100%; height: 100%;">
+                <div class="card-header">
+                    <h5 class="card-title">Quantity Over Time</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="histogramChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<footer class="footer">
+    <p>&copy; 2024 Pure Growth. All rights reserved.</p>
+    <p>Follow us on <a href="#">Instagram</a> | <a href="#">Facebook</a></p>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script th:inline = "javascript"  >
+
+
+    const modal = document.getElementById("sleep-add-modal");
+
+    function openModal() {
+        modal.style.display = "block";
+        document.body.style.overflow = "hidden"; // Prevent scrolling when modal is open
+    }
+
+    function closeModal() {
+        modal.style.display = "none";
+        document.body.style.overflow = "auto"; // Re-enable scrolling
+    }
+
+    // Close modal if clicked outside of modal content
+    window.onclick = function(event) {
+        if (event.target === modal) {
+            closeModal();
+        }
+    }
+
+    function fetchData() {
+        const childId = document.getElementById("childId").value;
+        const startDate = document.getElementById("start_date").value;
+        const endDate = document.getElementById("end_date").value;
+
+        // Save selected values in localStorage
+
+        localStorage.setItem("selectedStartDate_Sleep", startDate);
+        localStorage.setItem("selectedEndDate_Sleep", endDate);
+
+        fetch(`/children/child_info/child/sleep/filter_sleep_date?child_id=${childId}&start=${startDate}&end=${endDate}`)
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                updateTable(data);
+                updateHistogram(data);
+                updateLineChart(data);
+            })
+            .catch(error => console.error("Error fetching data:", error));
+    }
+
+    function updateTable(data) {
+        const tableBody = document.getElementById("sleep-table-body");
+        tableBody.innerHTML = ""; // Clear previous data
+
+        data.forEach(item => {
+            const hours = Math.floor(item.duration / 60);
+            const minutes = item.duration % 60;
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                    <td class="date-time-cell">
+                        <span class="date">${formatDate(new Date(item.startTime).toLocaleDateString())}</span><br>
+                        <span class="time">${new Date(item.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                     </td>
+                    <td class="date-time-cell">
+                        <span class="date">${formatDate(new Date(item.endTime).toLocaleDateString())}</span><br>
+                        <span class="time">${new Date(item.endTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                    </td>
+                    <td>${hours} hours and ${minutes} minutes</td>
+                    <td>
+                        <form action="/children/child_info/child/sleep/delete" method="post">
+                            <input type="hidden" name="sleep_id" value="${item.id}">
+                            <input type="hidden" name="child_id" value="${item.child.id}">
+                            <button type="button" class="btn btn-danger btn-sm px-3" onclick="this.form.submit()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </form>
+                    </td>
+                `;
+            tableBody.appendChild(row);
+        });
+    }
+
+    function updateLineChart(data) {
+        if (!data || data.length === 0) {
+            console.warn("No data available for line chart.");
+            return;
+        }
+        const dailyDuration = {};
+
+
+        data.forEach(item => {
+            // Convert startTime to YYYY-MM-DD format (Normalize date)
+            const startDate = formatDate(new Date(item.startTime).toISOString().split('T')[0]);  // e.g., "2025-03-05"
+            const durationInMinutes = item.duration;  // Convert seconds to minutes
+
+            // Aggregate duration by date
+            if (!dailyDuration[startDate]) {
+                dailyDuration[startDate] = 0;
+            }
+            dailyDuration[startDate] += durationInMinutes; // Accumulate minutes
+        });
+
+
+            const lineChartData = {
+                labels: [],
+                datasets: [{
+                    label: 'Duration (minutes)',
+                    data: [],
+                    borderColor: '#0082ff',
+                    backgroundColor: 'rgba(0,139,255,0.4)',
+                    borderWidth: 2,
+                    fill: true,
+                }]
+            };
+
+        for (const [date, duration] of Object.entries(dailyDuration)) {
+            lineChartData.labels.push(date);
+            lineChartData.datasets[0].data.push(duration);
+        }
+
+        console.log(lineChartData);
+
+        // Check if the canvas element exists for Line Chart
+        const lineChartElement = document.getElementById("sleepChart");
+        if (lineChartElement) {
+            const ctx = lineChartElement.getContext("2d");
+
+            if (window.myLineChart instanceof Chart) {
+                window.myLineChart.destroy();
+            }
+
+            window.myLineChart = new Chart(ctx, {
+                type: "line",
+                data: lineChartData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            title: {
+                                display: true,
+                                text: 'Duration (Minutes)'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Date'
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function (tooltipItem) {
+                                    let duration = tooltipItem.raw;
+                                    let hours = Math.floor(duration / 60);
+                                    let minutes = duration % 60;
+                                    return `Duration: ${hours} hours and ${minutes} minutes`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    function updateHistogram(data) {
+
+        const bins = data.map(event => {
+            return {
+                start: formatDate(new Date(event.startTime).toLocaleDateString()) + ' '+ new Date(event.startTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), // Formatting start datetime
+                end: formatDate(new Date(event.endTime).toLocaleDateString()) + ' '+ new Date(event.endTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),     // Formatting end datetime
+                value: event.duration
+            };
+        });
+
+        const labels = bins.map(b => `${b.start} - ${b.end}`);
+        const values = bins.map(b => b.value);
+
+
+        const histogram = document.getElementById('histogramChart').getContext('2d');
+        if (histogram) {
+            if (window.myHistogram instanceof Chart) {
+                window.myHistogram.destroy();
+            }
+            window.myHistogram = new Chart(histogram, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Duration(minutes)',
+                        data: values,
+                        backgroundColor: 'rgba(0, 123, 255, 0.5)',
+                        borderColor: 'rgba(0, 123, 255, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        x: {
+                            ticks: {
+                                autoSkip: true,
+                                maxRotation: 90,
+                                minRotation: 45
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Duration (minutes)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function (tooltipItem) {
+                                    let duration = tooltipItem.raw;
+                                    let hours = Math.floor(duration / 60);
+                                    let minutes = duration % 60;
+                                    return `Duration: ${hours} hours and ${minutes} minutes`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    }
+
+    function formatDate(dateString) {
+        const date = new Date(dateString);
+        return date.toLocaleDateString('en-GB', {year: 'numeric', month: 'short', day: 'numeric'});
+    }
+
+
+    window.onload = function () {
+        const savedStartDate = localStorage.getItem("selectedStartDate_Sleep");
+        const savedEndDate = localStorage.getItem("selectedEndDate_Sleep");
+
+        if (savedStartDate) document.getElementById("start_date").value = savedStartDate;
+        if (savedEndDate) document.getElementById("end_date").value = savedEndDate;
+
+        fetchData();
+    };
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/jss/javascript.js"></script>
+
+</body>
+</html>

@@ -185,3 +185,97 @@ Sprint 4 (Week 10-23)
 -https://ce201-tm05.atlassian.net/browse/SCRUM-60: Final Product Demonstration log in part
 
 
+### Salaar Muhammad
+Sprint 1 (Week 3- 4) 
+- https://ce201-tm05.atlassian.net/browse/SCRUM-3
+It was set in sprint 1 and comleted in sprint 1. I familiarised with command-line cseegit
+
+
+Sprint 2  (Week 5 - 6)
+- https://ce201-tm05.atlassian.net/browse/SCRUM-9
+It was set and completed in sprint 2. Looked back at the sprint Retrospectivly 
+- https://ce201-tm05.atlassian.net/browse/SCRUM-14
+It was set and completed in sprint 2. I add my line of text containing my name in HelloWorld.java
+
+
+Sprint 3 (Week 7 - 9)
+- https://ce201-tm05.atlassian.net/browse/SCRUM-27
+It was set and completed in sprint 3. I made the Sign in page front end and wireframes
+
+- https://ce201-tm05.atlassian.net/browse/SCRUM-40
+It was set and completed in sprint 3. Made a user story mother 2
+
+- https://ce201-tm05.atlassian.net/browse/SCRUM-42
+It was set and completed in sprint 3. Made a user story father 2
+
+
+Sprint 4 (Week 10 - 23)
+
+  https://ce201-tm05.atlassian.net/browse/SCRUM-19
+It was set and completed in sprint 3. Made the front end for the sign in and log in page.
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-20
+It was set and completed in sprint 3. Made the register page frontend for the website.
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-53
+It was set and completed in sprint 4.Handled the styling and frontend of the growth line chart.
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-69
+test the graphs are working properly
+
+https://ce201-tm05.atlassian.net/browse/SCRUM-68
+make the side bar 
+
+
+### Win Paing Hein
+
+Sprint 1 (Week 3- 4)
+
+- https://ce201-tm05.atlassian.net/browse/SCRUM-1: Revise the git command lines
+
+Sprint 2  (Week 5 - 6)
+
+- https://ce201-tm05.atlassian.net/browse/SCRUM-13: Making hello world file with name
+- https://ce201-tm05.atlassian.net/browse/SCRUM-15: Constructing Java Structure
+
+Sprint 3 (Week 7 - 9)
+
+- https://ce201-tm05.atlassian.net/browse/SCRUM-21: Completed the MVP Demonstration Document
+- https://ce201-tm05.atlassian.net/browse/SCRUM-25: Implemented register and log in functionalities
+- https://ce201-tm05.atlassian.net/browse/SCRUM-29: Implemented functionalities for adding child associated with user
+- https://ce201-tm05.atlassian.net/browse/SCRUM-30: Make a html page showing children cards
+- https://ce201-tm05.atlassian.net/browse/SCRUM-31: Implemented children cards functionalities and styled the cards
+- https://ce201-tm05.atlassian.net/browse/SCRUM-35: Completed the Risk Assessment document and also added a use case diagram of the system
+
+Sprint 4 (Week 10-23)
+
+-https://ce201-tm05.atlassian.net/browse/SCRUM-51: Diaper change pattern Backend
+-https://cseegit.essex.ac.uk/24-25-ce201-col/24-25_CE201-col_team05/-/commit/263fcc9dbdcf0117d98ca811e489d74b05c40947
+
+-https://ce201-tm05.atlassian.net/browse/SCRUM-50: User login session maintain 
+-https://cseegit.essex.ac.uk/24-25-ce201-col/24-25_CE201-col_team05/-/commit/f27bcd905192723e3e35239a8adeea86c46f7f1b
+
+-https://ce201-tm05.atlassian.net/browse/SCRUM-78: Growth Pattern Backend 
+-https://cseegit.essex.ac.uk/24-25-ce201-col/24-25_CE201-col_team05/-/commit/e5e297eba6a335d20ffb29ad3cb9eb2aec93f7bd
+
+-https://ce201-tm05.atlassian.net/browse/SCRUM-52: Feeding pattern and favorite Food backend
+
+-https://ce201-tm05.atlassian.net/browse/SCRUM-76: PDF Generator
+-https://cseegit.essex.ac.uk/24-25-ce201-col/24-25_CE201-col_team05/-/commit/1269f055a1bd8090d57b92ae02122af25984ca9b
+
+-https://ce201-tm05.atlassian.net/browse/SCRUM-75: Sleep backend
+-https://cseegit.essex.ac.uk/24-25-ce201-col/24-25_CE201-col_team05/-/commit/152dd3012e6b34f864e772ad000f1bbbd6ab0223
+
+-https://ce201-tm05.atlassian.net/browse/SCRUM-79: Delete feature for child profile (Both front end and back)
+-https://cseegit.essex.ac.uk/24-25-ce201-col/24-25_CE201-col_team05/-/commit/ddcdc4b6d3cb94f52500ab0002502749ba9713f8
+
+-https://ce201-tm05.atlassian.net/browse/SCRUM-77: Dynamic Charts, Pie Charts, Line charts for front end all features 
+-https://cseegit.essex.ac.uk/24-25-ce201-col/24-25_CE201-col_team05/-/commit/585ee2cf671ad22186fd8807c9254f07a444fc23
+-https://cseegit.essex.ac.uk/24-25-ce201-col/24-25_CE201-col_team05/-/commit/e5e297eba6a335d20ffb29ad3cb9eb2aec93f7bd
+-https://cseegit.essex.ac.uk/24-25-ce201-col/24-25_CE201-col_team05/-/commit/263fcc9dbdcf0117d98ca811e489d74b05c40947
+-https://cseegit.essex.ac.uk/24-25-ce201-col/24-25_CE201-col_team05/-/commit/e77c5617c81a74f60f57aec83ac43158f1bf58ee
+
+
+-https://ce201-tm05.atlassian.net/browse/SCRUM-81: Reviewing and modification of frontend pages
+-https://ce201-tm05.atlassian.net/browse/SCRUM-80: Reviewing and modification of backend pages
+-https://ce201-tm05.atlassian.net/browse/SCRUM-60: Final Product Demonstration log in part

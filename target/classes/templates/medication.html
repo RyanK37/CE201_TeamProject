@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pure Growth - Food</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<style>
+  .center-text {
+    text-align: center;
+  }
+</style>
+
+<body>
+
+<!-- Header -->
+<header class="banner">
+  <div class="logo-container">
+    <img src="/images/logo.png" alt="Pure Growth Logo" class="logo">
+  </div>
+  <h1>Pure Growth</h1>
+  <nav class="nav-bar">
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/about">About</a></li>
+      <li><a href="/tips">Tips</a></li>
+      <li class="nav-dropdown">
+        <button class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false">
+          Account <span class="arrow">▼</span>
+        </button>
+        <div class="nav-dropdown-content" aria-label="Account options">
+          <a href="/signin">Sign in</a>
+          <a href="/logout">Log out</a>
+        </div>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<section class="medication-data">
+  <div class="container-fluid h-100 text-center">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <div class="card shadow-2-strong" style="background-color: #ffffff;">
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-borderless table-striped w-100 styled-table mb-0">
+                <thead>
+                <tr>
+                  <th scope="col">Medication Type</th>
+                  <th scope="col">Infection Type</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Time</th>
+                  <th scope="col">Amount (ml)</th>
+                  <th scope="col">Action</th>
+                </tr>
+                </thead>
+                <tbody id="medication-table-body">
+                <tr th:each="medication : ${medications}">
+                  <td style="text-align: center;" th:text="${medication.medicationType}"></td>
+                  <td style="text-align: center;" th:text="${medication.infectionType}"></td>
+                  <td style="text-align: center;" th:text="${medication.date}"></td>
+                  <td style="text-align: center;" th:text="${medication.time}"></td>
+                  <td style="text-align: center;" th:text="${medication.amount}"></td>
+                  <td style="text-align: center;">
+                    <form action="/children/child_info/child/medication/delete" method="post">
+                      <input type="hidden" name="medication_id" th:value="${medication.id}">
+                      <input type="hidden" name="child_id" th:value="${medication.child.id}">
+                      <button type="button" class="btn btn-danger btn-sm px-3" onclick="this.form.submit()">
+                        <i class="fas fa-times"></i>
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<h2>Adding Medication Data</h2>
+<form th:action="@{/children/child_info/child/medication/add}" method="post">
+  <input type="hidden" name="child_id" th:value="${child_id}">
+
+  <label for="medication_type_first">Medication Type:</label>
+  <!--  <input type="text" id="medication_type_first" name="medication_type" required><br>-->
+  <select id="medication_type_first" name="medication_type_first">
+    <option value="Paracetamol">Paracetamol</option>
+    <option value="Ibuprofen">Ibuprofen</option>
+    <option value="Amoxicillin">Amoxicillin</option>
+    <option value="Azithromycin">Azithromycin</option>
+    <option value="Cefuroxime">Cefuroxime</option>
+  </select><br>
+
+
+  <label for="infection_type_first">Infection Type:</label>
+  <!--  <input type="text" id="infection_type_first" name="infection_type" required><br>-->
+  <select id="infection_type_first" name="infection_type_first">
+    <option value="General fever">General fever</option>
+    <option value="Cough">Cough</option>
+    <option value="Ear infection">Ear infection</option>
+    <option value="Throat infection">Throat infection</option>
+    <option value="Chest infection">Chest infection</option>
+    <option value="Skin infection">Skin infection</option>
+  </select><br>
+
+  <label for="date_first">Date:</label>
+  <input type="date" id="date_first" name="date" required><br>
+
+  <label for="time_first">Time:</label>
+  <input type="time" id="time_first" name="time" required><br>
+
+  <label for="dose">Amount(ml):</label>
+  <input type="text" id="dose" name="amount" required><br>
+
+  <button type="submit">Submit</button>
+</form><br><br>
+
+
+<h2>Filter Medication Data</h2>
+<form id="medicationFilterForm" method="get">
+  <input type="hidden" id="medicationChildId" th:value="${child_id}"> <!-- Example Child ID -->
+
+  <label for="medicationStartDate">Start Date:</label>
+  <input type="date" id="medicationStartDate" value="2024-04-01" onchange="fetchMedicationData()"><!-- Triggers fetchMedicationData() -->
+
+  <label for="medicationEndDate">End Date:</label>
+  <input type="date" id="medicationEndDate" value="2024-04-05" onchange="fetchMedicationData()"><!-- Triggers fetchMedicationData() -->
+
+  <label for="medicationType">Medication Type:</label>
+  <select id="medicationType">
+    <option value="All">All</option>
+    <option value="Paracetamol">Paracetamol</option>
+    <option value="Ibuprofen">Ibuprofen</option>
+    <option value="Amoxicillin">Amoxicillin</option>
+    <option value="Azithromycin">Azithromycin</option>
+    <option value="Cefuroxime">Cefuroxime</option>
+  </select>
+
+  <!--  <input type="text" id="medicationType" onchange="fetchMedicationData()">&lt;!&ndash; Triggers fetchMedicationData() &ndash;&gt;-->
+
+  <label for="medicationInfectionType">Infection Type:</label>
+  <select id="medicationInfectionType">
+    <option value="All">All</option>
+    <option value="General fever">General fever</option>
+    <option value="Cough">Cough</option>
+    <option value="Ear infection">Ear infection</option>
+    <option value="Throat infection">Throat infection</option>
+    <option value="Chest infection">Chest infection</option>
+    <option value="Skin infection">Skin infection</option>
+  </select>
+
+
+
+  <button type="button" onclick="fetchMedicationData()">Filter</button> <!-- Manually triggers fetch -->
+</form><br><br>
+
+<section class="medication-plan-data">
+  <div class="container-fluid h-100 text-center">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <div class="card shadow-2-strong" style="background-color: #ffffff;">
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-borderless table-striped w-100 styled-table mb-0">
+                <thead>
+                <tr>
+                  <th scope="col">Medication Type</th>
+                  <th scope="col">Infection Type</th>
+                  <th scope="col">Start Date</th>
+                  <th scope="col">End Date</th>
+                  <th scope="col">Amount (ml)</th>
+                  <th scope="col">Frequency</th>
+                  <th scope="col">Interval (hrs)</th>
+                  <th scope="col">Next Dosage Date</th>
+                  <th scope="col">Next Dosage Time</th>
+                  <th scope="col">Action</th>
+                </tr>
+                </thead>
+                <tbody id="medication-plan-table-body">
+                <tr th:each="medicationplan : ${medicationPlans}">
+                  <td style="text-align: center;" th:text="${medicationplan.medicationType}"></td>
+                  <td style="text-align: center;" th:text="${medicationplan.infectionType}"></td>
+                  <td style="text-align: center;" th:text="${medicationplan.startDate}"></td>
+                  <td style="text-align: center;" th:text="${medicationplan.endDate}"></td>
+                  <td style="text-align: center;" th:text="${medicationplan.amount}"></td>
+                  <td style="text-align: center;" th:text="${medicationplan.frequency}"></td>
+                  <td style="text-align: center;" th:text="${medicationplan.intervalHours}"></td>
+                  <td style="text-align: center;" th:text="${medicationplan.nextDosageDate}"></td>
+                  <td style="text-align: center;" th:text="${medicationplan.nextDosageTime}"></td>
+                  <td style="text-align: center;">
+                    <form action="/children/child_info/child/medicationplan/delete" method="post">
+                      <input type="hidden" name="medicationPlan_id" th:value="${medicationplan.id}">
+                      <input type="hidden" name="child_id" th:value="${medicationplan.child.id}">
+                      <button type="button" class="btn btn-danger btn-sm px-3" onclick="this.form.submit()">
+                        <i class="fas fa-times"></i>
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<h2>Adding Medication Plan Data</h2>
+<form th:action="@{/children/child_info/child/medicationplan/add}" method="post">
+  <input type="hidden" name="child_id" th:value="${child_id}">
+
+  <label for="medication_type_second">Medication Type:</label>
+  <select id="medication_type_second" name="medication_type_second">
+    <option value="Paracetamol">Paracetamol</option>
+    <option value="Ibuprofen">Ibuprofen</option>
+    <option value="Amoxicillin">Amoxicillin</option>
+    <option value="Azithromycin">Azithromycin</option>
+    <option value="Cefuroxime">Cefuroxime</option>
+  </select><br>
+
+  <label for="infection_type_second">Infection Type:</label>
+  <select id="infection_type_second" name="infection_type_second">
+    <option value="General fever">General fever</option>
+    <option value="Cough">Cough</option>
+    <option value="Ear infection">Ear infection</option>
+    <option value="Throat infection">Throat infection</option>
+    <option value="Chest infection">Chest infection</option>
+    <option value="Skin infection">Skin infection</option>
+  </select><br>
+
+  <label for="start_date_second">Start Date:</label>
+  <input type="date" id="start_date_second" name="start_date" required><br>
+
+  <label for="end_date_second">End Date:</label>
+  <input type="date" id="end_date_second" name="end_date" required><br>
+
+
+  <label for="amount_second">Amount (e.g., 5 ml):</label>
+  <input type="number" step="any" id="amount_second" name="amount" min="0" required><br>
+
+  <!-- Frequency -->
+  <label for="frequency_second">Frequency (e.g., 3 times a day):</label>
+  <input type="number" id="frequency_second" name="frequency" min="0" required><br>
+
+  <!-- Interval in hours -->
+  <label for="intervalHours_second">Interval (Hours):</label>
+  <input type="number" id="intervalHours_second" name="intervalHours" required><br>
+
+  <!-- Next Dosage Date -->
+  <label for="nextDosageDate_second">Next Dosage Date:</label>
+  <input type="date" id="nextDosageDate_second" name="nextDosageDate" required><br>
+
+  <label for="nextDosageTime_second">Next Dosage Time:</label>
+  <input type="time" id="nextDosageTime_second" name="nextDosageTime" required><br>
+
+  <button type="submit">Submit</button>
+</form><br><br>
+
+
+<h2>Filter Medication Plan Data</h2>
+<form id="medicationPlanFilterForm" method="get">
+  <input type="hidden" id="medicationPlanChildId" th:value="${child_id}"> <!-- Example Child ID -->
+
+  <label for="medicationPlanStartDate">Start Date:</label>
+  <input type="date" id="medicationPlanStartDate" value="2024-04-01" onchange="fetchMedicationPlanData()"><!-- Triggers fetchMedicationPlanData() -->
+
+  <label for="medicationPlanEndDate">End Date:</label>
+  <input type="date" id="medicationPlanEndDate" value="2024-04-05" onchange="fetchMedicationPlanData()"><!-- Triggers fetchMedicationPlanData() -->
+
+  <label for="medicationPlanType">Medication Type:</label>
+  <select id="medicationPlanType">
+    <option value="All">All</option>
+    <option value="Paracetamol">Paracetamol</option>
+    <option value="Ibuprofen">Ibuprofen</option>
+    <option value="Amoxicillin">Amoxicillin</option>
+    <option value="Azithromycin">Azithromycin</option>
+    <option value="Cefuroxime">Cefuroxime</option>
+  </select>
+
+  <label for="medicationPlanInfectionType">Infection Type:</label>
+  <select id="medicationPlanInfectionType" >
+    <option value="All">All</option>
+    <option value="General fever">General fever</option>
+    <option value="Cough">Cough</option>
+    <option value="Ear infection">Ear infection</option>
+    <option value="Throat infection">Throat infection</option>
+    <option value="Chest infection">Chest infection</option>
+    <option value="Skin infection">Skin infection</option>
+  </select>
+
+  <button type="button" onclick="fetchMedicationPlanData()">Filter</button> <!-- Manually triggers fetch -->
+</form><br><br>
+
+<section class="temperature-data">
+  <div class="container-fluid h-100 text-center">
+    <div class="row justify-content-center">
+      <div class="col-12">
+        <div class="card shadow-2-strong" style="background-color: #ffffff;">
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-borderless table-striped w-100 styled-table mb-0">
+                <thead>
+                <tr>
+                  <th scope="col">Temperature(&deg;C)</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Time</th>
+                  <th scope="col">Action</th>
+                </tr>
+                </thead>
+                <tbody id="temperature-table-body">
+                <tr th:each="temperature : ${temperatures}">
+                  <td style="text-align: center;" th:text="${temperature.temperature}"></td>
+                  <td style="text-align: center;" th:text="${temperature.date}"></td>
+                  <td style="text-align: center;" th:text="${temperature.time}"></td>
+                  <td style="text-align: center;">
+                    <form action="/children/child_info/child/temperature/delete" method="post">
+                      <input type="hidden" name="temperature_id" th:value="${temperature.id}">
+                      <input type="hidden" name="child_id" th:value="${temperature.child.id}">
+                      <button type="button" class="btn btn-danger btn-sm px-3" onclick="this.form.submit()">
+                        <i class="fas fa-times"></i>
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+<h2>Adding Temperature Data</h2>
+<form th:action="@{/children/child_info/child/temperature/add}" method="post">
+  <input type="hidden" name="child_id" th:value="${child_id}">
+
+  <label for="temperature">Temperature:</label>
+  <div class="input-with-dropdown">
+    <input type="number" id="temperature" name="temperature" step="0.1" required>
+
+    <label for="unit">
+      <select id="unit" name="unit" required>
+        <option value="Celsius">°C</option>
+        <option value="Fahrenheit">°F</option>
+      </select>
+    </label>
+  </div>
+
+  <label for="date_third">Date:</label>
+  <input type="date" id="date_third" name="date" required><br>
+
+  <label for="time_third">Time:</label>
+  <input type="time" id="time_third" name="time" required><br>
+
+
+  <button type="submit">Submit</button>
+</form><br><br>
+
+
+
+
+<!--////////////////////////////////////////////////////////////////////////////////////////////-->
+
+
+
+
+
+
+<h2>Filter Temperature Data</h2>
+<form id="temperatureFilterForm" method="get">
+  <input type="hidden" id="temperatureChildId" th:value="${childId}"> <!-- Example Child ID -->
+
+  <label for="temperatureDate_startDate">Start Date:</label>
+  <input type="date" id="temperatureDate_startDate"><!-- Triggers fetchTemperatureData() -->
+
+  <label for="temperatureDate_endDate">End Date:</label>
+  <input type = "date" id = "temperatureDate_endDate"></input>
+  <button type="button" onclick="fetchTemperatureData()">Filter</button> <!-- Manually triggers fetch -->
+</form><br><br>
+
+<script>
+  function fetchMedicationData() {
+    const childId = document.getElementById('medicationChildId').value;
+    const startDate = document.getElementById('medicationStartDate').value;
+    const endDate = document.getElementById('medicationEndDate').value;
+    const medicationType = document.getElementById('medicationType').value;
+    const infectionType = document.getElementById('medicationInfectionType').value;
+
+    fetch(`/children/child_info/child/medication/filter?child_id=${childId}&startDate=${startDate}&endDate=${endDate}&medicationType=${medicationType}&infectionType=${infectionType}`)
+            .then(response => response.json())
+            .then(data => {
+              console.log('Fetched Medication Data:', data);
+              const tableBody = document.getElementById('medication-table-body');
+              tableBody.innerHTML = '';
+
+              data.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="center-text">${item.medicationType}</td>
+                    <td class="center-text">${item.infectionType}</td>
+                    <td class="center-text">${item.date}</td>
+                    <td class="center-text">${item.time}</td>
+                    <td class="center-text">${item.amount}</td>
+                    <td class="center-text">
+                      <form action="/children/child_info/child/medication/delete" method="post">
+                        <input type="hidden" name="medication_id" value="${item.id}">
+                        <input type="hidden" name="child_id" value="${item.child.id}">
+                        <button type="button" class="btn btn-danger btn-sm px-3" onclick="this.form.submit()">
+                          <i class="fas fa-times"></i>
+                        </button>
+                      </form>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+              });
+            })
+            .catch(error => {
+              console.error('Error fetching data:', error);
+            });
+  }
+
+  function fetchMedicationPlanData() {
+    const childId = document.getElementById('medicationPlanChildId').value;
+    const startDate = document.getElementById('medicationPlanStartDate').value;
+    const endDate = document.getElementById('medicationPlanEndDate').value;
+    const medicationType = document.getElementById('medicationPlanType').value;
+    const infectionType = document.getElementById('medicationPlanInfectionType').value;
+
+    // Example fetch API call to the server
+    fetch(`/children/child_info/child/medicationplan/filter?child_id=${childId}&startDate=${startDate}&endDate=${endDate}&medicationType=${medicationType}&infectionType=${infectionType}`)
+            .then(response => response.json())
+            .then(data => {
+              console.log('Fetched Medication Plan Data:', data);
+              const tableBody = document.getElementById('medication-plan-table-body');
+              tableBody.innerHTML = '';
+
+              data.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                  <td class="center-text">${item.medicationType}</td>
+                  <td class="center-text">${item.infectionType}</td>
+                  <td class="center-text">${item.startDate}</td>
+                  <td class="center-text">${item.endDate}</td>
+                  <td class="center-text">${item.amount}</td>
+                  <td class="center-text">${item.frequency}</td>
+                  <td class="center-text">${item.intervalHours}</td>
+                  <td class="center-text">${item.nextDosageDate}</td>
+                  <td class="center-text">${item.nextDosageTime}</td>
+                  <td class="center-text">
+                    <form action="/children/child_info/child/medicationplan/delete" method="post">
+                      <input type="hidden" name="medicationPlan_id" value="${item.id}">
+                      <input type="hidden" name="child_id" value="${item.child.id}">
+                      <button type="button" class="btn btn-danger btn-sm px-3" onclick="this.form.submit()">
+                        <i class="fas fa-times"></i>
+                      </button>
+                    </form>
+                  </td>
+              `;
+                tableBody.appendChild(row);
+              });
+            })
+            .catch(error => {
+              console.error('Error fetching data:', error);
+            });
+  }
+
+  function fetchTemperatureData() {
+    const childId = document.getElementById('temperatureChildId').value;
+    const start = document.getElementById('temperatureDate_startDate').value;
+    const end = document.getElementById('temperatureDate_endDate').value;
+
+    // Example fetch API call to the server
+    fetch(`/children/child_info/child/temperature/filter?child_id=${childId}&startDate=${start}&endDate=${end}`)
+            .then(response => response.json())
+            .then(data => {
+              console.log('Fetched Temperature Data:', data);
+              const tableBody = document.getElementById('temperature-table-body');
+              tableBody.innerHTML = '';
+
+              data.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="center-text">${item.temperature}</td>
+                    <td class="center-text">${item.date}</td>
+                    <td class="center-text">${item.time}</td>
+                    <td class="center-text">
+                      <form action="/children/child_info/child/medicationplan/delete" method="post">
+                        <input type="hidden" name="temperature_id" value="${item.id}">
+                        <input type="hidden" name="child_id" value="${item.child.id}">
+                        <button type="button" class="btn btn-danger btn-sm px-3" onclick="this.form.submit()">
+                          <i class="fas fa-times"></i>
+                        </button>
+                      </form>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+              });
+            })
+            .catch(error => {
+              console.error('Error fetching data:', error);
+            });
+  }
+
+  function formatTime(timeStr) {
+    if (!timeStr) return "";
+
+    // Create a Date object using local time
+    const timeParts = timeStr.split(":").map(Number);
+    const date = new Date();
+    date.setHours(timeParts[0], timeParts[1], timeParts[2] || 0);
+    // Convert to 12-hour format with AM/PM
+    return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: true });
+  }
+
+  function formatDate(dateString) {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-GB', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    });
+  }
+
+  function updateTableCells(tableBodyId, dateIndex, timeIndex) {
+    const tableRows = document.getElementById(tableBodyId).getElementsByTagName('tr');
+
+    for (let row of tableRows) {
+      const dateCell = row.cells[dateIndex];
+      const timeCell = row.cells[timeIndex];
+
+      if (dateCell && dateCell.innerText) {
+        dateCell.innerText = formatDate(dateCell.innerText);
+      }
+
+      if (timeCell && timeCell.innerText) {
+        timeCell.innerText = formatTime(timeCell.innerText);
+      }
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    const now = new Date();
+    const formattedDate = now.toISOString().split('T')[0]; // Format: YYYY-MM-DD
+    const formattedTime = now.toTimeString().slice(0, 5); // Format: HH:MM
+
+    const modal = document.getElementById("yourModalId"); // Replace with your modal's actual ID
+    const dateInputs = modal ? modal.querySelectorAll('input[type="date"]') : document.querySelectorAll('input[type="date"]');
+    const timeInputs = modal ? modal.querySelectorAll('input[type="time"]') : document.querySelectorAll('input[type="time"]');
+
+    dateInputs.forEach(input => input.value = formattedDate);
+    timeInputs.forEach(input => input.value = formattedTime);
+  });
+
+  window.onload = function () {
+    updateTableCells('medication-table-body', 2, 3);
+    updateTableCells('medication-plan-table-body', 2, 3);
+    updateTableCells('medication-plan-table-body', 7, 8);
+    updateTableCells('temperature-table-body', 1, 2);
+  }
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/jss/javascript.js"></script>
+</body>
+</html>
