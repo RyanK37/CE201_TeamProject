@@ -3,7 +3,7 @@
  The database structure consists of multiple tables such as children, users, medication, growth, diaper_change, sleep, temperature, and food. These tables are interconnected, forming a relational database that enables smooth data retrieval and management.
 ### UML Diagram:
 
-<img src="images/UML.png" alt="UML Diagram" width="1080" height="720"/>
+<img src="UML.png" alt="UML Diagram" width="1080" height="720"/>
 
 ## Technical Description
 >  The ChildHealth web application is a Spring Boot-based system designed to help caregivers track essential child health data. It provides functionalities such as:
@@ -29,11 +29,11 @@
 
     The system includes basic authentication where users must enter the correct credentials to access the system. If the password is incorrect, access is denied.
 ### Code Snippet
-<img src="images/addchild.png" alt="add child code" width="500" height="300"/>
+<img src="addchild.png" alt="add child code" width="500" height="300"/>
 
 > The first code snippet defines a Spring MVC controller handling child information. The showChild method (@GetMapping("/children/child_info")) retrieves a child's details using childService.getChild(id) and adds it to the model for rendering in the child_info.html template. The deleteChild method (@PostMapping("/children/child_info/delete")) retrieves the child entity and checks if it has an associated user before deleting it via childService.deleteChild(childId). If successful, it redirects to the user's child list; otherwise, it redirects to an error page.
 
-<img src="images/medicationplan.png" alt="medication plan code" width="500" height="300"/>
+<img src="medicationplan.png" alt="medication plan code" width="500" height="300"/>
 
 > The second snippet shows a REST API controller (@RestController) managing medication plans. The addMedicationPlan method (@PostMapping("/add")) takes a MedicationPlan object from the request body, saves it via medicationPlanService.saveMedicationPlan(medicationPlan), and returns a success message. The getMedicationPlansByChildId method (@GetMapping("/child/{childId}")) retrieves a list of medication plans for a specific child using their childId, returning the data as a JSON response.
 
