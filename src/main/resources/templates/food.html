@@ -55,8 +55,16 @@
     <ul>
       <li><a href="/">Home</a></li>
       <li><a href="/about">About</a></li>
-      <li><a href="/signin">Sign in</a></li>
       <li><a href="/tips">Tips</a></li>
+      <li class="nav-dropdown">
+        <button class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false">
+          Account <span class="arrow">▼</span>
+        </button>
+        <div class="nav-dropdown-content" aria-label="Account options">
+          <a href="/signin">Sign in</a>
+          <a href="/logout">Log out</a>
+        </div>
+      </li>
     </ul>
   </nav>
 </header>
@@ -112,6 +120,9 @@
   <option value="Liquid">Liquid</option>
 </select>
 
+<div class="add-food-btn-conatainer" style="padding-top:10px; display: flex; justify-content: center">
+  <button class="btn-add-food" style="border-radius: 5px; background: #e0c59e; width: auto" onclick="openModal()">Add Food Data </button>
+</div>
 
 
   <div class="container mt-5">
@@ -155,42 +166,45 @@
 <!-- Button to trigger modal -->
 
   <!-- Add New Food Entry Section -->
-  <div class="food-box" style="width: 50%; margin: 0 auto;">
-    <h2>Add New Food Entry</h2>
-    <form th:action="@{/children/child_info/food/add_food}" method="post">
-      <input type="hidden" name="childId" th:value="${childId}">
+<div id="food-add-modal" class="modal">
+  <div class="modal-content" style="display: flex; justify-content: center; align-items: center; background: transparent; border: none; box-shadow: none">
+    <div class="food-box" style="width: 45%; height: auto; margin: 0 auto;">
+      <h2>Add New Food Entry</h2>
+      <form th:action="@{/children/child_info/food/add_food}" method="post">
+        <input type="hidden" name="childId" th:value="${childId}">
 
-      <label for="name">Food name:</label>
-      <input type="text" id="name" name="name" required><br><br>
+        <label for="name">Food name:</label>
+        <input type="text" id="name" name="name" required><br><br>
 
-      <label for="date">Date:</label>
-      <input type="date" id="date" name="date" value="2024-01-01" required><br><br>
+        <label for="date">Date:</label>
+        <input type="date" id="date" name="date" value="2024-01-01" required><br><br>
 
-      <label for="time">Time:</label>
-      <input type="time" id="time" name="time" required><br><br>
+        <label for="time">Time:</label>
+        <input type="time" id="time" name="time" required><br><br>
 
-      <label for="type">Type:</label>
-      <select id="type" name="type" required>
-        <option value="Solid">Solid</option>
-        <option value="Liquid">Liquid</option>
-      </select><br><br>
+        <label for="type">Type:</label>
+        <select id="type" name="type" required>
+          <option value="Solid">Solid</option>
+          <option value="Liquid">Liquid</option>
+        </select><br><br>
 
-      <label for="quantity">Quantity:</label>
-      <input type="number" id="quantity" name="quantity" required><br><br>
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity" name="quantity" required><br><br>
 
-      <label for="amount">Amount eaten:</label>
-      <select id="amount" name="amount" required>
-        <option value="0.0">None</option>
-        <option value="0.25">Some</option>
-        <option value="0.50">Half</option>
-        <option value="0.75">Most</option>
-        <option value="1">All</option>
-      </select><br><br>
+        <label for="amount">Amount eaten:</label>
+        <select id="amount" name="amount" required>
+          <option value="0.0">None</option>
+          <option value="0.25">Some</option>
+          <option value="0.50">Half</option>
+          <option value="0.75">Most</option>
+          <option value="1">All</option>
+        </select><br><br>
 
-      <button type="submit">Submit</button>
-    </form>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
   </div>
-
+</div>
 
 
 
@@ -202,6 +216,25 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script th:inline = "javascript"  >
+
+  const modal = document.getElementById("food-add-modal");
+
+  function openModal() {
+    modal.style.display = "block";
+    document.body.style.overflow = "hidden"; // Prevent scrolling when modal is open
+  }
+
+  function closeModal() {
+    modal.style.display = "none";
+    document.body.style.overflow = "auto"; // Re-enable scrolling
+  }
+
+  // Close modal if clicked outside of modal content
+  window.onclick = function(event) {
+    if (event.target === modal) {
+      closeModal();
+    }
+  }
 
   function fetchData() {
     const childId = document.getElementById("childId").value;
@@ -422,10 +455,10 @@
 
 </script>
 
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
 </body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/jss/javascript.js"></script>
+
 </html>
 
 
