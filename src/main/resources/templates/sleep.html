@@ -117,18 +117,27 @@
 <!--        </div><br>-->
 
         <!-- Adding Sleeping Data Form -->
-        <h2>Adding Sleeping Data</h2>
-        <form th:action="@{/children/child_info/child/sleep/add_sleep}" method="post">
-            <input type="hidden" name="child_id" th:value="${child_id}">
 
-            <label for="start_time">Start Sleep:</label>
-            <input type="datetime-local" id="start_time" name="start_time" required><br>
+        <div class="modal" id="sleep-add-modal">
+            <div class="modal-content" style="width: fit-content;">
+                <div class="modal-header" style="justify-content:center; width: fit-content">
+                    <h4 class="modal-title">Add Sleep Data</h4>
+                </div>
+                <form th:action="@{/children/child_info/child/sleep/add_sleep}" method="post" style="width: fit-content">
+                    <input type="hidden" name="child_id" th:value="${child_id}">
 
-            <label for="end_time">Woke Up:</label>
-            <input type="datetime-local" id="end_time" name="end_time" required><br>
+                    <label for="start_time" style="width: fit-content;">Start Sleep:</label>
+                    <input type="datetime-local" id="start_time" name="start_time" style="width: fit-content" required><br>
 
-            <button type="submit">Submit</button>
-        </form><br><br>
+                    <label for="end_time" style="width: fit-content;">Woke Up:</label>
+                    <input type="datetime-local" id="end_time" name="end_time" style="width: fit-content" required><br>
+
+                    <div style="justify-content: center;">
+                        <button type="submit" style="width: 50%;">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
 
         <!-- Display Sleep Data by Date -->
 <!--        <div class="sleep_by_date" th:each="sleep : ${sleep_by_date}">-->
@@ -166,21 +175,43 @@
 
 <!--            <button type="submit">Submit</button>-->
 <!--        </form>-->
+        <br>
+        <div class="filter-container" style="display: flex; justify-content: center;">
+            <div class="container-filter-food"
+                 style="width: fit-content;
+                       box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+                       border-radius: 10px;
+                       background: #d1e4f1;
+                       margin-left: 10px;
+                       padding: 20px;
 
-        <input type="hidden" id="childId"  th:value="${childId}">
+                       text-align: center;">
 
-        <label for="start_date">Start Date:</label>
-        <input type="date" id="start_date" onchange="fetchData()">
+                <h6 style="font-weight: bold; text-align: center">Filter Sleeping Data</h6>
+                <input type="hidden" id="childId" th:value="${childId}">
 
-        <label for="end_date">End Date:</label>
-        <input type="date" id="end_date" onchange="fetchData()">
+                <!-- Wrapper to keep label and inputs on the same row -->
+                <div style="display: flex; justify-content: center; align-items: center; gap: 15px;">
+                    <label for="start_date">Start Date:</label>
+                    <input type="date" id="start_date" style="width: fit-content;" onchange="fetchData()">
 
+                    <label for="end_date">End Date:</label>
+                    <input type="date" id="end_date" style="width: fit-content;" onchange="fetchData()">
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="add-food-btn-conatainer" style="padding-top:10px; display: flex; justify-content: center">
+            <button class="btn-add-sleep" style="border-radius: 5px; background: #34d9e7; width: auto" onclick="openModal()">Add Sleep Data </button>
+        </div>
 
 
 <div class="container mt-5">
     <div class="row">
         <div class="col-md-6" >
-            <div class="card">
+            <div class="card" style="width: 100%; height: 100%;">
                 <div class="card-header">
                     <h5 class="card-title">Sleep data Distribution</h5>
                 </div>
@@ -191,7 +222,7 @@
         </div>
 
         <div class="col-md-6">
-            <div class="card">
+            <div class="card" style="width: 100%; height: 100%;">
                 <div class="card-header">
                     <h5 class="card-title">Quantity Over Time</h5>
                 </div>
@@ -215,6 +246,26 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script th:inline = "javascript"  >
+
+
+    const modal = document.getElementById("sleep-add-modal");
+
+    function openModal() {
+        modal.style.display = "block";
+        document.body.style.overflow = "hidden"; // Prevent scrolling when modal is open
+    }
+
+    function closeModal() {
+        modal.style.display = "none";
+        document.body.style.overflow = "auto"; // Re-enable scrolling
+    }
+
+    // Close modal if clicked outside of modal content
+    window.onclick = function(event) {
+        if (event.target === modal) {
+            closeModal();
+        }
+    }
 
     function fetchData() {
         const childId = document.getElementById("childId").value;
