@@ -23,8 +23,16 @@
         <ul>
             <li><a href="/">Home</a></li>
             <li><a href="/about">About</a></li>
-            <li><a href="/signin">Sign in</a></li>
             <li><a href="/tips">Tips</a></li>
+            <li class="nav-dropdown">
+                <button class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false">
+                    Account <span class="arrow">▼</span>
+                </button>
+                <div class="nav-dropdown-content" aria-label="Account options">
+                    <a href="/signin">Sign in</a>
+                    <a href="/logout">Log out</a>
+                </div>
+            </li>
         </ul>
     </nav>
 </header>
@@ -34,7 +42,7 @@
     <div class="hero-content">
         <h2>Your Path to Personal Growth</h2>
         <p>Empowering you with the tools and knowledge to thrive.</p>
-        <a href="/children" class="cta-btn">Learn More</a>
+        <a href="/about" class="cta-btn">Learn More</a>
     </div>
 </section>
 
@@ -45,4 +53,7 @@
 </footer>
 
 </body>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/jss/javascript.js"></script>
 </html>

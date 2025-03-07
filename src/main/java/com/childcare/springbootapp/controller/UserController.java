@@ -79,4 +79,13 @@ public class UserController {
     public String tips() {
         return "tips";
     }
+
+    @GetMapping("/logout")
+    public String logout(HttpSession session) {
+        User user = (User) session.getAttribute("loggedInUser");
+        if (user != null) {
+            session.removeAttribute("loggedInUser");
+        }
+        return "redirect:/";
+    }
 }

@@ -6,6 +6,8 @@
     <title>Pure Growth - About</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
+
+
 <body>
 <div class="about-page"></div> <!-- Fixed Background -->
 <header class="banner">
@@ -17,8 +19,16 @@
         <ul>
             <li><a href="/">Home</a></li>
             <li><a href="/about">About</a></li>
-            <li><a href="/signin">Sign in</a></li>
             <li><a href="/tips">Tips</a></li>
+            <li class="nav-dropdown">
+                <button class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false">
+                    Account <span class="arrow">▼</span>
+                </button>
+                <div class="nav-dropdown-content" aria-label="Account options">
+                    <a href="/signin">Sign in</a>
+                    <a href="/logout">Log out</a>
+                </div>
+            </li>
         </ul>
     </nav>
 </header>
@@ -51,7 +61,7 @@
 <section class="cta">
     <h2>Ready to Start Your Growth Journey?</h2>
     <p>Sign up for our newsletter to receive exclusive growth tips and insights straight to your inbox!</p>
-    <a href="/signup"></a>
+    <a href="/register"></a>
 </section>
 
 <!-- Footer -->
@@ -59,5 +69,37 @@
     <p>&copy; 2024 Pure Growth. All rights reserved.</p>
     <p>Follow us on <a href="#">Instagram</a> | <a href="#">Facebook</a></p>
 </footer>
+
+<script>
+    // document.addEventListener('DOMContentLoaded', function() {
+    //     // Get all dropdown buttons
+    //     const dropdownBtns = document.querySelectorAll('.dropdown-btn');
+    //
+    //     // Add click event to each dropdown button
+    //     dropdownBtns.forEach(btn => {
+    //         btn.addEventListener('click', function () {
+    //             const dropdownContent = this.nextElementSibling;
+    //             dropdownContent.classList.toggle('show');
+    //             this.setAttribute('aria-expanded', dropdownContent.classList.contains('show'));
+    //
+    //         });
+    //     });
+    //
+    //     // Close dropdowns when clicking outside
+    //     window.addEventListener('click', function (event) {
+    //         if (!event.target.matches('.dropdown-btn') && !event.target.closest('.dropdown-content')) {
+    //             const dropdowns = document.querySelectorAll('.dropdown-content');
+    //             dropdowns.forEach(dropdown => {
+    //                 if (dropdown.classList.contains('show')) {
+    //                     dropdown.classList.remove('show');
+    //                     nav-dropdown.previousElementSibling.setAttribute('aria-expanded', 'false');
+    //                 }
+    //             });
+    //         }
+    //     });
+    // })
+
+</script>
 </body>
+<script src="/jss/javascript.js"></script>
 </html>

@@ -18,12 +18,19 @@
     <ul>
       <li><a href="/">Home</a></li>
       <li><a href="/about">About</a></li>
-      <li><a href="/signin">Sign in</a></li>
       <li><a href="/tips">Tips</a></li>
+      <li class="nav-dropdown">
+        <button class="nav-dropdown-btn" aria-haspopup="true" aria-expanded="false">
+          Account <span class="arrow">▼</span>
+        </button>
+        <div class="nav-dropdown-content" aria-label="Account options">
+          <a href="/signin">Sign in</a>
+          <a href="/logout">Log out</a>
+        </div>
+      </li>
     </ul>
   </nav>
 </header>
-
 <div class="child-details-card">
   <div class="child-details">
     <img th:src="${child.sex == 'Female' ? '/images/female cat.jpeg' : '/images/male cat.jpeg'}" alt="Child Image">
@@ -68,17 +75,22 @@
   <button class="delete-denied-btn" onclick="hideDeletePopup()">No</button>
 </div>
 
-<form th:action = "@{/children/child_info/child/PDF}" method="post">
+
+<form class="pdf-form" th:action = "@{/children/child_info/child/PDF}" method="post">
   <input type="hidden" name="child_id" th:value="${child.getId()}">
   <label for="date_for_pdf">Date for daily report:</label>
   <input type="date" id="date_for_pdf" name="date" required>
   <button type="submit">Download PDF</button>
 </form>
 
+
 <footer class="footer">
   <p>&copy; 2024 Pure Growth. All rights reserved.</p>
   <p>Follow us on <a href="#">Instagram</a> | <a href="#">Facebook</a></p>
 </footer>
+
+
+</body>
 
 <script>
   function showDeletePopup() {
@@ -88,5 +100,5 @@
     document.querySelector(".confirm-delete").style.display = "none";
   }
 </script>
-</body>
+<script src="/jss/javascript.js"></script>
 </html>

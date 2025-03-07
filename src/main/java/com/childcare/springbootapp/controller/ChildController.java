@@ -57,20 +57,6 @@ public class ChildController {
 
     //===========================================================================
 
-    @GetMapping("/children/add")
-    public String showAddChildForm(@RequestParam Long userId, Model model) {
-        User user = userService.findById(userId).orElse(null);
-
-        if (user == null) {
-            model.addAttribute("error", "User not found.");
-            return "error";
-        }
-
-        model.addAttribute("userId", userId);
-        model.addAttribute("child", new Child());
-        return "addchild";
-    }
-
     //---------------------------------------------------------------------------
 
     @PostMapping("/children/add")

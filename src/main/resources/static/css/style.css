@@ -86,6 +86,49 @@ body {
     color: #3600fd;
     border-radius: 5px;
 }
+/*///////////////////////////////////////////////////////////////////////////////////*/
+
+.nav-dropdown button{
+    background-color: ghostwhite;
+    color: #1e1f22;
+    text-decoration: none;
+    font-size: 1.2rem;
+    padding: 10px 15px;
+    display: block;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nav-dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 150px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+    border-radius: 5px;
+    padding: 10px;
+}
+
+.nav-dropdown-content a {
+    display: block;
+    padding: 8px;
+    text-decoration: none;
+    color: black;
+}
+
+.nav-dropdown-content a:hover {
+    background-color: #ffffff;
+    color: #3600fd;
+    border-radius: 5px;
+}
+
+.show {
+    display: block;
+}
+
+/*///////////////////////////////////////////////////////////////////////////////////////*/
+
+
 /* Tips Grid Layout Styles */
 .tips-grid {
     display: grid;
@@ -994,5 +1037,169 @@ th {
   font-size: 14px;
 }
 
+/*========================================================*/
 
 
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    overflow: auto;
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    background: floralwhite;
+    border: 3px solid white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px black;
+    width: 400px;
+    max-width: 90%;
+    margin: 10% auto;
+    padding: 20px;
+    position: relative;
+    animation: slideDown 0.4s;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.close-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #000000;
+}
+
+.close-modal:hover {
+    color: #897c7c;
+}
+
+.modal-content h1 {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    text-align: center;
+    color: black;
+}
+
+.form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    flex: 1;
+    font-size: 0.9em;
+    font-weight: bold;
+    color: var(--text-primary);
+    margin-right: 10px;
+}
+
+.form-group input,
+.form-group select {
+    flex: 2;
+    padding: 8px;
+    border: 1px solid black;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    background-color: #d8eee3;
+    color: black;
+
+}
+
+.modal-content button,
+.form-button {
+    width: 100%;
+    padding: 10px;
+    background: powderblue;
+    color: steelblue;
+    border: none;
+    font-weight: bold;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+.modal-content button:hover,
+.form-button:hover {
+    background: powderblue;
+    box-shadow: 0 4px 8px darkgray;
+}
+
+
+/*////////////////////////////////////////////////////////////////////*/
+
+.pdf-form  {
+    background: #ffefba;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px auto;
+    width: auto;
+    max-width: 350px;
+    text-align: center;
+    box-shadow: 0 4px 8px #111111;
+}
+
+.pdf-form label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: black;
+}
+
+.pdf-form input[type="date"] {
+    padding: 8px;
+    margin-bottom: 15px;
+    width: 100%;
+    border: 1px solid black;
+    border-radius: 5px;
+    background-color: #d2d6db;
+    color: #000000;
+}
+
+.pdf-form button {
+    background-color: mediumspringgreen;
+    color: #000000;
+    font-weight: bold;
+    border: 1px black ;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.pdf-form button:hover {
+    background-color: lightgreen;
+}
+/*/////////////////////////////////////////////////////////////////////////////////////////*/
