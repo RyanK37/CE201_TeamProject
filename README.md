@@ -5,7 +5,7 @@ The **Child Health and Well-being Tracking System** aims to provide parents with
 
 ---
 
-## Current Progress
+## Features
 - **User Management**:
     - User login and registration pages connected to a file-based SQLite database.
 - **Child Management**:
@@ -21,14 +21,14 @@ The **Child Health and Well-being Tracking System** aims to provide parents with
 
 ---
 
-## Technology Requirements
-- **Java Version**: 22.0.1
-- **Framework**: Maven, Spring Boot
-- **Database**: File-based SQLite
 
----
+##  Tech Stack
 
-
+- **Java**: 22.0.1
+- **Framework**: Spring Boot (Maven for build management)
+- **Database**: SQLite (file-based)
+- **IDE**: IntelliJ IDEA
+- **Frontend**: HTML, CSS, Javascript
 ---
 
 ## How to Run
@@ -41,5 +41,13 @@ The **Child Health and Well-being Tracking System** aims to provide parents with
 6. Run the `Main.java` file to start the application.
 7. Access the web application at `http://localhost:8080`.
 
+---
 
+## Team Members
 
+- **Lead Developer**: Win Paing Hein (Ryan) _(Me)_
+- **Team Members**:
+    - Aryan
+    - Burak Ozteke
+    - Anandita Khanna
+    - Salaar Muhammad  
